@@ -75,68 +75,21 @@ affected:
         name: airflow
         purl: pkg:deb/dhi/airflow
       ranges:
-        - events:
-            - introduced: 3.3.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.3.1-0
+          events:
+            - introduced: "0"
+            - fixed: 3.3.1-0
           type: ECOSYSTEM
       versions:
         - 3.3.0-0
         - 3.3.0-1
         - 3.3.0-2
         - 3.3.0-3
-        - 3.3.1-0
-        - 3.3.1-1
-        - 3.3.1-10
-        - 3.3.1-11
-        - 3.3.1-12
-        - 3.3.1-13
-        - 3.3.1-14
-        - 3.3.1-15
-        - 3.3.1-2
-        - 3.3.1-3
-        - 3.3.1-4
-        - 3.3.1-5
-        - 3.3.1-6
-        - 3.3.1-7
-        - 3.3.1-8
-        - 3.3.1-9
-        - 3.3.2-0
-        - 3.3.2-1
-        - 3.3.2-10
-        - 3.3.2-11
-        - 3.3.2-12
-        - 3.3.2-13
-        - 3.3.2-14
-        - 3.3.2-15
-        - 3.3.2-16
-        - 3.3.2-17
-        - 3.3.2-18
-        - 3.3.2-19
-        - 3.3.2-2
-        - 3.3.2-3
-        - 3.3.2-4
-        - 3.3.2-5
-        - 3.3.2-6
-        - 3.3.2-7
-        - 3.3.2-8
-        - 3.3.2-9
-        - 3.4.0-0
-        - 3.4.0-1
-        - 3.4.0-10
-        - 3.4.0-11
-        - 3.4.0-12
-        - 3.4.0-13
-        - 3.4.0-14
-        - 3.4.0-15
-        - 3.4.0-16
-        - 3.4.0-17
-        - 3.4.0-2
-        - 3.4.0-3
-        - 3.4.0-4
-        - 3.4.0-5
-        - 3.4.0-6
-        - 3.4.0-7
-        - 3.4.0-8
-        - 3.4.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -185,7 +138,7 @@ affected:
         - 1.1.0-1
 details: AnyIO is a high level asynchronous concurrency and networking framework that works on top of either Trio or asyncio. In 4.14.0, AnyIO accepts the POSIX extra_groups argument in anyio.run_process() and anyio.open_process(), but open_process() forwards the group argument to the backend instead of extra_groups. A caller that supplies extra_groups=[] to clear inherited supplementary groups can therefore launch a child that retains the parent process groups, undermining a privilege-dropping boundary. If group is also supplied, the integer group value is passed where an iterable of supplementary groups is expected and the launch can fail with TypeError. This issue affects POSIX applications that rely on AnyIO subprocess helpers to launch less-privileged child processes. This issue is fixed in version 4.14.2.
 id: DHI-vtxe-6swf-5py2-mwxc
-modified: "2026-11-27T15:32:43Z"
+modified: "2026-11-28T03:12:11Z"
 published: "2026-11-11T20:58:19Z"
 references:
     - type: ADVISORY

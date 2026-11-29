@@ -1,20 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: libmodplug
-        purl: pkg:deb/dhi/libmodplug
-      ranges:
-        - events:
-            - introduced: 1:0.8.9.0-3+deb13u0+dhi0
-          type: ECOSYSTEM
-      versions:
-        - 1:0.8.9.0-3+deb13u0+dhi0
 details: libmodplug through 0.8.9.1 contains a heap-based out-of-bounds write in CSoundFile::ReadDSM() in src/load_dsm.cpp because nPat is never checked against MAX_PATTERNS. Attackers can supply a crafted DSM file with over 240 PATT chunks or a wrapping patt_len value to corrupt heap memory and crash the consuming process.
 id: DHI-gdaj-oket-mbkg-nqs5
-modified: "2026-11-23T20:39:53Z"
+modified: "2026-11-28T23:03:02Z"
 published: "2026-11-23T20:39:53Z"
 references:
     - type: ADVISORY
@@ -36,3 +23,4 @@ severity:
 summary: libmodplug through 0.8.9.1 contains a heap-based out-of-bounds write in CSoundFile::ReadDSM() in src/load_dsm.cpp…
 upstream:
     - CVE-2026-111270
+withdrawn: "2026-11-28T23:03:02Z"

@@ -7,15 +7,19 @@ affected:
         name: mariadb
         purl: pkg:apk/dhi/mariadb
       ranges:
-        - events:
-            - introduced: 11.4.9-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 11.4.12-r0
+          events:
+            - introduced: "0"
+            - fixed: 11.4.12-r0
           type: ECOSYSTEM
       versions:
         - 11.4.10-r0
         - 11.4.11-r0
-        - 11.4.12-r0
-        - 11.4.13-r0
-        - 11.4.14-r0
         - 11.4.9-r0
     - database_specific:
         owner_kind: HSP
@@ -25,7 +29,7 @@ affected:
         purl: pkg:deb/dhi/mariadb
       ranges:
         - events:
-            - introduced: 1:11.8.6-0+deb13u1+dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1:11.8.6-0+deb13u1+dhi0
@@ -34,7 +38,7 @@ affected:
         - 1:11.8.6-0+deb13u1+dhi3
 details: MariaDB server is a community developed fork of MySQL server. From versions 10.6.1 to before 10.6.27, 10.11.1 to before 10.11.18, 11.4.1 to before 11.4.12, 11.8.1 to before 11.8.8, and 12.3.1, during the SST the donor node is interpolating parameters that the joiner sent into the command line. Not all parameters were properly validated which could allow a malicious joiner to execute arbitrary shell commands on the donor side via the rsync SST method. This issue has been patched in versions 10.6.27, 10.11.18, 11.4.12, 11.8.8, and 12.3.2.
 id: DHI-qesp-ziot-dn6u-nfgf
-modified: "2026-11-25T02:33:30Z"
+modified: "2026-11-28T13:45:59Z"
 published: "2026-11-11T15:53:53Z"
 references:
     - type: ADVISORY

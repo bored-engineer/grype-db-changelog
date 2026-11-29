@@ -95,35 +95,6 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
-        ecosystem: Docker Hardened Images:Alpine:3.23
-        name: rust
-        purl: pkg:apk/dhi/rust
-      ranges:
-        - events:
-            - introduced: 1.91.1-r0
-          type: ECOSYSTEM
-      versions:
-        - 1.91.1-r0
-        - 1.91.1-r2
-        - 1.91.1-r3
-        - 1.91.1-r4
-        - 1.93.1-r0
-        - 1.93.1-r1
-        - 1.94.0-r0
-        - 1.94.0-r1
-        - 1.94.1-r0
-        - 1.94.1-r1
-        - 1.95.0-r0
-        - 1.96.0-r0
-        - 1.96.1-r0
-        - 1.97.0-r0
-        - 1.97.0-r1
-        - 1.98.1-r0
-        - 1.99.0-r2
-        - 1.99.1-r0
-    - database_specific:
-        owner_kind: HSP
-      package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: gitlab-rails-18
         purl: pkg:apk/dhi/gitlab-rails-18
@@ -373,6 +344,7 @@ affected:
         - 1.20.2-6
         - 1.20.2-7
         - 1.20.2-8
+        - 1.20.2-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -393,6 +365,7 @@ affected:
         - 1.29.10-6
         - 1.29.10-7
         - 1.29.10-8
+        - 1.29.10-9
         - 1.29.7-0
         - 1.29.7-1
         - 1.29.8-0
@@ -418,6 +391,7 @@ affected:
         - 1.29.10-6
         - 1.29.10-7
         - 1.29.10-8
+        - 1.29.10-9
         - 1.29.7-0
         - 1.29.7-1
         - 1.29.8-0
@@ -449,6 +423,7 @@ affected:
         - 1.30.8-6
         - 1.30.8-7
         - 1.30.8-8
+        - 1.30.8-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -475,6 +450,7 @@ affected:
         - 1.30.8-6
         - 1.30.8-7
         - 1.30.8-8
+        - 1.30.8-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -500,6 +476,7 @@ affected:
         - 1.31.4-6
         - 1.31.4-7
         - 1.31.4-8
+        - 1.31.4-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -525,6 +502,7 @@ affected:
         - 1.31.4-6
         - 1.31.4-7
         - 1.31.4-8
+        - 1.31.4-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -544,6 +522,7 @@ affected:
         - 1.32.0-5
         - 1.32.0-6
         - 1.32.0-7
+        - 1.32.0-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -563,6 +542,7 @@ affected:
         - 1.32.0-5
         - 1.32.0-6
         - 1.32.0-7
+        - 1.32.0-8
 details: |-
     It has been reported (by @lopopolo) that the `rand` library is [unsound](https://rust-lang.github.io/unsafe-code-guidelines/glossary.html#soundness-of-code--of-a-library) (i.e. that safe code using the public API can cause Undefined Behaviour) when all the following conditions are met:
 
@@ -574,7 +554,7 @@ details: |-
 
     `TryRng` (previously `RngCore`) methods for `ThreadRng` use `unsafe` code to cast `*mut BlockRng<ReseedingCore>` to `&mut BlockRng<ReseedingCore>`. When all the above conditions are met this results in an aliased mutable reference, violating the Stacked Borrows rules. Miri is able to detect this violation in sample code. Since construction of [aliased mutable references is Undefined Behaviour](https://doc.rust-lang.org/stable/nomicon/references.html), the behaviour of optimized builds is hard to predict.
 id: DHI-blts-oxz3-txuo-v42s
-modified: "2026-11-27T09:28:18Z"
+modified: "2026-11-28T22:07:10Z"
 published: "2026-11-11T23:08:47Z"
 references:
     - type: ADVISORY

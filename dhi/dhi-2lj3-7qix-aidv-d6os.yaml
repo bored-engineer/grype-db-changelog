@@ -48,8 +48,15 @@ affected:
         name: nodejs-24
         purl: pkg:apk/dhi/nodejs-24
       ranges:
-        - events:
-            - introduced: 24.13.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 24.17.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 24.17.0-r0
           type: ECOSYSTEM
       versions:
         - 24.13.0-r0
@@ -59,17 +66,6 @@ affected:
         - 24.15.0-r0
         - 24.15.0-r1
         - 24.16.0-r0
-        - 24.17.0-r0
-        - 24.18.0-r0
-        - 24.18.1-r0
-        - 24.19.0-r0
-        - 24.20.0-r0
-        - 24.21.0-r0
-        - 24.22.0-r0
-        - 24.22.1-r0
-        - 24.22.1-r1
-        - 24.22.2-r0
-        - 24.22.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -89,7 +85,7 @@ affected:
         - 24.22.3-r0
 details: Embedded-nul hostnames can lead to silent authority rebinding due to c-string truncation in resolver bindings
 id: DHI-2lj3-7qix-aidv-d6os
-modified: "2026-11-27T16:34:56Z"
+modified: "2026-11-28T14:55:36Z"
 published: "2026-11-11T19:00:00Z"
 references:
     - type: ADVISORY

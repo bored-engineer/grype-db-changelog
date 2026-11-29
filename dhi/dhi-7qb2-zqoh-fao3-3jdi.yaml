@@ -7,14 +7,19 @@ affected:
         name: postgresql16
         purl: pkg:apk/dhi/postgresql16
       ranges:
-        - events:
-            - introduced: 16.13-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 16.15-r0
+          events:
+            - introduced: "0"
+            - fixed: 16.15-r0
           type: ECOSYSTEM
       versions:
         - 16.13-r0
         - 16.14-r0
-        - 16.15-r0
-        - 16.16-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -56,13 +61,18 @@ affected:
         name: postgresql16
         purl: pkg:apk/dhi/postgresql16
       ranges:
-        - events:
-            - introduced: 16.14-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 16.15-r0
+          events:
+            - introduced: "0"
+            - fixed: 16.15-r0
           type: ECOSYSTEM
       versions:
         - 16.14-r0
-        - 16.15-r0
-        - 16.16-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -112,7 +122,7 @@ affected:
         - 17.10-0+deb13u1+dhi0
 details: Incorrect ownership assignment in PostgreSQL ALTER TABLE ALTER TYPE command reassigns ownership of dependent statistics objects to the current user.  This wrongly allows the table owner to run DROP STATISTICS and ALTER STATISTICS via this improper ownership.  It wrongly denies those commands to the prior statistics object owner.  DROP TABLE remains able to remove statistics objects, so this exploit achieves nothing in many ownership arrangements.  Versions before PostgreSQL 18.6, 17.11, 16.15, 15.19, and 14.24 are affected.
 id: DHI-7qb2-zqoh-fao3-3jdi
-modified: "2026-11-24T05:52:35Z"
+modified: "2026-11-28T16:11:50Z"
 published: "2026-11-11T18:54:50Z"
 references:
     - type: ADVISORY

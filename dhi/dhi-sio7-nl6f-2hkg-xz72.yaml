@@ -194,8 +194,15 @@ affected:
         name: k8s-sidecar
         purl: pkg:apk/dhi/k8s-sidecar
       ranges:
-        - events:
-            - introduced: 2.10.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.14.1-r2
+          events:
+            - introduced: "0"
+            - fixed: 2.14.1-r2
           type: ECOSYSTEM
       versions:
         - 2.10.1-r0
@@ -208,17 +215,6 @@ affected:
         - 2.13.3-r0
         - 2.14.1-r0
         - 2.14.1-r1
-        - 2.14.1-r2
-        - 2.14.1-r3
-        - 2.14.1-r4
-        - 2.14.2-r0
-        - 2.14.3-r0
-        - 2.14.3-r1
-        - 2.14.3-r2
-        - 2.14.3-r3
-        - 2.14.3-r4
-        - 2.14.3-r5
-        - 2.14.3-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -753,8 +749,15 @@ affected:
         name: k8s-sidecar
         purl: pkg:apk/dhi/k8s-sidecar
       ranges:
-        - events:
-            - introduced: 2.10.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.14.1-r2
+          events:
+            - introduced: "0"
+            - fixed: 2.14.1-r2
           type: ECOSYSTEM
       versions:
         - 2.10.1-r0
@@ -767,17 +770,6 @@ affected:
         - 2.13.3-r0
         - 2.14.1-r0
         - 2.14.1-r1
-        - 2.14.1-r2
-        - 2.14.1-r3
-        - 2.14.1-r4
-        - 2.14.2-r0
-        - 2.14.3-r0
-        - 2.14.3-r1
-        - 2.14.3-r2
-        - 2.14.3-r3
-        - 2.14.3-r4
-        - 2.14.3-r5
-        - 2.14.3-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1172,6 +1164,7 @@ affected:
         - 1.42.3-2
         - 1.42.3-20
         - 1.42.3-21
+        - 1.42.3-22
         - 1.42.3-3
         - 1.42.3-4
         - 1.42.3-5
@@ -1257,6 +1250,7 @@ affected:
         - 5.10.0-6
         - 5.10.0-7
         - 5.10.0-8
+        - 5.10.0-9
         - 5.7.0-0
         - 5.7.0-1
         - 5.8.0-0
@@ -1291,6 +1285,7 @@ affected:
         - 26.11.16-5
         - 26.11.16-6
         - 26.11.16-7
+        - 26.11.16-8
         - 26.9.10-0
         - 26.9.10-1
         - 26.9.10-10
@@ -1444,6 +1439,7 @@ affected:
         - 1.9.0.1-13
         - 1.9.0.1-14
         - 1.9.0.2-14
+        - 1.9.0.2-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -1706,8 +1702,15 @@ affected:
         name: k8s-sidecar
         purl: pkg:deb/dhi/k8s-sidecar
       ranges:
-        - events:
-            - introduced: 2.10.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.14.1-1
+          events:
+            - introduced: "0"
+            - fixed: 2.14.1-1
           type: ECOSYSTEM
       versions:
         - 2.10.1-0
@@ -1720,21 +1723,6 @@ affected:
         - 2.11.2-3
         - 2.13.3-0
         - 2.14.1-0
-        - 2.14.1-1
-        - 2.14.1-2
-        - 2.14.1-3
-        - 2.14.2-0
-        - 2.14.3-0
-        - 2.14.3-1
-        - 2.14.3-10
-        - 2.14.3-2
-        - 2.14.3-3
-        - 2.14.3-4
-        - 2.14.3-5
-        - 2.14.3-6
-        - 2.14.3-7
-        - 2.14.3-8
-        - 2.14.3-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -2777,7 +2765,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'urllib3 is an HTTP client library for Python. From 2.6.2 until 2.8.0, HTTPResponse.stream and HTTPResponse.read_chunked can enter an infinite loop because the Deflate decoder retains trailing bytes as unconsumed input after reaching end-of-stream and repeatedly decodes them without progress. The issue occurs when an untrusted server sends a chunked Deflate response whose decoded body exceeds a positive finite chunk size and whose encoded body has trailing bytes, specifically a response with Transfer-Encoding: chunked and Content-Encoding: deflate, content decoding enabled, and the positive finite amt=N streaming chunk size. The attack mechanism is that a malicious server returns a compressed chunked response with trailing bytes after the Deflate stream. The impact is excessive CPU usage and a request that does not complete, and network read timeouts do not interrupt the loop because no further socket read occurs. This issue is fixed in version 2.8.0.'
 id: DHI-sio7-nl6f-2hkg-xz72
-modified: "2026-11-27T15:28:50Z"
+modified: "2026-11-28T07:59:06Z"
 published: "2026-11-19T21:18:15Z"
 references:
     - type: ADVISORY

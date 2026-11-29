@@ -231,6 +231,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 1.11.1-r0
+        - 1.11.1-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -798,6 +799,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 1.11.1-r0
+        - 1.11.1-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1192,6 +1194,7 @@ affected:
         - 1.42.3-2
         - 1.42.3-20
         - 1.42.3-21
+        - 1.42.3-22
         - 1.42.3-3
         - 1.42.3-4
         - 1.42.3-5
@@ -1277,6 +1280,7 @@ affected:
         - 5.10.0-6
         - 5.10.0-7
         - 5.10.0-8
+        - 5.10.0-9
         - 5.7.0-0
         - 5.7.0-1
         - 5.8.0-0
@@ -1311,6 +1315,7 @@ affected:
         - 26.11.16-5
         - 26.11.16-6
         - 26.11.16-7
+        - 26.11.16-8
         - 26.9.10-0
         - 26.9.10-1
         - 26.9.10-10
@@ -1464,6 +1469,7 @@ affected:
         - 1.9.0.1-13
         - 1.9.0.1-14
         - 1.9.0.2-14
+        - 1.9.0.2-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -1854,6 +1860,8 @@ affected:
           type: ECOSYSTEM
       versions:
         - 1.11.1-0
+        - 1.11.1-1
+        - 1.11.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -2801,7 +2809,7 @@ database_specific:
         - legacy_package_image_owner
 details: urllib3 is an HTTP client library for Python. From 1.26.0 until 2.8.0, the proxy_ssl_context, proxy_assert_hostname, proxy_assert_fingerprint, ssl_context, cert_reqs, verify_mode, use_forwarding_for_https=True, and CERT_NONE configuration paths fail to remain separated because target-server TLS settings are incorrectly applied to the HTTPS proxy connection. The trigger is that an application uses an HTTPS proxy and configures target-server TLS settings that must remain separate from the proxy TLS handshake, including HTTPS forwarding with target-specific identity or credentials. Applying cert_reqs=CERT_NONE can overwrite proxy_ssl_context.verify_mode in place, and the mutation persists so later connections reusing the same context may connect to the HTTPS proxy without certificate verification. The attack mechanism is that an attacker intercepts and impersonates the HTTPS proxy after the effective proxy policy accepts the attacker's certificate. The impact is that the attacker can observe or modify forwarded traffic or receive a target TLS client certificate, while CONNECT tunneling still preserves the separate end-to-end target TLS connection. This issue is fixed in version 2.8.0.
 id: DHI-c3gj-ovvi-bpta-obtf
-modified: "2026-11-27T22:54:45Z"
+modified: "2026-11-28T13:35:06Z"
 published: "2026-11-19T21:18:15Z"
 references:
     - type: ADVISORY
