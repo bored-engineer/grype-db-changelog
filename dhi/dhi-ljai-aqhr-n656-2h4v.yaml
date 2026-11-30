@@ -7,58 +7,20 @@ affected:
         name: uv
         purl: pkg:deb/dhi/uv
       ranges:
-        - events:
-            - introduced: 0.11.22-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 0.12.7-0
+          events:
+            - introduced: 0.12.4-0
+            - fixed: 0.12.7-0
           type: ECOSYSTEM
       versions:
-        - 0.11.22-0
-        - 0.11.26-0
-        - 0.11.27-0
-        - 0.11.28-0
-        - 0.12.1-0
-        - 0.12.10-0
-        - 0.12.11-0
-        - 0.12.12-0
-        - 0.12.13-0
-        - 0.12.15-0
-        - 0.12.17-0
-        - 0.12.18-0
-        - 0.12.19-0
-        - 0.12.2-0
-        - 0.12.20-0
-        - 0.12.21-0
-        - 0.12.22-0
-        - 0.12.23-0
-        - 0.12.24-0
-        - 0.12.3-0
         - 0.12.4-0
         - 0.12.5-0
         - 0.12.6-0
-        - 0.12.7-0
-        - 0.12.8-0
-        - 0.12.9-0
-        - 0.13.0-0
-        - 0.13.1-0
-        - 0.13.10-0
-        - 0.13.10-1
-        - 0.13.10-2
-        - 0.13.10-3
-        - 0.13.10-4
-        - 0.13.10-5
-        - 0.13.2-0
-        - 0.13.4-0
-        - 0.13.4-1
-        - 0.13.5-0
-        - 0.13.6-0
-        - 0.13.7-0
-        - 0.13.7-1
-        - 0.13.7-2
-        - 0.13.7-3
-        - 0.13.8-0
-        - 0.13.8-1
-        - 0.13.9-0
-        - 0.13.9-1
-        - 0.13.9-2
 details: |-
     cap-primitives resolves a path inside a sandboxed directory one component at a time and opens the last component with `O_NOFOLLOW`, so that a symlink there cannot lead out of the directory. When the path ended in `/`, the resolver added the slash back to the last component before opening it. With a trailing slash the operating system no longer treats that component as the last one, so `O_NOFOLLOW` does not apply, the symlink is followed, and the resulting file descriptor was returned without further checks.
 
@@ -68,7 +30,7 @@ details: |-
 
     The fix stops re-adding the trailing slash and is in 3.4.6 and 4.0.3.
 id: DHI-ljai-aqhr-n656-2h4v
-modified: "2026-11-28T10:01:17Z"
+modified: "2026-11-29T09:24:26Z"
 published: "2026-11-13T23:37:21Z"
 references:
     - type: ADVISORY

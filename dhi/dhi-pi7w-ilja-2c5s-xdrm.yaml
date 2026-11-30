@@ -8,7 +8,7 @@ affected:
         purl: pkg:apk/dhi/libxml2
       ranges:
         - events:
-            - introduced: 2.13.9-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 2.13.9-r0
@@ -22,14 +22,19 @@ affected:
         name: libxml2
         purl: pkg:apk/dhi/libxml2
       ranges:
-        - events:
-            - introduced: 2.13.9-r2
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 2.13.9-r4
+          events:
+            - introduced: "0"
+            - fixed: 2.13.9-r4
           type: ECOSYSTEM
       versions:
         - 2.13.9-r2
         - 2.13.9-r3
-        - 2.13.9-r4
-        - 2.13.9-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -37,8 +42,15 @@ affected:
         name: libxml2
         purl: pkg:deb/dhi/libxml2
       ranges:
-        - events:
-            - introduced: 2.12.7+dfsg+really2.9.14-2.1+deb13u2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3
+          events:
+            - introduced: "0"
+            - fixed: 2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3
           type: ECOSYSTEM
       versions:
         - 2.12.7+dfsg+really2.9.14-2.1+deb13u2+dhi1
@@ -47,10 +59,9 @@ affected:
         - 2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi0
         - 2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi1
         - 2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi2
-        - 2.12.7+dfsg+really2.9.14-2.1+deb13u3+dhi3
 details: In xinclude in libxml2 before 2.15.4, xmlXIncludeProcess and xmlXIncludeProcessTree do not propagate parseFlags. This has security relevance for, for example, the XML_PARSE_NONET flag, if (without it) a custom resource loader accesses the internet and triggers XML external entity injection, SSRF, or a denial of service (e.g., for an attacker-controlled internet resource that is intentionally slow).
 id: DHI-pi7w-ilja-2c5s-xdrm
-modified: "2026-11-24T22:57:11Z"
+modified: "2026-11-29T11:55:18Z"
 published: "2026-11-10T00:52:42Z"
 references:
     - type: ADVISORY

@@ -8,7 +8,7 @@ affected:
         purl: pkg:apk/dhi/openssh
       ranges:
         - events:
-            - introduced: 10.2_p1-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 10.2_p1-r0
@@ -22,14 +22,18 @@ affected:
         name: openssh
         purl: pkg:apk/dhi/openssh
       ranges:
-        - events:
-            - introduced: 10.2_p1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 10.3_p1-r0
+          events:
+            - introduced: "0"
+            - fixed: 10.3_p1-r0
           type: ECOSYSTEM
       versions:
         - 10.2_p1-r0
-        - 10.3_p1-r0
-        - 10.3_p1-r1
-        - 10.3_p1-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -37,19 +41,23 @@ affected:
         name: openssh
         purl: pkg:deb/dhi/openssh
       ranges:
-        - events:
-            - introduced: 1:10.0p1-7+deb13u2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1:10.0p1-7+deb13u4+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 1:10.0p1-7+deb13u4+dhi1
           type: ECOSYSTEM
       versions:
         - 1:10.0p1-7+deb13u2dhi0
         - 1:10.0p1-7+deb13u4+dhi0
-        - 1:10.0p1-7+deb13u4+dhi1
-        - 1:10.0p1-7+deb13u4+dhi2
-        - 1:10.0p1-7+deb13u4+dhi3
         - 1:10.0p1-7+deb13u4dhi0
 details: OpenSSH before 10.3 can use unintended ECDSA algorithms. Listing of any ECDSA algorithm in PubkeyAcceptedAlgorithms or HostbasedAcceptedAlgorithms is misinterpreted to mean all ECDSA algorithms.
 id: DHI-ukmt-5xrg-k3fh-djhn
-modified: "2026-11-24T23:54:34Z"
+modified: "2026-11-29T12:29:17Z"
 published: "2026-11-11T19:03:43Z"
 references:
     - type: ADVISORY

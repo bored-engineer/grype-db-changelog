@@ -2036,8 +2036,15 @@ affected:
         name: node-exporter
         purl: pkg:apk/dhi/node-exporter
       ranges:
-        - events:
-            - introduced: 1.10.2-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.11.1-r1
+          events:
+            - introduced: "0"
+            - fixed: 1.11.1-r1
           type: ECOSYSTEM
       versions:
         - 1.10.2-r0
@@ -2045,28 +2052,6 @@ affected:
         - 1.10.2-r2
         - 1.10.2-r3
         - 1.11.0-r0
-        - 1.11.1-r1
-        - 1.11.1-r2
-        - 1.11.1-r3
-        - 1.11.1-r4
-        - 1.11.1-r5
-        - 1.11.1-r6
-        - 1.11.1-r7
-        - 1.12.0-r0
-        - 1.12.1-r0
-        - 1.12.1-r1
-        - 1.12.1-r10
-        - 1.12.1-r11
-        - 1.12.1-r2
-        - 1.12.1-r3
-        - 1.12.1-r4
-        - 1.12.1-r5
-        - 1.12.1-r6
-        - 1.12.1-r7
-        - 1.12.1-r8
-        - 1.12.1-r9
-        - 1.13.0-r0
-        - 1.13.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -3067,7 +3052,7 @@ database_specific:
         - legacy_package_image_owner
 details: Validating certificate chains which use policies is unexpectedly inefficient when certificates in the chain contain a very large number of policy mappings, possibly causing denial of service. This only affects validation of otherwise trusted certificate chains, issued by a root CA in the VerifyOptions.Roots CertPool, or in the system certificate pool.
 id: DHI-nk2f-4r6e-icln-lat2
-modified: "2026-11-28T14:05:57Z"
+modified: "2026-11-29T18:14:32Z"
 published: "2026-11-19T21:09:05Z"
 references:
     - type: ADVISORY

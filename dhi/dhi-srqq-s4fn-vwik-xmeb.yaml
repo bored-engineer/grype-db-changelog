@@ -7,8 +7,15 @@ affected:
         name: curl
         purl: pkg:apk/dhi/curl
       ranges:
-        - events:
-            - introduced: 8.17.0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.20.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 8.20.0-r0
           type: ECOSYSTEM
       versions:
         - 8.17.0
@@ -16,12 +23,6 @@ affected:
         - 8.18.0
         - 8.18.0-r0
         - 8.19.0-r0
-        - 8.20.0-r0
-        - 8.20.0-r1
-        - 8.21.0-r0
-        - 8.22.0-r0
-        - 8.23.0-r0
-        - 8.23.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -29,8 +30,15 @@ affected:
         name: curl
         purl: pkg:deb/dhi/curl
       ranges:
-        - events:
-            - introduced: 8.14.1-2+deb13u2dhi2
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.14.1-2+deb13u5+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 8.14.1-2+deb13u5+dhi0
           type: ECOSYSTEM
       versions:
         - 8.14.1-2+deb13u2dhi2
@@ -43,10 +51,6 @@ affected:
         - 8.14.1-2+deb13u3dhi0
         - 8.14.1-2+deb13u4+dhi0
         - 8.14.1-2+deb13u4+dhi1
-        - 8.14.1-2+deb13u5+dhi0
-        - 8.14.1-2+deb13u7+dhi0
-        - 8.14.1-2+deb13u7+dhi1
-        - 8.19.0-dhi1
 details: |-
     Successfully using libcurl to do a transfer over a specific HTTP proxy
     (`proxyA`) with **Digest** authentication and then changing the proxy host to
@@ -54,7 +58,7 @@ details: |-
     libcurl wrongly pass on the `Proxy-Authorization:` header field meant for
     `proxyA`, to `proxyB`.
 id: DHI-srqq-s4fn-vwik-xmeb
-modified: "2026-11-25T21:18:12Z"
+modified: "2026-11-29T11:07:31Z"
 published: "2026-11-11T15:41:32Z"
 references:
     - type: ADVISORY

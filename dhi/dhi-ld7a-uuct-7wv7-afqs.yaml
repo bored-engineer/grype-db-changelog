@@ -1,0 +1,38 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: m4
+        purl: pkg:deb/dhi/m4
+      ranges:
+        - events:
+            - introduced: 1.4.19-8dhi0
+          type: ECOSYSTEM
+      versions:
+        - 1.4.19-8+deb13u0+dhi1
+        - 1.4.19-8+dhi1
+        - 1.4.19-8dhi0
+details: |-
+    GNU m4 contains an integer overflow vulnerability in reload_frozen_state() in src/freeze.c. When processing a malicious frozen-state file via the -R option, an attacker can trigger an oversized allocation request that crashes the program, causing denial of service.
+
+
+    This issue was fixed in commit 69aef802fb25ab600d37210f44e5128633cbc432.
+id: DHI-ld7a-uuct-7wv7-afqs
+modified: "2026-11-29T22:03:17Z"
+published: "2026-11-29T22:03:17Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-107189
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-ld7a-uuct-7wv7-afqs
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-107189
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: GNU m4 contains an integer overflow vulnerability in reload_frozen_state() in src/freeze.c. When processing a malicious…
+upstream:
+    - CVE-2026-107189

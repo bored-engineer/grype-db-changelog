@@ -7,16 +7,21 @@ affected:
         name: musl
         purl: pkg:apk/dhi/musl
       ranges:
-        - events:
-            - introduced: 1.2.5
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-21"
+                      kind: advisory
+                      version: 1.2.5-r23
+          events:
+            - introduced: "0"
+            - fixed: 1.2.5-r23
           type: ECOSYSTEM
       versions:
         - 1.2.5
         - 1.2.5-r10
         - 1.2.5-r21
         - 1.2.5-r22
-        - 1.2.5-r23
-        - 1.2.5-r24
     - database_specific:
         owner_kind: HSP
       package:
@@ -33,13 +38,14 @@ affected:
         - 3.1.2-r2
         - 3.1.2-r3
         - 3.1.2-r4
+        - 3.1.2-r5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: An issue was discovered in musl libc 0.7.10 through 1.2.6. Stack-based memory corruption can occur during qsort of very large arrays, due to incorrectly implemented double-word primitives. The number of elements must exceed about seven million, i.e., the 32nd Leonardo number on 32-bit platforms (or the 64th Leonardo number on 64-bit platforms, which is not practical).
 id: DHI-6upr-3dya-uwmn-fx3x
-modified: "2026-11-25T01:27:26Z"
+modified: "2026-11-29T11:07:08Z"
 published: "2026-11-21T07:39:11Z"
 references:
     - type: ADVISORY
