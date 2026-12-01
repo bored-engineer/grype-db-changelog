@@ -321,6 +321,7 @@ affected:
         - 0.9.0-r3
         - 0.9.0-r4
         - 0.9.0-r5
+        - 0.9.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -334,6 +335,7 @@ affected:
       versions:
         - 1.0.0-r0
         - 1.0.0-r1
+        - 1.1.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -557,6 +559,8 @@ affected:
         - 1.100.1-r0
         - 1.101.0-r0
         - 1.101.1-r0
+        - 1.101.2-r0
+        - 1.101.4-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -1066,6 +1070,7 @@ affected:
         - 0.9.0-r3
         - 0.9.0-r4
         - 0.9.0-r5
+        - 0.9.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -1079,6 +1084,7 @@ affected:
       versions:
         - 1.0.0-r0
         - 1.0.0-r1
+        - 1.1.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1290,6 +1296,8 @@ affected:
         - 1.100.1-r0
         - 1.101.0-r0
         - 1.101.1-r0
+        - 1.101.2-r0
+        - 1.101.4-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -1598,6 +1606,7 @@ affected:
         - 1.7.22-8
         - 1.7.22-9
         - 1.7.23-0
+        - 1.7.23-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2089,6 +2098,7 @@ affected:
         - 0.9.0-4
         - 0.9.0-5
         - 0.9.0-6
+        - 0.9.0-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -2104,6 +2114,7 @@ affected:
         - 1.0.0-1
         - 1.0.0-2
         - 1.0.0-3
+        - 1.1.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2339,6 +2350,8 @@ affected:
         - 1.100.1-0
         - 1.101.0-0
         - 1.101.1-0
+        - 1.101.2-0
+        - 1.101.4-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -2435,6 +2448,7 @@ affected:
         - 6.1.0-42
         - 6.1.0-43
         - 6.1.0-44
+        - 6.1.0-45
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -2831,7 +2845,7 @@ database_specific:
         - legacy_package_image_owner
 details: Glob matches files using patterns the shell uses. From 9.0.0 until 14.0.2, abort branches in src/walker.ts, including GlobUtil.walkCB(), GlobUtil.walkCB2(), GlobUtil.walkCBSync(), and GlobUtil.walkCB2Sync(), invoke the callbacks without returning. After AbortSignal or AbortSignal.timeout() rejects or emits an error, execution can continue into processor.processPatterns(), readdirCB(), and recursive traversal. The issue affects glob() and globStream() when applications expose attacker-influenced patterns or directory trees and rely on cancellation as a traversal budget. Repeated timed-out requests can stack background filesystem operations and CPU work, degrading worker throughput or service availability; no confidentiality or integrity impact was observed. This issue is fixed in 14.0.2.
 id: DHI-3caa-u3ic-y3m2-thcj
-modified: "2026-11-28T22:57:11Z"
+modified: "2026-12-01T00:00:20Z"
 published: "2026-11-19T21:04:50Z"
 references:
     - type: ADVISORY
@@ -2853,7 +2867,11 @@ references:
     - type: FIX
       url: https://github.com/isaacs/node-glob/commit/4682e8c9babee1b385202ede36389634e12076d7
     - type: FIX
+      url: https://github.com/isaacs/node-glob/commit/d94a8c8d0a89b89436d9612ebea6f9995104e05e
+    - type: FIX
       url: https://www.cve.org/CVERecord?id=CVE-2026-118773
+    - type: WEB
+      url: https://github.com/isaacs/node-glob/issues/664
     - type: WEB
       url: https://github.com/isaacs/node-glob/releases/tag/v14.0.2
 schema_version: 1.8.0

@@ -20,7 +20,7 @@ affected:
         - 1.27.4-r0
 details: Building a malicious package that uses "#cgo pkg-config:" directives could load untrusted pkg-config ".pc" files or inject unvalidated compiler and linker flags. The pkg-config flag allowlist previously permitted "--with-path=" and "--personality=", allowed "--define-variable=" values beginning with "=" or "$" (which can rewrite paths in system ".pc" files into sysroot-prefixed "-L=" or "-L$SYSROOT" linker search paths), and allowed package arguments ending in ".pc" or containing path separators or "..", which caused pkg-config to load local ".pc" files directly from the package directory. In addition, flags returned by "pkg-config --cflags" in cgoCPPFLAGS were not checked when determining whether internal linking is safe. The go command now disallows "--with-path=", "--personality=", leading "=" or "$" characters in "--define-variable=" values, and local ".pc" paths in "#cgo pkg-config:" directives, and inspects cgoCPPFLAGS when checking internal linking compatibility.
 id: DHI-ytow-dc7j-ehso-nrmz
-modified: "2026-11-26T17:40:24Z"
+modified: "2026-11-30T19:19:09Z"
 published: "2026-11-18T19:52:05Z"
 references:
     - type: ADVISORY
@@ -70,9 +70,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-102587.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-102592.html
+    - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102586.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102587.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-102592.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-97039
     - type: ADVISORY

@@ -7,14 +7,20 @@ affected:
         name: cups
         purl: pkg:apk/dhi/cups
       ranges:
-        - events:
-            - introduced: 2.4.13-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.4.18-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.4.18-r1
           type: ECOSYSTEM
       versions:
         - 2.4.13-r0
         - 2.4.16-r0
         - 2.4.18-r0
-        - 2.4.18-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -22,15 +28,19 @@ affected:
         name: cups
         purl: pkg:apk/dhi/cups
       ranges:
-        - events:
-            - introduced: 2.4.18-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.4.20-r0
+          events:
+            - introduced: "0"
+            - fixed: 2.4.20-r0
           type: ECOSYSTEM
       versions:
         - 2.4.18-r0
         - 2.4.19-r0
-        - 2.4.20-r0
-        - 2.4.20-r1
-        - 2.4.20-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -38,22 +48,25 @@ affected:
         name: cups
         purl: pkg:deb/dhi/cups
       ranges:
-        - events:
-            - introduced: 2.4.10-3+deb13u2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.4.10-3+deb13u2+dhi5
+          events:
+            - introduced: "0"
+            - fixed: 2.4.10-3+deb13u2+dhi5
           type: ECOSYSTEM
       versions:
         - 2.4.10-3+deb13u2+dhi1
         - 2.4.10-3+deb13u2+dhi2
         - 2.4.10-3+deb13u2+dhi3
         - 2.4.10-3+deb13u2+dhi4
-        - 2.4.10-3+deb13u2+dhi5
-        - 2.4.10-3+deb13u2+dhi6
-        - 2.4.10-3+deb13u2+dhi7
-        - 2.4.10-3+deb13u2+dhi8
         - 2.4.10-3+deb13u2dhi0
 details: OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.20, copy_banner() in scheduler/ipp.c uses the attacker-controlled IPP attributes-natural-language value as a directory component beneath DataDir/banners when processing a job-sheets banner. The job-sheets value must first match a registered banner basename, and the traversed path must contain a matching reachable basename; selecting an arbitrary target as demonstrated additionally requires pre-positioned path state such as a symlink with that basename. Subject to the scheduler's filesystem and sandbox access, path separators in the language value can escape the intended banner directory, make the root scheduler open the reachable file, and copy its bytes into a job-sheet spool object that a configured backend can deliver to an attacker-observable endpoint. This issue is fixed in version 2.4.20.
 id: DHI-peyu-sgcr-xc5z-jmry
-modified: "2026-11-23T14:52:25Z"
+modified: "2026-11-30T11:14:19Z"
 published: "2026-11-11T16:04:58Z"
 references:
     - type: ADVISORY

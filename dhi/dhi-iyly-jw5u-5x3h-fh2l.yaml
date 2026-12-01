@@ -7,15 +7,19 @@ affected:
         name: cups
         purl: pkg:apk/dhi/cups
       ranges:
-        - events:
-            - introduced: 2.4.18-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.4.20-r0
+          events:
+            - introduced: "0"
+            - fixed: 2.4.20-r0
           type: ECOSYSTEM
       versions:
         - 2.4.18-r0
         - 2.4.19-r0
-        - 2.4.20-r0
-        - 2.4.20-r1
-        - 2.4.20-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -23,22 +27,25 @@ affected:
         name: cups
         purl: pkg:deb/dhi/cups
       ranges:
-        - events:
-            - introduced: 2.4.10-3+deb13u2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.4.10-3+deb13u2+dhi5
+          events:
+            - introduced: "0"
+            - fixed: 2.4.10-3+deb13u2+dhi5
           type: ECOSYSTEM
       versions:
         - 2.4.10-3+deb13u2+dhi1
         - 2.4.10-3+deb13u2+dhi2
         - 2.4.10-3+deb13u2+dhi3
         - 2.4.10-3+deb13u2+dhi4
-        - 2.4.10-3+deb13u2+dhi5
-        - 2.4.10-3+deb13u2+dhi6
-        - 2.4.10-3+deb13u2+dhi7
-        - 2.4.10-3+deb13u2+dhi8
         - 2.4.10-3+deb13u2dhi0
 details: The cupsUTF32ToUTF8() function in CUPS's cups/transcode.c lacks a source-length bound and can read past the end of the source buffer, resulting in a heap out-of-bounds read. This is reachable via SNMP supply-description parsing in backend/snmp-supplies.c with attacker-controlled content.
 id: DHI-iyly-jw5u-5x3h-fh2l
-modified: "2026-11-23T14:52:25Z"
+modified: "2026-11-30T11:14:21Z"
 published: "2026-11-11T16:04:58Z"
 references:
     - type: ADVISORY

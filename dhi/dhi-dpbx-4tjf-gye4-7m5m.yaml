@@ -7,12 +7,17 @@ affected:
         name: expat
         purl: pkg:apk/dhi/expat
       ranges:
-        - events:
-            - introduced: 2.7.3-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-21"
+                      kind: advisory
+                      version: 2.8.5-r0
+          events:
+            - introduced: "0"
+            - fixed: 2.8.5-r0
           type: ECOSYSTEM
       versions:
-        - 2.10.0-r1
-        - 2.10.0-r2
         - 2.7.3-r0
         - 2.7.4-r0
         - 2.7.5-r0
@@ -21,10 +26,6 @@ affected:
         - 2.8.3-r0
         - 2.8.3-r1
         - 2.8.4-r0
-        - 2.8.5-r0
-        - 2.8.5-r1
-        - 2.9.0-r0
-        - 2.9.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -32,21 +33,22 @@ affected:
         name: expat
         purl: pkg:apk/dhi/expat
       ranges:
-        - events:
-            - introduced: 2.8.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-21"
+                      kind: advisory
+                      version: 2.8.5-r0
+          events:
+            - introduced: "0"
+            - fixed: 2.8.5-r0
           type: ECOSYSTEM
       versions:
-        - 2.10.0-r1
-        - 2.10.0-r2
         - 2.8.1-r0
         - 2.8.2-r0
         - 2.8.3-r0
         - 2.8.3-r1
         - 2.8.4-r0
-        - 2.8.5-r0
-        - 2.8.5-r1
-        - 2.9.0-r0
-        - 2.9.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -54,8 +56,15 @@ affected:
         name: expat
         purl: pkg:deb/dhi/expat
       ranges:
-        - events:
-            - introduced: 2.7.1-2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-21"
+                      kind: advisory
+                      version: 2.8.3-1~deb13u1+dhi4
+          events:
+            - introduced: "0"
+            - fixed: 2.8.3-1~deb13u1+dhi4
           type: ECOSYSTEM
       versions:
         - 2.7.1-2+dhi1
@@ -70,19 +79,13 @@ affected:
         - 2.8.3-1~deb13u1+dhi1
         - 2.8.3-1~deb13u1+dhi2
         - 2.8.3-1~deb13u1+dhi3
-        - 2.8.3-1~deb13u1+dhi4
-        - 2.8.3-1~deb13u1+dhi5
-        - 2.9.0-1~deb13u1+dhi0
-        - 2.9.0-1~deb13u1+dhi1
-        - 2.9.0-1~deb13u1+dhi2
-        - 2.9.0-1~deb13u1+dhi3
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: Expat before 2.8.5 fails to validate that a high surrogate in UTF-16 input is followed by a low surrogate, allowing malformed UTF-16 sequences to be accepted. Attackers can supply UTF-16 encoded XML containing lone high surrogates that consume the following code unit, causing Expat to pass unpaired surrogates to applications built with XML_UNICODE and to silently replace input characters in other builds.
 id: DHI-dpbx-4tjf-gye4-7m5m
-modified: "2026-11-24T19:48:50Z"
+modified: "2026-11-30T08:02:07Z"
 published: "2026-11-21T07:03:45Z"
 references:
     - type: ADVISORY
@@ -520,6 +523,10 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-98517.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-98582.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-98628.html
+    - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-100539.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-100540.html
@@ -539,6 +546,10 @@ references:
       url: https://linux.oracle.com/errata/ELSA-2026-98478.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-98517.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-98582.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-98628.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-93990
     - type: ADVISORY

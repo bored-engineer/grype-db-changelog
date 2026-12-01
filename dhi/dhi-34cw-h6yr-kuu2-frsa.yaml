@@ -7,8 +7,15 @@ affected:
         name: curl
         purl: pkg:apk/dhi/curl
       ranges:
-        - events:
-            - introduced: 8.17.0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.23.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 8.23.0-r0
           type: ECOSYSTEM
       versions:
         - 8.17.0
@@ -20,8 +27,6 @@ affected:
         - 8.20.0-r1
         - 8.21.0-r0
         - 8.22.0-r0
-        - 8.23.0-r0
-        - 8.23.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -29,15 +34,20 @@ affected:
         name: curl
         purl: pkg:apk/dhi/curl
       ranges:
-        - events:
-            - introduced: 8.20.0-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.22.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 8.22.0-r1
           type: ECOSYSTEM
       versions:
         - 8.20.0-r1
         - 8.21.0-r0
         - 8.22.0-r0
-        - 8.22.0-r1
-        - 8.23.0-r0
 details: |-
     When invoked with `--remote-header-name` (`-J`), curl fails to preserve its
     documented anti-clobbering protection if an intermediate 103 Early Hints
@@ -47,7 +57,7 @@ details: |-
     `Content-Disposition` header despite the presence of the `-J` non-overwrite
     constraint.
 id: DHI-34cw-h6yr-kuu2-frsa
-modified: "2026-11-25T01:27:44Z"
+modified: "2026-11-30T08:55:32Z"
 published: "2026-11-11T15:41:32Z"
 references:
     - type: ADVISORY

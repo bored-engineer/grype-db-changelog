@@ -20,7 +20,7 @@ affected:
         - 1.27.4-r0
 details: When using GCC, building a malicious package that uses cgo could cause arbitrary command execution at link time via untrusted GCC spec files ("specs" or "*.spec"). When linking with "-fopenmp", "-fopenacc", or "-fsanitize=" in "#cgo LDFLAGS", GCC's built-in link spec evaluates "%:include(libgomp.spec)" or "%:include(libsanitizer.spec)" and searches for spec files in "-L" and sysroot directories (including subdirectories and multilib sibling directories such as "../lib64"), as well as the working directory when "-fopenmp" or "-fopenacc" is used or when "-fsanitize=" is combined with "-static" or "-static-lib*". The go command now rejects "-L", "-isysroot", and "-Wl,-syslibroot" directories (and the working and package directories when applicable) that contain GCC spec files, and disallows "@" and "-" prefixes in "-fsanitize=" compiler flag values.
 id: DHI-txpy-qbqh-pigy-g5u7
-modified: "2026-11-26T17:38:32Z"
+modified: "2026-11-30T19:19:09Z"
 published: "2026-11-18T19:52:05Z"
 references:
     - type: ADVISORY
@@ -70,9 +70,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-102587.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-102592.html
+    - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102586.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102587.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-102592.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-97034
     - type: ADVISORY

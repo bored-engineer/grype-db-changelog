@@ -20,7 +20,7 @@ affected:
         - 1.27.4-r0
 details: Building a malicious package that uses "//go:cgo_import_dynamic" or links against a crafted PE object on Windows could pass unsafe library arguments to the external linker. The compiler only checked the first character of the library name in "//go:cgo_import_dynamic" directives and skipped validation in cgo-generated files. In addition, on Windows, "cmd/cgo" and "cmd/link" did not validate imported DLL names extracted from PE object files before emitting "-l<name>" flags for the external linker, allowing a crafted DLL name containing ".." path traversal or special characters to reference arbitrary files on disk. The compiler now validates every character of the library name in "//go:cgo_import_dynamic" directives (including in cgo-generated files on Windows) and rejects ".." path traversal, and "cmd/cgo" and "cmd/link" reject PE imported DLL names containing path separators, "..", ":", or leading "-" or "@".
 id: DHI-eyaj-ycl6-2xrf-y43p
-modified: "2026-11-26T17:40:24Z"
+modified: "2026-11-30T19:19:09Z"
 published: "2026-11-18T19:52:05Z"
 references:
     - type: ADVISORY
@@ -70,9 +70,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-102587.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-102592.html
+    - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102586.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102587.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-102592.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-97042
     - type: ADVISORY
