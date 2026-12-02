@@ -967,6 +967,8 @@ affected:
         - 1.110.2-2
         - 1.110.3-0
         - 1.110.3-1
+        - 1.111.0-0
+        - 1.111.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1105,6 +1107,8 @@ affected:
         - 1.104.9-1
         - 1.104.9-10
         - 1.104.9-11
+        - 1.104.9-12
+        - 1.104.9-13
         - 1.104.9-2
         - 1.104.9-3
         - 1.104.9-4
@@ -1138,6 +1142,8 @@ affected:
         - 1.105.7-13
         - 1.105.7-14
         - 1.105.7-15
+        - 1.105.7-16
+        - 1.105.7-17
         - 1.105.7-2
         - 1.105.7-3
         - 1.105.7-4
@@ -1169,6 +1175,8 @@ affected:
         - 1.106.12-3
         - 1.106.12-4
         - 1.106.12-5
+        - 1.106.12-6
+        - 1.106.12-7
         - 1.106.2-0
         - 1.106.3-0
         - 1.106.4-0
@@ -1505,6 +1513,8 @@ affected:
         - 6.1.0-42
         - 6.1.0-43
         - 6.1.0-44
+        - 6.1.0-45
+        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -1554,7 +1564,7 @@ affected:
         - 0.15.4-9
 details: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.5, constructed string and indefinite-length ANY decoding repeatedly concatenates each fragment onto a growing bytes value. Attacker-controlled BER or CER data can use many constructed OCTET STRING or character-string fragments. DER rejects constructed OCTET STRING without a schema, but accepts its definite-length form when asn1Spec selects univ.OctetString; it also accepts constructed character strings such as UTF8String without a schema, even though those encodings are not valid DER. The separate indefinite-length ANY path is reachable in BER and CER when asn1Spec selects univ.Any; DER rejects indefinite lengths. OctetStringPayloadDecoder uses growing header concatenation and AnyPayloadDecoder.indefLenValueDecoder uses growing chunk concatenation, repeatedly copying an increasing prefix and causing quadratic work. A sufficiently fragmented value can occupy decoding workers and cause CPU exhaustion without confidentiality or integrity impact. This issue is fixed in version 0.6.5.
 id: DHI-vyaw-sxs2-4l76-esn2
-modified: "2026-11-30T22:54:17Z"
+modified: "2026-12-01T23:55:27Z"
 published: "2026-11-20T16:52:06Z"
 references:
     - type: ADVISORY
@@ -1572,6 +1582,8 @@ references:
     - type: ADVISORY
       url: https://access.redhat.com/errata/RHSA-2026:103254
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:104949
+    - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-119195
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2/ALAS-2026-4104.html
@@ -1582,9 +1594,15 @@ references:
     - type: ADVISORY
       url: https://errata.almalinux.org/8/ALSA-2026-103254.html
     - type: ADVISORY
+      url: https://errata.almalinux.org/8/ALSA-2026-104949.html
+    - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2026:102154
     - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2026:103254
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104732
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104949
     - type: ADVISORY
       url: https://github.com/advisories/GHSA-9m75-vc3g-4x39
     - type: ADVISORY
@@ -1594,9 +1612,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-103254.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-104780.html
+    - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102154.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-103254.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-104780.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-119195
     - type: ADVISORY

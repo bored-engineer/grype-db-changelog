@@ -38,9 +38,31 @@ affected:
           type: ECOSYSTEM
       versions:
         - 1.22.2-r1
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: krb5
+        purl: pkg:deb/dhi/krb5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.21.3-5+deb13u1+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 1.21.3-5+deb13u1+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 1.21.3-5+deb13u1+dhi0
+        - 1.21.3-5+deb13u1+dhi1
+        - 1.21.3-5dhi0
+        - 1.21.3-5dhi1
 details: MIT krb5 through 1.22.2 contains a NULL pointer dereference vulnerability in the KDC's get_pac_princ_with_realm() that returns success while leaving the client principal NULL on malformed names. A malicious or compromised cross-realm trusted KDC can send an S4U2Proxy request with a PAC carrying a malformed client name to crash krb5kdc and deny authentication.
 id: DHI-2uox-nc7f-cmdo-e3if
-modified: "2026-11-30T22:42:03Z"
+modified: "2026-12-01T05:56:18Z"
 published: "2026-11-11T16:06:05Z"
 references:
     - type: ADVISORY

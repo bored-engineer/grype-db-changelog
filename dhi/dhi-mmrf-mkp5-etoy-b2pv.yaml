@@ -546,13 +546,21 @@ affected:
             - introduced: "0"
             - fixed: 3.15.0-0
           type: ECOSYSTEM
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: python3.13
+        purl: pkg:deb/dhi/python3.13
+      versions:
+        - 3.13.5-2+deb13u5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: "The tarfile module's tar and data\n extraction filters created directories outside the destination for \nmembers whose name leaves the destination and returns to it, such as ../evil/../dest/sub/file. The containment check used the resolved path, but intermediate directories were created from the name as given.\n\nOnly\n empty directories are created outside the destination. Member contents \nare still extracted inside it. To return to the destination the member's\n name must contain the destination directory's own final component, so \nextraction into a secure randomised directory is not affected.\n\nThis affects POSIX platforms only. On Windows, .. components are collapsed before the path reaches the filesystem, so the directories outside the destination are never created."
 id: DHI-mmrf-mkp5-etoy-b2pv
-modified: "2026-11-30T05:57:36Z"
+modified: "2026-12-01T17:22:26Z"
 published: "2026-11-19T20:55:48Z"
 references:
     - type: ADVISORY
@@ -574,6 +582,8 @@ references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-19672
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:77028
+    - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3229.html
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3230.html
@@ -581,6 +591,8 @@ references:
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3231.html
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3232.html
+    - type: ADVISORY
+      url: https://errata.almalinux.org/8/ALSA-2026-77028.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-19672
     - type: ADVISORY

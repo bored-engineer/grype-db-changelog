@@ -1,0 +1,169 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: openssl
+        purl: pkg:apk/dhi/openssl
+      ranges:
+        - events:
+            - introduced: 3.5.4-r0
+          type: ECOSYSTEM
+      versions:
+        - 3.5.4-r0
+        - 3.5.5-r0
+        - 3.5.5_git20260330-r1
+        - 3.5.6-r0
+        - 3.5.6-r1
+        - 3.5.7-r0
+        - 3.5.7-r1
+        - 3.5.8-r0
+        - 3.5.8-r1
+        - 3.5.9-r0
+        - 3.5.9-r1
+        - 3.5.9-r2
+        - 3.5.9-r3
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: openssl-provider-fips
+        purl: pkg:apk/dhi/openssl-provider-fips
+      ranges:
+        - events:
+            - introduced: 3.1.2-r0
+          type: ECOSYSTEM
+      versions:
+        - 3.1.2-r0
+        - 3.1.2-r1
+        - 3.1.2-r2
+        - 3.1.2-r3
+        - 3.1.2-r4
+        - 3.1.2-r5
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: openssl
+        purl: pkg:apk/dhi/openssl
+      ranges:
+        - events:
+            - introduced: 3.5.6-r1
+          type: ECOSYSTEM
+      versions:
+        - 3.5.10-r0
+        - 3.5.10-r2
+        - 3.5.6-r1
+        - 3.5.7-r0
+        - 3.5.7-r1
+        - 3.5.8-r1
+        - 3.5.9-r0
+        - 3.5.9-r2
+        - 3.5.9-r3
+        - 3.5.9-r4
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: openssl-provider-fips
+        purl: pkg:apk/dhi/openssl-provider-fips
+      ranges:
+        - events:
+            - introduced: 3.1.2-r3
+          type: ECOSYSTEM
+      versions:
+        - 3.1.2-r3
+        - 3.1.2-r4
+        - 3.1.2-r5
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: openssl
+        purl: pkg:deb/dhi/openssl
+      ranges:
+        - events:
+            - introduced: 3.5.5-1~deb13u2dhi0
+          type: ECOSYSTEM
+      versions:
+        - 3.5.5-1~deb13u2dhi0
+        - 3.5.6-1~deb13u1+dhi0
+        - 3.5.6-1~deb13u1+dhi1
+        - 3.5.6-1~deb13u1+dhi2
+        - 3.5.6-1~deb13u1+fips+dhi0
+        - 3.5.6-1~deb13u1+fips+dhi1
+        - 3.5.6-1~deb13u1+fips+dhi2
+        - 3.5.6-1~deb13u1dhi0
+        - 3.5.6-1~deb13u2+dhi0
+        - 3.5.6-1~deb13u2+dhi1
+        - 3.5.6-1~deb13u2+dhi2
+        - 3.5.6-1~deb13u2+dhi3
+        - 3.5.6-1~deb13u2+fips+dhi0
+        - 3.5.6-1~deb13u2+fips+dhi1
+        - 3.5.7-1~deb13u2+dhi0
+        - 3.5.7-1~deb13u2+dhi1
+        - 3.5.7-1~deb13u2+fips+dhi0
+        - 3.5.7-1~deb13u3+dhi0
+        - 3.5.7-1~deb13u3+dhi1
+        - 3.5.7-1~deb13u3+dhi2
+        - 3.5.7-1~deb13u3+dhi3
+        - 3.5.7-1~deb13u3+fips+dhi0
+        - 3.5.9-1~deb13u1+dhi0
+        - 3.5.9-1~deb13u1+dhi1
+        - 3.5.9-1~deb13u1+dhi2
+        - 3.5.9-1~deb13u1+fips+dhi0
+        - 3.5.9-1~deb13u1+fips+dhi1
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: |-
+    Issue summary: An application that passes additional authenticated data to
+    EVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using
+    AES-SIV may have that data excluded from authentication, while the call still
+    reports success.
+
+    Impact summary: Data an application intended to authenticate within a message
+    is silently left unauthenticated. An attacker can forge the AAD in messages
+    sent or received by such an application.
+
+    CWE: CWE-345: Insufficient Verification of Data Authenticity
+
+    Description: AES-SIV in the default provider is an AEAD mode, and
+    EVP_EncryptUpdate() and EVP_DecryptUpdate() are expected to fold every piece
+    of additional authenticated data (AAD) into the S2V state before the tag is
+    computed. When an application supplies AAD after the plaintext,
+    aes_siv_cipher() still hands it to ossl_siv128_aad(), but the tag has already
+    been computed and that state is never read again. The call returns success and
+    leaves nothing on the error queue.
+
+    Only applications that use AES-SIV through the default provider and pass AAD
+    in that order are exposed. The usual sequence, setting the tag and supplying
+    AAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS
+    implementations do not use AES-SIV this way. Other AEAD ciphers either reject
+    late AAD or authenticate it.
+
+    A signer that supplies AAD after the plaintext produces a tag covering only
+    the AAD sent before it, so an attacker can drop the later AAD and the message
+    still verifies. The severity is Low because the flaw depends on an unusual
+    call order chosen by the application.
+
+    FIPS impact: no
+    The AES-SIV algorithms are not FIPS validated.
+id: DHI-7zfa-45ah-ec42-75rn
+modified: "2026-12-01T21:07:57Z"
+published: "2026-12-01T21:07:57Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-120666
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-7zfa-45ah-ec42-75rn
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-120666
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-120666
+schema_version: 1.8.0
+summary: 'Issue summary: An application that passes additional authenticated data to'
+upstream:
+    - CVE-2026-120666

@@ -7,15 +7,36 @@ affected:
         name: libxtst
         purl: pkg:apk/dhi/libxtst
       ranges:
-        - events:
-            - introduced: 1.2.5-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.2.6-r0
+          events:
+            - introduced: "0"
+            - fixed: 1.2.6-r0
           type: ECOSYSTEM
       versions:
         - 1.2.5-r0
-        - 1.2.6-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libxtst
+        purl: pkg:deb/dhi/libxtst
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 2:1.2.5-1+deb13u0+dhi1
+        - 2:1.2.5-1+deb13u0+dhi2
+        - 2:1.2.5-1+dhi0
+        - 2:1.2.5-1+dhi1
 details: A malicious X server could send malformed  RECORD EnableContext reolies that can cause a X client using the parse_reply_call_callback function in libXtst before 1.2.6 to enter a endless loop.
 id: DHI-tqcl-vpr5-t53i-scfx
-modified: "2026-11-24T13:27:35Z"
+modified: "2026-12-01T15:44:33Z"
 published: "2026-11-11T19:00:00Z"
 references:
     - type: ADVISORY

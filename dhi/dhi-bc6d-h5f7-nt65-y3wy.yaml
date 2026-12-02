@@ -98,6 +98,7 @@ affected:
         - 0.7.2-r20
         - 0.7.2-r21
         - 0.7.2-r22
+        - 0.7.2-r23
         - 0.7.2-r3
         - 0.7.2-r4
         - 0.7.2-r5
@@ -203,6 +204,7 @@ affected:
         - 0.7.2-r20
         - 0.7.2-r21
         - 0.7.2-r22
+        - 0.7.2-r23
         - 0.7.2-r3
         - 0.7.2-r4
         - 0.7.2-r5
@@ -379,6 +381,7 @@ affected:
         - 0.7.2-20
         - 0.7.2-21
         - 0.7.2-22
+        - 0.7.2-23
         - 0.7.2-3
         - 0.7.2-4
         - 0.7.2-5
@@ -411,7 +414,7 @@ details: |-
     ### Impact
      remote unauthenticated network peer that can speak SPDY/3.1 to a Netty pipeline containing `SpdyFrameCodec` can trigger resource-exhaustion denial of service. The required guards are satisfied by a complete valid SETTINGS frame using the expected SPDY version, a length of `4 + numSettings * 8`, and IDs within the accepted 24-bit range; the verified PoC uses `numSettings=262144` and `wire_bytes=2097164`. On that input, Netty materializes 262144 attacker-controlled entries in a TreeMap-backed `DefaultSpdySettingsFrame`, with local runs observing about 17-18 MiB of heap growth per decoded frame plus CPU work for ordered-map insertion.
 id: DHI-bc6d-h5f7-nt65-y3wy
-modified: "2026-11-28T21:34:51Z"
+modified: "2026-12-01T13:50:03Z"
 published: "2026-11-10T07:01:15Z"
 references:
     - type: ADVISORY

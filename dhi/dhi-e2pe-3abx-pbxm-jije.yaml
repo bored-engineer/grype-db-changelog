@@ -22,13 +22,37 @@ affected:
         - 3.51.2
         - 3.51.2-r0
         - 3.53.4-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: sqlite3
+        purl: pkg:deb/dhi/sqlite3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 3.46.1-7+deb13u1+dhi0
+        - 3.46.1-7+deb13u1+dhi1
+        - 3.46.1-7+deb13u1+dhi2
+        - 3.46.1-7+deb13u1dhi0
+        - 3.46.1-7+deb13u2+dhi0
+        - 3.46.1-7+deb13u2+dhi1
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 contains an authorization bypass vulnerability in lookupName() that invokes the authorizer only for the first joined table's USING column. Attackers able to submit SQL can query a shared USING column in a RIGHT or FULL JOIN to read columns denied via sqlite3_set_authorizer() SQLITE_READ restrictions.
 id: DHI-e2pe-3abx-pbxm-jije
-modified: "2026-11-25T03:56:01Z"
+modified: "2026-12-01T16:58:09Z"
 published: "2026-11-19T22:00:30Z"
 references:
     - type: ADVISORY
@@ -51,6 +75,8 @@ references:
       url: https://abraxaslabs.tech/research/sqlite-fj-using-auth
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3452.html
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104829
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-119377
     - type: ADVISORY

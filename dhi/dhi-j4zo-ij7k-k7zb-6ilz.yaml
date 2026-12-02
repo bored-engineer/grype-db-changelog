@@ -1,7 +1,22 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: p11-kit
+        purl: pkg:deb/dhi/p11-kit
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 0.25.5-3+deb13u0+dhi1
+        - 0.25.5-3+dhi1
+        - 0.25.5-3dhi0
 details: A flaw was found in p11-kit. The RPC message attribute parsing functions p11_rpc_message_get_attribute() and p11_rpc_message_get_attribute_array_value() form a mutually-recursive call chain with no recursion depth limit when processing nested CKA_WRAP_TEMPLATE, CKA_UNWRAP_TEMPLATE, and CKA_DERIVE_TEMPLATE attributes. An unauthenticated attacker with local access to the p11-kit RPC Unix domain socket can send a specially crafted request with deeply nested template attributes, causing stack exhaustion and crashing the p11-kit server process and its dependent services.
 id: DHI-j4zo-ij7k-k7zb-6ilz
-modified: "2026-11-30T22:48:16Z"
+modified: "2026-12-01T14:01:14Z"
 published: "2026-11-30T22:43:53Z"
 references:
     - type: ADVISORY
@@ -41,4 +56,3 @@ severity:
 summary: A flaw was found in p11-kit. The RPC message attribute parsing functions p11_rpc_message_get_attribute() and…
 upstream:
     - CVE-2026-13757
-withdrawn: "2026-11-30T22:48:16Z"

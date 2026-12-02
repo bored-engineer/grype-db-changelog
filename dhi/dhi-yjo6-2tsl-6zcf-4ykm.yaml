@@ -152,40 +152,8 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
-        name: kapacitor-cli-1
-        purl: pkg:deb/dhi/kapacitor-cli-1
-      ranges:
-        - events:
-            - introduced: 1.8.9-0
-          type: ECOSYSTEM
-      versions:
-        - 1.8.9-0
-        - 1.8.9-1
-        - 1.8.9-2
-        - 1.8.9-3
-        - 1.8.9-4
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
         name: kapacitor-cli-1-fips
         purl: pkg:deb/dhi/kapacitor-cli-1-fips
-      ranges:
-        - events:
-            - introduced: 1.8.9-0
-          type: ECOSYSTEM
-      versions:
-        - 1.8.9-0
-        - 1.8.9-1
-        - 1.8.9-2
-        - 1.8.9-3
-        - 1.8.9-4
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: kapacitor-tickfmt-1
-        purl: pkg:deb/dhi/kapacitor-tickfmt-1
       ranges:
         - events:
             - introduced: 1.8.9-0
@@ -212,6 +180,30 @@ affected:
         - 1.8.9-2
         - 1.8.9-3
         - 1.8.9-4
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: sqlite3
+        purl: pkg:deb/dhi/sqlite3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 3.46.1-7+deb13u1+dhi0
+        - 3.46.1-7+deb13u1+dhi1
+        - 3.46.1-7+deb13u1+dhi2
+        - 3.46.1-7+deb13u1dhi0
+        - 3.46.1-7+deb13u2+dhi0
+        - 3.46.1-7+deb13u2+dhi1
     - database_specific:
         owner_kind: HSP
       package:
@@ -261,7 +253,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 contains an information disclosure vulnerability that allows attackers to read uninitialized page-cache memory by supplying a WAL file with an undersized page size. Attackers can craft a database and WAL file whose oversized record payload makes queries like substr() return stale bytes, disclosing other table rows and internal pointers.
 id: DHI-yjo6-2tsl-6zcf-4ykm
-modified: "2026-11-28T09:15:50Z"
+modified: "2026-12-01T17:05:25Z"
 published: "2026-11-19T22:01:41Z"
 references:
     - type: ADVISORY
@@ -489,6 +481,8 @@ references:
     - type: ADVISORY
       url: https://access.redhat.com/errata/RHSA-2026:102648
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:104830
+    - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2/ALAS-2026-4111.html
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3452.html
@@ -501,7 +495,13 @@ references:
     - type: ADVISORY
       url: https://errata.almalinux.org/8/ALSA-2026-102648.html
     - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-104830.html
+    - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2026:102648
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104829
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104830
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-102648.html
     - type: ADVISORY

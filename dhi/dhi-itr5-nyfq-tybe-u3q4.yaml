@@ -564,13 +564,21 @@ affected:
         - 3.14.7-1
         - 3.14.7-2
         - 3.14.8-0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: python3.13
+        purl: pkg:deb/dhi/python3.13
+      versions:
+        - 3.13.5-2+deb13u5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: The cleanup of tempfile.TemporaryDirectory is vulnerable to a race condition. An attacker who can modify the tree during cleanup can replace a directory with a symbolic link, causing files outside of the temporary directory to be deleted or have their permissions and file flags reset, with the privileges of the process performing the cleanup. Note that platforms where shutil.rmtree.avoids_symlink_attacks is false, remain affected, and file flags may still be reset outside of the tree on all platforms.
 id: DHI-itr5-nyfq-tybe-u3q4
-modified: "2026-11-27T10:19:17Z"
+modified: "2026-12-01T02:39:50Z"
 published: "2026-11-19T21:07:59Z"
 references:
     - type: ADVISORY

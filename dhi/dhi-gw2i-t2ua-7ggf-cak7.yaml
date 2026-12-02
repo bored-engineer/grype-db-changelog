@@ -1,0 +1,57 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: python3.13
+        purl: pkg:deb/dhi/python3.13
+      versions:
+        - 3.13.5-2+deb13u5
+details: |-
+    When tarfile or zipfile command line interface (CLI) is used to
+
+    decompress an archive, a Python script shadowing the stdlib can be
+
+    created. Then if an error occurs during decompressing the next file,
+
+    the newly created Python script is executed. This is especially true
+
+    if the created Python is called traceback.py. The problem is that
+
+    Python adds the current directory to sys.path when python -m MODULE is
+
+    run, and the archive is also decompressed in the current directory.
+
+
+
+    The fix removes sys.path[0] in gzip, tarfile and zipfile command line
+
+    interface to prevent shadowing standard library modules from extracted
+
+    files.
+id: DHI-gw2i-t2ua-7ggf-cak7
+modified: "2026-12-01T02:39:50Z"
+published: "2026-12-01T02:39:50Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-115791
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-115791
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-gw2i-t2ua-7ggf-cak7
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-115791
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-115791
+    - type: FIX
+      url: https://github.com/python/cpython/pull/161706
+    - type: WEB
+      url: https://github.com/python/cpython/issues/161705
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: When tarfile or zipfile command line interface (CLI) is used to
+upstream:
+    - CVE-2026-115791

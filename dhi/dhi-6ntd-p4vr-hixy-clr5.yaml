@@ -3,6 +3,82 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: openssl
+        purl: pkg:apk/dhi/openssl
+      ranges:
+        - events:
+            - introduced: 3.5.4-r0
+          type: ECOSYSTEM
+      versions:
+        - 3.5.4-r0
+        - 3.5.5-r0
+        - 3.5.5_git20260330-r1
+        - 3.5.6-r0
+        - 3.5.6-r1
+        - 3.5.7-r0
+        - 3.5.7-r1
+        - 3.5.8-r0
+        - 3.5.8-r1
+        - 3.5.9-r0
+        - 3.5.9-r1
+        - 3.5.9-r2
+        - 3.5.9-r3
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: openssl-provider-fips
+        purl: pkg:apk/dhi/openssl-provider-fips
+      ranges:
+        - events:
+            - introduced: 3.1.2-r0
+          type: ECOSYSTEM
+      versions:
+        - 3.1.2-r0
+        - 3.1.2-r1
+        - 3.1.2-r2
+        - 3.1.2-r3
+        - 3.1.2-r4
+        - 3.1.2-r5
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: openssl
+        purl: pkg:apk/dhi/openssl
+      ranges:
+        - events:
+            - introduced: 3.5.6-r1
+          type: ECOSYSTEM
+      versions:
+        - 3.5.10-r0
+        - 3.5.10-r2
+        - 3.5.6-r1
+        - 3.5.7-r0
+        - 3.5.7-r1
+        - 3.5.8-r1
+        - 3.5.9-r0
+        - 3.5.9-r2
+        - 3.5.9-r3
+        - 3.5.9-r4
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: openssl-provider-fips
+        purl: pkg:apk/dhi/openssl-provider-fips
+      ranges:
+        - events:
+            - introduced: 3.1.2-r3
+          type: ECOSYSTEM
+      versions:
+        - 3.1.2-r3
+        - 3.1.2-r4
+        - 3.1.2-r5
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: openssl
         purl: pkg:deb/dhi/openssl
@@ -38,6 +114,10 @@ affected:
         - 3.5.9-1~deb13u1+dhi2
         - 3.5.9-1~deb13u1+fips+dhi0
         - 3.5.9-1~deb13u1+fips+dhi1
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
 details: |-
     Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for
     retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious
@@ -61,7 +141,7 @@ details: |-
     The FIPS module is not affected as the QUIC implementation is outside the
     OpenSSL FIPS module boundary.
 id: DHI-6ntd-p4vr-hixy-clr5
-modified: "2026-11-30T19:01:52Z"
+modified: "2026-12-01T20:03:31Z"
 published: "2026-11-24T19:05:23Z"
 references:
     - type: ADVISORY
@@ -72,6 +152,8 @@ references:
       url: https://scout.docker.com/v/DHI-6ntd-p4vr-hixy-clr5
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-107494
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-107494
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-107494
 schema_version: 1.8.0

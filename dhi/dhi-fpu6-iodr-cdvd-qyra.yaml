@@ -22,13 +22,37 @@ affected:
         - 3.51.2
         - 3.51.2-r0
         - 3.53.4-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: sqlite3
+        purl: pkg:deb/dhi/sqlite3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 3.46.1-7+deb13u1+dhi0
+        - 3.46.1-7+deb13u1+dhi1
+        - 3.46.1-7+deb13u1+dhi2
+        - 3.46.1-7+deb13u1dhi0
+        - 3.46.1-7+deb13u2+dhi0
+        - 3.46.1-7+deb13u2+dhi1
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.
 id: DHI-fpu6-iodr-cdvd-qyra
-modified: "2026-11-25T12:06:35Z"
+modified: "2026-12-01T21:45:53Z"
 published: "2026-11-19T22:00:30Z"
 references:
     - type: ADVISORY
@@ -94,6 +118,12 @@ references:
     - type: ADVISORY
       url: https://access.redhat.com/errata/RHSA-2026:102648
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:104733
+    - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:104739
+    - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:104830
+    - type: ADVISORY
       url: https://access.redhat.com/errata/RHSA-2026:96226
     - type: ADVISORY
       url: https://access.redhat.com/errata/RHSA-2026:98102
@@ -110,9 +140,27 @@ references:
     - type: ADVISORY
       url: https://errata.almalinux.org/8/ALSA-2026-98102.html
     - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-104733.html
+    - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-104739.html
+    - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-104830.html
+    - type: ADVISORY
       url: https://errata.almalinux.org/9/ALSA-2026-96226.html
     - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2026:102648
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104733
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104734
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104739
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104829
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:104830
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:105066
     - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2026:96226
     - type: ADVISORY
@@ -120,11 +168,15 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-102648.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-104733.html
+    - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-96226.html
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-98102.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-102648.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-104733.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-96226.html
     - type: ADVISORY

@@ -71,6 +71,8 @@ affected:
         - 2.12.0-7
         - 2.12.0-8
         - 2.12.0-9
+        - 2.13.0-0
+        - 2.13.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -102,8 +104,15 @@ affected:
         name: uv
         purl: pkg:deb/dhi/uv
       ranges:
-        - events:
-            - introduced: 0.11.22-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 0.13.4-1
+          events:
+            - introduced: "0"
+            - fixed: 0.13.4-1
           type: ECOSYSTEM
       versions:
         - 0.11.22-0
@@ -134,26 +143,8 @@ affected:
         - 0.12.9-0
         - 0.13.0-0
         - 0.13.1-0
-        - 0.13.10-0
-        - 0.13.10-1
-        - 0.13.10-2
-        - 0.13.10-3
-        - 0.13.10-4
-        - 0.13.10-5
         - 0.13.2-0
         - 0.13.4-0
-        - 0.13.4-1
-        - 0.13.5-0
-        - 0.13.6-0
-        - 0.13.7-0
-        - 0.13.7-1
-        - 0.13.7-2
-        - 0.13.7-3
-        - 0.13.8-0
-        - 0.13.8-1
-        - 0.13.9-0
-        - 0.13.9-1
-        - 0.13.9-2
 details: |-
     Affected versions of `event-listener` unconditionally implement `Send` and
     `Sync` for `StackSlot<'_, T>`, the stack-allocated listener type created
@@ -163,7 +154,7 @@ details: |-
     another thread and accessed via `StackSlot::wait`, causing a data race in safe
     code.
 id: DHI-6isj-mjw2-cvwy-g6z5
-modified: "2026-11-28T09:59:01Z"
+modified: "2026-12-01T23:14:26Z"
 published: "2026-11-10T04:56:43Z"
 references:
     - type: ADVISORY
