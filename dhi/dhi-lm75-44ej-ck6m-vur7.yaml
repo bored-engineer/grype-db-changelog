@@ -346,6 +346,7 @@ affected:
         - 1.7.0.1-30
         - 1.7.0.1-31
         - 1.7.0.1-32
+        - 1.7.0.1-33
         - 1.7.0.1-4
         - 1.7.0.1-5
         - 1.7.0.1-6
@@ -431,6 +432,7 @@ affected:
         - 2026.07.28-22
         - 2026.07.28-23
         - 2026.07.28-24
+        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
@@ -565,6 +567,7 @@ affected:
         - 0.31.1-7
         - 0.31.1-8
         - 0.31.1-9
+        - 0.32.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -620,6 +623,9 @@ affected:
         - 1.110.3-0
         - 1.110.3-1
         - 1.111.0-0
+        - 1.111.1-0
+        - 1.112.0-0
+        - 1.112.0-1
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -745,64 +751,23 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 6.1.0-0
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-0
           type: ECOSYSTEM
-      versions:
-        - 6.1.0-0
-        - 6.1.0-1
-        - 6.1.0-10
-        - 6.1.0-11
-        - 6.1.0-12
-        - 6.1.0-13
-        - 6.1.0-14
-        - 6.1.0-15
-        - 6.1.0-16
-        - 6.1.0-17
-        - 6.1.0-18
-        - 6.1.0-19
-        - 6.1.0-2
-        - 6.1.0-20
-        - 6.1.0-21
-        - 6.1.0-22
-        - 6.1.0-23
-        - 6.1.0-24
-        - 6.1.0-25
-        - 6.1.0-26
-        - 6.1.0-27
-        - 6.1.0-28
-        - 6.1.0-29
-        - 6.1.0-3
-        - 6.1.0-30
-        - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
-        - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
-        - 6.1.0-5
-        - 6.1.0-6
-        - 6.1.0-7
-        - 6.1.0-8
-        - 6.1.0-9
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: setuptools is a package that allows users to download, build, install, upgrade, and uninstall Python packages. A path traversal vulnerability in `PackageIndex` is present in setuptools prior to version 78.1.1. An attacker would be allowed to write files to arbitrary locations on the filesystem with the permissions of the process running the Python code, which could escalate to remote code execution depending on the context. Version 78.1.1 fixes the issue.
 id: DHI-lm75-44ej-ck6m-vur7
-modified: "2026-12-01T13:51:43Z"
+modified: "2026-12-02T22:25:50Z"
 published: "2026-11-19T20:55:48Z"
 references:
     - type: ADVISORY

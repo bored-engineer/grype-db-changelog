@@ -7,8 +7,15 @@ affected:
         name: postman-mcp
         purl: pkg:apk/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.11.2-r5
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.15.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-r1
           type: ECOSYSTEM
       versions:
         - 2.11.2-r5
@@ -18,8 +25,6 @@ affected:
         - 2.13.0-r0
         - 2.14.0-r0
         - 2.15.0-r0
-        - 2.15.0-r1
-        - 2.15.0-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -39,6 +44,9 @@ affected:
         - 1.101.4-r0
         - 1.101.4-r1
         - 1.103.2-r0
+        - 1.103.3-r0
+        - 1.104.0-r0
+        - 1.104.1-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -90,8 +98,15 @@ affected:
         name: postman-mcp
         purl: pkg:apk/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.9.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.15.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-r1
           type: ECOSYSTEM
       versions:
         - 2.11.0-r0
@@ -108,8 +123,6 @@ affected:
         - 2.13.0-r0
         - 2.14.0-r0
         - 2.15.0-r0
-        - 2.15.0-r1
-        - 2.15.0-r2
         - 2.9.1-r0
     - database_specific:
         owner_kind: HSP
@@ -130,6 +143,9 @@ affected:
         - 1.101.4-r0
         - 1.101.4-r1
         - 1.103.2-r0
+        - 1.103.3-r0
+        - 1.104.0-r0
+        - 1.104.1-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -285,6 +301,8 @@ affected:
         - 1.110.3-1
         - 1.111.0-0
         - 1.111.1-0
+        - 1.112.0-0
+        - 1.112.0-1
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -331,8 +349,15 @@ affected:
         name: postman-mcp
         purl: pkg:deb/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.9.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.15.0-1
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-1
           type: ECOSYSTEM
       versions:
         - 2.11.0-0
@@ -350,8 +375,6 @@ affected:
         - 2.13.0-1
         - 2.14.0-0
         - 2.15.0-0
-        - 2.15.0-1
-        - 2.15.0-2
         - 2.9.1-0
     - database_specific:
         owner_kind: HSP
@@ -372,6 +395,9 @@ affected:
         - 1.101.4-0
         - 1.101.4-1
         - 1.103.2-0
+        - 1.103.3-0
+        - 1.104.0-0
+        - 1.104.1-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -423,7 +449,7 @@ database_specific:
         - legacy_package_image_owner
 details: ip-address is a library for parsing and manipulating IPv4 and IPv6 addresses in JavaScript. Prior to 10.7.1, the Address6 constructor, Address6.isValid, and parse code in src/ipv6.ts accept unbounded strings and expand invalid characters through RE_BAD_CHARACTERS into large diagnostics. Material impact occurs only when an application accepts a very large attacker-controlled field and passes it to Address6 parsing without an earlier length bound. Common URL and header limits, and common body-parser defaults, generally constrain the effect; common defaults typically exclude 32 MiB fields. Megabyte-scale fields can cause a synchronous stall and high transient memory use, approximately 16 MiB can trigger an invalid string length exception, and process termination occurs at approximately 32 MiB. The affected entry points include Address6.isValid and construction paths that reach parse. This issue is fixed in version 10.7.1.
 id: DHI-kjx2-bfhf-mbes-6ywa
-modified: "2026-12-02T00:09:33Z"
+modified: "2026-12-02T23:01:49Z"
 published: "2026-11-20T01:49:54Z"
 references:
     - type: ADVISORY

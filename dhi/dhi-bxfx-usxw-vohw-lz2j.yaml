@@ -1,7 +1,31 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: qemu
+        purl: pkg:deb/dhi/qemu
+      ranges:
+        - events:
+            - introduced: 1:10.0.8+ds-0+deb13u1dhi0
+          type: ECOSYSTEM
+      versions:
+        - 1:10.0.11+ds-0+deb13u1+dhi0
+        - 1:10.0.11+ds-0+deb13u1+dhi1
+        - 1:10.0.11+ds-0+deb13u1+dhi2
+        - 1:10.0.13+ds-0+deb13u1+dhi2
+        - 1:10.0.13+ds-0+deb13u1+dhi3
+        - 1:10.0.13+ds-0+deb13u1+dhi4
+        - 1:10.0.13+ds-0+deb13u1+dhi5
+        - 1:10.0.13+ds-0+deb13u1+dhi6
+        - 1:10.0.8+ds-0+deb13u1+dhi0
+        - 1:10.0.8+ds-0+deb13u1+dhi1
+        - 1:10.0.8+ds-0+deb13u1+dhi3
+        - 1:10.0.8+ds-0+deb13u1dhi0
 details: A flaw was found in QEMU, in the virtio-scsi, virtio-blk, and virtio-crypto devices. The size for virtqueue_push as set in virtio_scsi_complete_req / virtio_blk_req_complete / virito_crypto_req_complete could be larger than the true size of the data which has been sent to guest. Once virtqueue_push() finally calls dma_memory_unmap to ummap the in_iov, it may call the address_space_write function to write back the data. Some uninitialized data may exist in the bounce.buffer, leading to an information leak.
 id: DHI-bxfx-usxw-vohw-lz2j
-modified: "2026-11-30T23:18:48Z"
+modified: "2026-12-02T07:26:55Z"
 published: "2026-11-30T23:16:26Z"
 references:
     - type: ADVISORY
@@ -31,4 +55,3 @@ severity:
 summary: A flaw was found in QEMU, in the virtio-scsi, virtio-blk, and virtio-crypto devices. The size for virtqueue_push as set…
 upstream:
     - CVE-2024-8612
-withdrawn: "2026-11-30T23:18:48Z"

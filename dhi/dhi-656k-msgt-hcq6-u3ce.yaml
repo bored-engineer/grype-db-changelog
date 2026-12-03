@@ -1,0 +1,47 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: busybox
+        purl: pkg:deb/dhi/busybox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 1:1.37.0-6+deb13u0+dhi3
+          events:
+            - introduced: "0"
+            - fixed: 1:1.37.0-6+deb13u0+dhi3
+          type: ECOSYSTEM
+      versions:
+        - 1:1.37.0-6+b7dhi0
+        - 1:1.37.0-6dhi0
+details: |-
+    A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.
+
+    ---
+    - busybox 1:1.38.0-3 (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1142472)
+    [trixie] - busybox <no-dsa> (Minor issue)
+    https://lists.busybox.net/pipermail/busybox/2026-June/092354.html
+id: DHI-656k-msgt-hcq6-u3ce
+modified: "2026-12-02T11:45:19Z"
+published: "2026-12-02T11:51:34Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-38755
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-656k-msgt-hcq6-u3ce
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-38755
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-38755
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-38755
+schema_version: 1.8.0
+summary: A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of…
+upstream:
+    - CVE-2026-38755

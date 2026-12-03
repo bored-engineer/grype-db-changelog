@@ -2970,6 +2970,7 @@ affected:
         - 39.0.0-0
         - 39.0.0-1
         - 39.0.0-2
+        - 39.0.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -2984,6 +2985,7 @@ affected:
         - 39.0.0-0
         - 39.0.0-1
         - 39.0.0-2
+        - 39.0.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -4699,7 +4701,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'UTF8DataInputJsonParser._reportInvalidToken() in FasterXML jackson-core builds the offending-token text for its error message by appending Java identifier characters to a StringBuilder in a loop that has no upper bound. Unlike the three sibling parser implementations, including UTF8StreamJsonParser, it never consults ErrorReportConfiguration.getMaxErrorTokenLength() (default 256). A malformed token supplied to a parser created through JsonFactory.createParser(DataInput) is therefore accumulated in full. No StreamReadConstraints setting mitigates this: maxDocumentLength cannot be applied to DataInput sources at all, and maxStringLength does not cover this path because the accumulation bypasses ReadConstrainedTextBuffer. The reporter measured a 20,000,109-character exception message from a 20-million-character malformed token on the DataInput path, against 367 characters for identical input on the InputStream path. Scaling the payload drives the StringBuilder, which also incurs byte-to-char expansion and internal array doubling, to many times the raw payload size and can trigger OutOfMemoryError for the whole JVM. UTF8DataInputJsonParser was introduced in 2.8.0 together with createParser(DataInput); releases before 2.8.0 do not contain the affected class.'
 id: DHI-ubzy-vmgh-3252-rdb4
-modified: "2026-12-01T23:41:38Z"
+modified: "2026-12-02T20:13:37Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

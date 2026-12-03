@@ -13,9 +13,10 @@ affected:
       versions:
         - 3.11.1-r0
         - 3.12.0-r0
+        - 3.14.1-r0
 details: Botan is a C++ cryptography library. From 2.7.0 until 3.13.0, Botan's Scrypt implementation on 32-bit platforms computes required memory with unchecked multiplication, allowing attacker-controlled Scrypt parameters to wrap the allocation size and create a buffer smaller than the algorithm subsequently writes. The issue affects systems that enable Scrypt and accept arbitrary parameters from a hostile source, including applications that decrypt attacker-supplied encrypted private keys. A triggering parameter set can cause approximately four gigabytes of Scrypt output to be written past the allocated heap buffer, immediately crashing the process and causing denial of service. Arbitrary code execution is not demonstrated and appears difficult, but cannot be excluded from the overwrite primitive. This issue is fixed in version 3.13.0.
 id: DHI-zzzu-2mai-fxnd-iur4
-modified: "2026-12-01T19:32:59Z"
+modified: "2026-12-02T06:56:42Z"
 published: "2026-12-01T19:32:59Z"
 references:
     - type: ADVISORY

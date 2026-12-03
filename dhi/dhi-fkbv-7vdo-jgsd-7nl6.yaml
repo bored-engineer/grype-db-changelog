@@ -22,6 +22,7 @@ affected:
         - 2.1.4-r4
         - 2.1.5-r0
         - 2.2.0-r0
+        - 2.2.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -116,6 +117,7 @@ affected:
         - 0.18.0-r0
         - 0.18.1-r0
         - 0.18.1-r1
+        - 0.18.1-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -208,6 +210,7 @@ affected:
         - 2.1.4-r4
         - 2.1.5-r0
         - 2.2.0-r0
+        - 2.2.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -302,6 +305,7 @@ affected:
         - 0.18.0-r0
         - 0.18.1-r0
         - 0.18.1-r1
+        - 0.18.1-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -394,6 +398,7 @@ affected:
         - 2.1.4-4
         - 2.1.5-0
         - 2.2.0-0
+        - 2.2.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -494,8 +499,15 @@ affected:
         name: hub-mcp
         purl: pkg:deb/dhi/hub-mcp
       ranges:
-        - events:
-            - introduced: 0.18.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 0.19.0-2
+          events:
+            - introduced: "0"
+            - fixed: 0.19.0-2
           type: ECOSYSTEM
       versions:
         - 0.18.0-0
@@ -505,12 +517,6 @@ affected:
         - 0.18.0-4
         - 0.19.0-0
         - 0.19.0-1
-        - 0.19.0-2
-        - 0.19.0-3
-        - 0.19.0-4
-        - 0.19.0-5
-        - 0.19.0-6
-        - 0.19.0-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -675,6 +681,7 @@ affected:
         - 4.87.0-0
         - 4.88.0-0
         - 4.9.0-0
+        - 4.90.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -738,6 +745,7 @@ affected:
         - 4.86.0-0
         - 4.86.0-1
         - 4.86.0-2
+        - 4.91.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -927,6 +935,7 @@ affected:
         - 1.3.0-6
         - 1.3.0-7
         - 1.5.0-0
+        - 1.5.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -977,7 +986,7 @@ affected:
         - 1.0.0-8
 details: The Model Context Protocol TypeScript SDK provides TypeScript client and server implementations of the Model Context Protocol. From 1.6.0 until 1.32.0 in @modelcontextprotocol/sdk, from 2.0.0 until 2.3.0 in @modelcontextprotocol/server, from 2.0.0 until 2.0.2 in @modelcontextprotocol/express, and from 2.0.0 until 2.3.1 in @modelcontextprotocol/server-legacy, server-side bearer authentication could accept a valid access token issued for a different service because the SDK did not enforce the token audience. The affected surface is server-side HTTP bearer authentication. The trigger is a valid token whose audience names another service. The authorization server must issue tokens for multiple services, and the application's verifyAccessToken() must not independently validate aud. Applications already validating aud inside verifyAccessToken() are not affected. An attacker with a token for another service could authenticate to the MCP server and obtain the confidentiality and integrity capabilities granted to an authenticated caller. Upgrading alone leaves the new audience validation disabled. Operators must enable audience validation and provide the token audience together. Enabling only the expected audience check causes every request to receive HTTP 401. This issue is fixed in @modelcontextprotocol/sdk 1.32.0, @modelcontextprotocol/server 2.3.0, @modelcontextprotocol/express 2.0.2, and @modelcontextprotocol/server-legacy 2.3.1.
 id: DHI-fkbv-7vdo-jgsd-7nl6
-modified: "2026-12-01T23:51:37Z"
+modified: "2026-12-03T00:20:54Z"
 published: "2026-11-13T17:09:32Z"
 references:
     - type: ADVISORY

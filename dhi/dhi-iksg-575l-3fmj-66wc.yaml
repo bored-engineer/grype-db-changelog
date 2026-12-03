@@ -354,6 +354,8 @@ affected:
         - 7.86.0-5
         - 7.86.0-6
         - 7.86.0-7
+        - 7.86.0-8
+        - 7.86.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -646,6 +648,7 @@ affected:
         - 2026.11.8-0
         - 2026.11.9-0
         - 2026.12.0-0
+        - 2026.12.1-0
         - 2026.9.10-0
         - 2026.9.18-0
     - database_specific:
@@ -672,7 +675,7 @@ database_specific:
         - legacy_package_image_owner
 details: zip is a zip library for Rust that supports reading and writing simple ZIP files. From 1.3.0 until 9.0.0, ZipArchive::extract in src/read/mod.rs calls Vec::with_capacity for a symbolic link target using the attacker-controlled ZIP64 uncompressed_size before reading entry data. A small archive can request an impossible capacity, causing the infallible allocation path to abort the process before the entry is validated. The failure cannot be contained with catch_unwind or a worker thread, allowing repeated denial of service in archive-processing applications. This issue is fixed in version 9.0.0.
 id: DHI-iksg-575l-3fmj-66wc
-modified: "2026-12-01T15:03:45Z"
+modified: "2026-12-02T16:02:47Z"
 published: "2026-11-10T04:04:50Z"
 references:
     - type: ADVISORY

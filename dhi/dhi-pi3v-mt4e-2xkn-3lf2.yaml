@@ -2840,6 +2840,7 @@ affected:
         - 39.0.0-0
         - 39.0.0-1
         - 39.0.0-2
+        - 39.0.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -2854,6 +2855,7 @@ affected:
         - 39.0.0-0
         - 39.0.0-1
         - 39.0.0-2
+        - 39.0.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -4569,7 +4571,7 @@ database_specific:
         - legacy_package_image_owner
 details: TypeDeserializerBase._findDeserializer() in FasterXML jackson-databind caches the resolved deserializer under the raw, attacker-supplied type ID. When name-based polymorphism is configured with a fallback, for example @JsonTypeInfo(use = Id.NAME, defaultImpl = ...), every distinct unrecognized type ID resolves to the same fallback deserializer but is retained as its own key in the _deserializers map. That map has no configurable bound and lives for the lifetime of the type deserializer, so an attacker who can repeatedly supply fresh unknown type IDs causes monotonic memory retention across requests. The reporter observed 10,000 retained entries from 10,000 distinct unknown IDs, against a single entry for a control that repeated one unknown ID the same number of times, isolating attacker-controlled key cardinality from request volume. Exploitation requires an application that enables name-based polymorphism with a defaultImpl or equivalent fallback, accepts attacker-influenced type IDs, and reuses a long-lived ObjectMapper across requests. The fix stops caching fallback resolutions for unrecognized IDs and bounds both the number of cached entries and the length of a cacheable type ID.
 id: DHI-pi3v-mt4e-2xkn-3lf2
-modified: "2026-12-01T23:41:38Z"
+modified: "2026-12-02T20:13:37Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

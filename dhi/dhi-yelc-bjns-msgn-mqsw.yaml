@@ -110,35 +110,21 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2026.07.28-4
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-4
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
         - 2026.07.28-1
-        - 2026.07.28-10
-        - 2026.07.28-11
-        - 2026.07.28-12
-        - 2026.07.28-13
-        - 2026.07.28-14
-        - 2026.07.28-15
-        - 2026.07.28-16
-        - 2026.07.28-17
-        - 2026.07.28-18
-        - 2026.07.28-19
         - 2026.07.28-2
-        - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
         - 2026.07.28-3
-        - 2026.07.28-4
-        - 2026.07.28-5
-        - 2026.07.28-6
-        - 2026.07.28-7
-        - 2026.07.28-8
-        - 2026.07.28-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -313,7 +299,7 @@ affected:
         - 6.1.0-9
 details: Mako is a template library written in Python. Prior to 1.4.2, on Windows, TemplateLookup.get_template() in mako/lookup.py resolves template URIs with posixpath, while Template.__init__() in mako/template.py validates them with os.path, which uses ntpath. A URI beginning with a drive designator causes ntpath to absorb the traversal segments before the leading dot-dot check, while posixpath resolution can escape the configured template directory. An application that passes attacker-controlled template names or include paths can disclose process-readable files on the same volume, and a targeted file containing Mako template syntax may also be parsed and executed as a template. Raw URL paths are generally normalized before reaching this form, but query strings, form or JSON bodies, route parameters, and dynamic include expressions can preserve it. This issue is fixed in version 1.4.2.
 id: DHI-yelc-bjns-msgn-mqsw
-modified: "2026-12-01T15:39:39Z"
+modified: "2026-12-02T05:12:26Z"
 published: "2026-11-11T19:06:50Z"
 references:
     - type: ADVISORY

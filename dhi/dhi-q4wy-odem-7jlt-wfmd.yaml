@@ -410,6 +410,7 @@ affected:
         - 1.7.0.1-30
         - 1.7.0.1-31
         - 1.7.0.1-32
+        - 1.7.0.1-33
         - 1.7.0.1-4
         - 1.7.0.1-5
         - 1.7.0.1-6
@@ -495,6 +496,7 @@ affected:
         - 2026.07.28-22
         - 2026.07.28-23
         - 2026.07.28-24
+        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
@@ -591,6 +593,7 @@ affected:
         - 0.31.1-7
         - 0.31.1-8
         - 0.31.1-9
+        - 0.32.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -646,6 +649,9 @@ affected:
         - 1.110.3-0
         - 1.110.3-1
         - 1.111.0-0
+        - 1.111.1-0
+        - 1.112.0-0
+        - 1.112.0-1
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -919,8 +925,15 @@ affected:
         name: mlflow
         purl: pkg:deb/dhi/mlflow
       ranges:
-        - events:
-            - introduced: 3.15.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 3.16.1-3
+          events:
+            - introduced: "0"
+            - fixed: 3.16.1-3
           type: ECOSYSTEM
       versions:
         - 3.15.1-0
@@ -931,29 +944,6 @@ affected:
         - 3.16.1-0
         - 3.16.1-1
         - 3.16.1-2
-        - 3.16.1-3
-        - 3.16.1-4
-        - 3.16.1-5
-        - 3.16.1-6
-        - 3.17.0-0
-        - 3.17.0-1
-        - 3.17.1-0
-        - 3.17.2-0
-        - 3.17.2-1
-        - 3.17.2-2
-        - 3.17.2-3
-        - 3.17.2-4
-        - 3.17.2-5
-        - 3.17.2-6
-        - 3.18.0-0
-        - 3.18.0-1
-        - 3.18.0-2
-        - 3.18.0-3
-        - 3.18.0-4
-        - 3.18.0-5
-        - 3.18.0-6
-        - 3.18.0-7
-        - 3.18.0-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -1070,7 +1060,7 @@ affected:
         - 0.5.1-9
 details: Multidict is an implementation of a multidict data structure. From 6.7.0 until 6.9.1, the C extension's items-view reflected union operation, operand | d.items(), in multidict_itemsview_or2_impl and subtraction operation, d.items() - operand, in multidict_itemsview_sub1_impl fail to release new key-identity and value references returned for each operand element. Applications that perform these operations over attacker-influenced sequences can leak two strong references per element, and garbage collection cannot reclaim them, so repeated operations can cause unbounded process memory growth and denial of service. Forward union, intersection, non-tuple operand elements, and pure-Python builds are not affected by this reference leak. This issue is fixed in version 6.9.1.
 id: DHI-q4wy-odem-7jlt-wfmd
-modified: "2026-12-01T21:39:36Z"
+modified: "2026-12-02T23:42:39Z"
 published: "2026-11-20T16:49:49Z"
 references:
     - type: ADVISORY

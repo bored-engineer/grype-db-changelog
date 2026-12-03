@@ -483,6 +483,7 @@ affected:
         - 1.20.2-7
         - 1.20.2-8
         - 1.20.2-9
+        - 1.20.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -501,6 +502,10 @@ affected:
         - 1.101.2-0
         - 1.101.4-0
         - 1.101.4-1
+        - 1.103.2-0
+        - 1.103.3-0
+        - 1.104.0-0
+        - 1.104.1-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -566,6 +571,7 @@ affected:
         - 2.5.11-2
         - 2.5.11-3
         - 2.5.12-0
+        - 2.5.13-0
         - 2.5.3-0
         - 2.5.3-1
         - 2.5.4-0
@@ -578,7 +584,7 @@ affected:
         - 2.5.9-1
 details: undici's dump interceptor reads and discards a response body up to a configurable maximum size. When a response declares a Content-Length that exceeds the maximum, the interceptor aborts cleanly, but when a response has no Content-Length and is chunked, the interceptor instead signals completion early once the accumulated size reaches the maximum, without pausing or aborting the request. Because the underlying parser keeps delivering body bytes, a second completion signal fires and trips an internal assertion, which aborts the request and tears down the connection. The application is left observing a misleading successful status with an empty or truncated body while the connection has actually been disconnected. This affects undici versions from 7.1.0 up to 7.29.1 and from 8.0.0 up to 8.10.2. Users should upgrade to undici 7.29.1 or 8.10.2.
 id: DHI-r5r4-zf5f-estv-2sip
-modified: "2026-12-01T17:19:17Z"
+modified: "2026-12-02T23:04:09Z"
 published: "2026-11-13T17:03:58Z"
 references:
     - type: ADVISORY
