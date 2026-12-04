@@ -1,0 +1,29 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: JSON::XS versions before 4.05 for Perl allow memory exhaustion by buffering incremental input past max_size after a NUL byte in incr_parse.The parser appends each chunk to its buffer and compares max_size with how far it has progressed, not with the buffer length. It treats a NUL byte as the end of the input, so a NUL within the first max_size bytes keeps it short of the limit. The buffer keeps growing, and incr_skip cannot remove the NUL.A peer streaming data to an incr_parse consumer can exhaust process memory regardless of max_size. (CVE-2026-124536)JSON::XS versions before 4.05 for Perl leak the decoded key of an object rejected for a missing colon in decode_hv.Unless it is short plain ASCII, a quoted key is decoded into a new scalar. Nothing frees that scalar when the object is rejected for a missing ':' after the key.A process that keeps running after a failed decode retains one key per rejected document, with its size chosen by the sender. Repeated requests exhaust process memory. (CVE-2026-124539)JSON::XS versions before 4.05 for Perl allow stack exhaustion via nested tagged values under allow_tags in decode_tag.With allow_tags, "(" starts a tagged value. Its tag and value are decoded recursively, and each can start another tagged value. Unlike arrays and objects, this nesting is not counted against max_depth.A run of "(" bytes exhausts the C stack and triggers an uncatchable segmentation fault regardless of max_depth. (CVE-2026-124540)JSON::XS versions before 4.05 for Perl leak the decoded part of a rejected long string in decode_str.A string is decoded through a fixed-size buffer (16 KiB in 4.04), and each time the buffer fills its contents move into a new scalar. Nothing frees that scalar when the string is then rejected for a control character, an invalid escape, malformed UTF-8 or the end of the input.A process that keeps running after a failed decode retains the decoded part of each rejected string, with its size chosen by the sender. Repeated requests exhaust process memory. (CVE-2026-124541)JSON::XS versions from 3.0 before 4.05 for Perl read freed stack memory when a FREEZE result's serialisation grows the Perl stack under allow_tags in encode_rv.With allow_tags, an object's FREEZE method is called in list context and each returned value is encoded through a saved Perl stack pointer. When encoding a returned value calls back into Perl, through TO_JSON under convert_blessed or another FREEZE, and that callback grows the stack, the stack is reallocated while the saved pointer still refers to the freed block.Encoding such objects reads freed memory, and encode can return undef without an error. (CVE-2026-129115)
+    FixedIn:
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: perl-JSON-XS
+          NamespaceName: amzn:2
+          Version: 3.01-2.amzn2.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: perl-JSON-XS-debuginfo
+          NamespaceName: amzn:2
+          Version: 3.01-2.amzn2.0.2
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4188.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-124536
+            - Name: CVE-2026-124539
+            - Name: CVE-2026-124540
+            - Name: CVE-2026-124541
+            - Name: CVE-2026-129115
+    Name: ALAS2-2026-4188
+    NamespaceName: amzn:2
+    Severity: High

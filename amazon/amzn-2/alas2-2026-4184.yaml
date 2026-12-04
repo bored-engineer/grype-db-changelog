@@ -1,0 +1,62 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: A flaw was found in D-Bus. With a privileged Monitoring client attached (for example dbus-monitor or busctl monitor), an unprivileged local user can cause dbus-daemon to abort if a driver-originated broadcast such as NameOwnerChanged or ActivatableServicesChanged cannot be delivered to a recipient (for example due to a deny rule or an exceeded outgoing message queue). Driver broadcasts still use serial 0; when delivery fails, composing the monitor error reply asserts reply_serial != 0 and aborts the daemon. This is an incomplete fix for CVE-2023-34969, which only assigned serials for driver messages sent to a single recipient. On the well-known system bus this is a denial of service. (CVE-2026-120749)A flaw was found in dbus when configured with the nonce-tcp transport. An unauthenticated attacker able to connect to an exposed listener can cause a Denial of Service (DoS) by opening a connection and withholding the expected authentication token. Because the server processes this verification without enforcing a timeout, the stalled connection blocks the accept process and prevents legitimate clients from establishing new connections. (CVE-2026-128886)A flaw was found in dbus. A local attacker can exploit this vulnerability by connecting to an affected service, requesting a response, and stopping socket reads while keeping the connection open. Because the socket transport handles broken pipe write errors as retryable, the application enters a continuous retry loop. This can lead to excessive CPU consumption, resulting in a denial of service (DoS) for the target process. (CVE-2026-128987)
+    FixedIn:
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus-debuginfo
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus-devel
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus-doc
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus-libs
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus-tests
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: dbus-x11
+          NamespaceName: amzn:2
+          Version: 1.10.24-7.amzn2.0.5
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4184.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-120749
+            - Name: CVE-2026-128886
+            - Name: CVE-2026-128987
+    Name: ALAS2-2026-4184
+    NamespaceName: amzn:2
+    Severity: Medium

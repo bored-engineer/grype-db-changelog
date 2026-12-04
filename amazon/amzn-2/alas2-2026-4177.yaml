@@ -1,0 +1,52 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: 'Assimp through 6.0.5 contains an integer overflow vulnerability in MD2Importer::ValidateHeader() that allows attackers to bypass frame table bounds checks using crafted header fields. Attackers can supply a malicious .md2 file whose numFrames and numVertices values wrap the 32-bit size check, causing heap out-of-bounds reads that crash applications or expose adjacent heap memory. (CVE-2026-117608)A flaw has been found in Open Asset Import Library Assimp up to 6.0.5. This affects the function ASEImporter::InternReadFile of the file code/AssetLib/ASE/ASELoader.cpp of the component ASE File Importer. This manipulation causes out-of-bounds write. The attack is possible to be carried out remotely. The exploit has been published and may be used. Upgrading to version 6.0.6 mitigates this issue. Patch name: 7ccc44a338dcdcc81023484388126ab1a8250e94. You should upgrade the affected component. (CVE-2026-134732)A weakness has been identified in Open Asset Import Library Assimp up to 6.0.6. The affected element is the function Assimp::ColladaLoader::CreateAnimation of the file code/AssetLib/Collada/ColladaLoader.cpp of the component Collada Loader. This manipulation of the argument mSize causes out-of-bounds write. It is possible to initiate the attack remotely. The exploit has been made available to the public and could be used for attacks. The pull request to fix this issue awaits acceptance. (CVE-2026-134779)A flaw has been found in Open Asset Import Library Assimp up to 6.0.6. This impacts the function Assimp::ColladaLoader::CreateMesh of the file code/AssetLib/Collada/ColladaLoader.cpp. Executing a manipulation can lead to out-of-bounds read. The attack can be launched remotely. The exploit has been published and may be used. The pull request to fix this issue awaits acceptance. (CVE-2026-134782)Assimp through 6.0.6 contains an out-of-bounds read vulnerability in PLYImporter::LoadFace and createFromeTriStrip that fails to validate face vertex indices against the vertex count. Attackers can supply a crafted PLY file processed with normal generation but without aiProcess_ValidateDataStructure to crash the application or leak adjacent heap memory into generated normals. (CVE-2026-134859)Assimp through 6.0.6 contains an out-of-bounds read vulnerability in ReadFloat in ColladaLoader.cpp because accessor stride and offset bounds are checked only by ai_assert. Attackers can supply a crafted Collada file whose animation accessor describes more values than its float_array holds to read past the array or dereference null, crashing the importing application. (CVE-2026-134860)Assimp through 6.0.6 contains an out-of-bounds write vulnerability in glTFAsset.inl that allows attackers to corrupt memory via oversized glTF 1.0 accessor elements. Attackers can supply a crafted glTF 1.0 file with VEC4 position or VEC3 index accessors to overflow heap or stack buffers during import, crashing applications. (CVE-2026-134861)Assimp through 6.0.6 contains an out-of-bounds read vulnerability in glTFImporter::ImportMeshes that uses NORMAL and TEXCOORD accessors without comparing their counts to the POSITION vertex count. Attackers can supply a crafted glTF 1.0 file with shorter normal or texture coordinate arrays to trigger heap out-of-bounds reads and writes that crash the importing application. (CVE-2026-134862)Assimp through 6.0.6 contains an invalid pointer dereference vulnerability in glTFImporter::ImportEmbeddedTextures that derives the texture format hint without checking the strchr result. Attackers can supply a crafted glTF 1.0 file with an embedded image mime type lacking a slash to crash the importing application. (CVE-2026-134863)Assimp through 6.0.6 contains a use of uninitialized resource vulnerability in glTFImporter::ImportMeshes that builds TRIANGLE_STRIP and TRIANGLE_FAN faces from unfilled faces. Attackers can supply a crafted glTF 1.0 file whose strip or fan primitives trigger out-of-bounds reads or null pointer dereferences, crashing the importing application. (CVE-2026-134864)Assimp through 6.0.6 contains an out-of-bounds read vulnerability in ColladaParser::CopyVertex that allows attackers to read heap memory by supplying primitives lacking a VERTEX input. Attackers can provide a crafted Collada file whose SIZE_MAX per-vertex offset bypasses the release-removed ai_assert check, crashing the importing application. (CVE-2026-134865)Assimp through 6.0.6 contains an infinite loop vulnerability in ColladaParser::ReadPrimitives that allows attackers to exhaust memory via non-numeric index values. Attackers can supply a crafted Collada file whose <p> index list contains a non-digit character, causing endless zero-index appends until the importing process crashes. (CVE-2026-134868)Assimp through 6.0.6 contains a use-after-free vulnerability in BVHLoader.cpp that allows attackers to read freed aiNode objects because the mNodes vector is never cleared between files. Attackers can supply multiple BVH files to an application reusing one Importer instance, causing CreateAnimation to copy freed mName data into channel names, crashing the application or exposing heap contents. (CVE-2026-136171)Assimp through 6.0.6 contains an out-of-bounds read vulnerability in the glTF 1.0 importer that allows attackers to read adjacent heap memory by supplying an unchecked KHR_binary_glTF image bufferView. Attackers can craft a glTF or GLB file whose bufferView byteOffset or byteLength exceeds its buffer, disclosing heap memory through embedded texture data or crashing the process. (CVE-2026-136197)'
+    FixedIn:
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: qt5-qt3d
+          NamespaceName: amzn:2
+          Version: 5.15.3-1.amzn2.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: qt5-qt3d-debuginfo
+          NamespaceName: amzn:2
+          Version: 5.15.3-1.amzn2.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: qt5-qt3d-devel
+          NamespaceName: amzn:2
+          Version: 5.15.3-1.amzn2.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: qt5-qt3d-examples
+          NamespaceName: amzn:2
+          Version: 5.15.3-1.amzn2.0.13
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4177.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-117608
+            - Name: CVE-2026-134732
+            - Name: CVE-2026-134779
+            - Name: CVE-2026-134782
+            - Name: CVE-2026-134859
+            - Name: CVE-2026-134860
+            - Name: CVE-2026-134861
+            - Name: CVE-2026-134862
+            - Name: CVE-2026-134863
+            - Name: CVE-2026-134864
+            - Name: CVE-2026-134865
+            - Name: CVE-2026-134868
+            - Name: CVE-2026-136171
+            - Name: CVE-2026-136197
+    Name: ALAS2-2026-4177
+    NamespaceName: amzn:2
+    Severity: High
