@@ -1333,8 +1333,15 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 2026.07.28-16
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-16
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
@@ -1345,17 +1352,7 @@ affected:
         - 2026.07.28-13
         - 2026.07.28-14
         - 2026.07.28-15
-        - 2026.07.28-16
-        - 2026.07.28-17
-        - 2026.07.28-18
-        - 2026.07.28-19
         - 2026.07.28-2
-        - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
-        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
@@ -1565,6 +1562,7 @@ affected:
         - 2.18.2-0
         - 2.18.2-1
         - 2.18.2-2
+        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1623,6 +1621,7 @@ affected:
         - 1.111.1-0
         - 1.112.0-0
         - 1.112.0-1
+        - 1.112.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1763,6 +1762,7 @@ affected:
         - 1.104.9-11
         - 1.104.9-12
         - 1.104.9-13
+        - 1.104.9-14
         - 1.104.9-2
         - 1.104.9-3
         - 1.104.9-4
@@ -1798,6 +1798,7 @@ affected:
         - 1.105.7-15
         - 1.105.7-16
         - 1.105.7-17
+        - 1.105.7-18
         - 1.105.7-2
         - 1.105.7-3
         - 1.105.7-4
@@ -1831,6 +1832,7 @@ affected:
         - 1.106.12-5
         - 1.106.12-6
         - 1.106.12-7
+        - 1.106.12-8
         - 1.106.2-0
         - 1.106.3-0
         - 1.106.4-0
@@ -1876,6 +1878,8 @@ affected:
         - 1.108.21-1
         - 1.108.21-2
         - 1.108.22-0
+        - 1.108.23-0
+        - 1.108.23-1
         - 1.108.3-0
         - 1.108.4-0
         - 1.108.5-0
@@ -2026,6 +2030,7 @@ affected:
         - 8.4.9-2.1.11-16
         - 8.4.9-2.1.11-17
         - 8.4.9-2.1.11-18
+        - 8.4.9-2.1.11-19
         - 8.4.9-2.1.11-2
         - 8.4.9-2.1.11-3
         - 8.4.9-2.1.11-4
@@ -2056,6 +2061,7 @@ affected:
         - 9.7.0-2.2.8-16
         - 9.7.0-2.2.8-17
         - 9.7.0-2.2.8-18
+        - 9.7.0-2.2.8-19
         - 9.7.0-2.2.8-2
         - 9.7.0-2.2.8-3
         - 9.7.0-2.2.8-4
@@ -2194,7 +2200,7 @@ affected:
         - 3.9.6-2
 details: OAuthLib is an implementation of the OAuth request-signing logic for Python 3.6+. From 3.3.0 until 4.0.1, OAuthLib's RFC 8628 device workflow does not require DeviceCodeGrant.validate_token_request to check that the device_code parameter is present and valid. A caller whose client request is accepted by the configured validator and who knows a valid client ID enabled for the device workflow can submit a missing or bogus device code to the token endpoint and obtain a bearer token without completing device authorization. This issue is fixed in version 4.0.1.
 id: DHI-oyi2-fzxo-ay56-ho2a
-modified: "2026-12-02T23:42:39Z"
+modified: "2026-12-03T20:29:02Z"
 published: "2026-11-10T01:03:51Z"
 references:
     - type: ADVISORY

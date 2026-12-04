@@ -6,33 +6,20 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: caddy
         purl: pkg:deb/dhi/caddy
-      versions:
-        - 2.11.4-0
-        - 2.11.4-1
-        - 2.11.4-10
-        - 2.11.4-2
-        - 2.11.4-3
-        - 2.11.4-4
-        - 2.11.4-5
-        - 2.11.4-6
-        - 2.11.4-7
-        - 2.11.4-8
-        - 2.11.4-9
-        - 2.11.7-0
-        - 2.11.7-1
-        - 2.11.7-2
-        - 2.11.7-3
-        - 2.11.7-4
-        - 2.11.8-0
-        - 2.11.9-0
-        - 2.11.9-1
-        - 2.11.9-2
-        - 2.11.9-3
-        - 2.11.9-4
-        - 2.11.9-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 2.11.4-0
+          events:
+            - introduced: "0"
+            - fixed: 2.11.4-0
+          type: ECOSYSTEM
 details: Caddy is an extensible server platform that uses TLS by default. In version 2.11.3 and earlier, three configuration-dependent weaknesses affect the handler and placeholder layer. In modules/caddyhttp/rewrite/rewrite.go, Rewrite.Rewrite() can pass attacker-controlled replacement bytes through buildQueryString for a second placeholder expansion when a rewrite URI ends with a literal question mark, allowing injected environment or request-variable placeholders to disclose data and, when the file provider is registered, allowing injected file placeholders to disclose readable files. The  issue is fixed in version 2.11.4.
 id: DHI-55o2-qdhu-kcqi-67vl
-modified: "2026-12-02T03:07:16Z"
+modified: "2026-12-03T21:52:41Z"
 published: "2026-12-02T03:07:16Z"
 references:
     - type: ADVISORY

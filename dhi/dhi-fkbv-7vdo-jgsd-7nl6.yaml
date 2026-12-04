@@ -168,6 +168,7 @@ affected:
         - 0.65.7.3-r0
         - 0.65.7.4-r0
         - 0.65.8-r0
+        - 0.65.8.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -356,6 +357,7 @@ affected:
         - 0.65.7.3-r0
         - 0.65.7.4-r0
         - 0.65.8-r0
+        - 0.65.8.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -458,6 +460,7 @@ affected:
         - 12.7.0-2
         - 12.7.0-3
         - 12.7.0-4
+        - 12.7.0-5
     - database_specific:
         owner_kind: HSP
       package:
@@ -465,8 +468,15 @@ affected:
         name: firecrawl-mcp
         purl: pkg:deb/dhi/firecrawl-mcp
       ranges:
-        - events:
-            - introduced: 3.2.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 3.24.1-12
+          events:
+            - introduced: "0"
+            - fixed: 3.24.1-12
           type: ECOSYSTEM
       versions:
         - 3.2.1-0
@@ -474,11 +484,6 @@ affected:
         - 3.24.1-1
         - 3.24.1-10
         - 3.24.1-11
-        - 3.24.1-12
-        - 3.24.1-13
-        - 3.24.1-14
-        - 3.24.1-15
-        - 3.24.1-16
         - 3.24.1-2
         - 3.24.1-3
         - 3.24.1-4
@@ -487,11 +492,6 @@ affected:
         - 3.24.1-7
         - 3.24.1-8
         - 3.24.1-9
-        - 3.36.1-0
-        - 3.36.1-1
-        - 3.36.1-2
-        - 3.36.1-3
-        - 3.36.1-4
     - database_specific:
         owner_kind: HSP
       package:
@@ -746,6 +746,7 @@ affected:
         - 4.86.0-1
         - 4.86.0-2
         - 4.91.0-0
+        - 4.92.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -828,65 +829,7 @@ affected:
         - 0.65.7.3-0
         - 0.65.7.4-0
         - 0.65.8-0
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: mongodb-mcp
-        purl: pkg:deb/dhi/mongodb-mcp
-      ranges:
-        - events:
-            - introduced: 1.14.0-0
-          type: ECOSYSTEM
-      versions:
-        - 1.14.0-0
-        - 1.14.0-1
-        - 1.14.0-10
-        - 1.14.0-11
-        - 1.14.0-12
-        - 1.14.0-2
-        - 1.14.0-3
-        - 1.14.0-4
-        - 1.14.0-5
-        - 1.14.0-6
-        - 1.14.0-7
-        - 1.14.0-8
-        - 1.14.0-9
-        - 2.0.0-0
-        - 2.1.0-0
-        - 2.1.0-1
-        - 2.1.1-0
-        - 2.1.1-1
-        - 2.1.1-2
-        - 2.1.2-0
-        - 2.1.2-1
-        - 2.1.2-2
-        - 2.1.2-3
-        - 2.1.2-4
-        - 2.1.2-5
-        - 2.1.2-6
-        - 2.1.2-7
-        - 2.1.2-8
-        - 2.1.2-9
-        - 3.0.3-0
-        - 3.0.4-0
-        - 3.0.4-1
-        - 3.0.4-2
-        - 3.0.4-3
-        - 3.0.5-0
-        - 3.1.0-0
-        - 3.1.0-1
-        - 3.1.0-2
-        - 3.1.0-3
-        - 3.1.0-4
-        - 3.2.1-0
-        - 3.2.2-0
-        - 3.3.0-0
-        - 3.3.0-1
-        - 3.3.0-2
-        - 3.4.0-0
-        - 3.4.0-1
-        - 3.4.0-2
+        - 0.65.8.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -986,7 +929,7 @@ affected:
         - 1.0.0-8
 details: The Model Context Protocol TypeScript SDK provides TypeScript client and server implementations of the Model Context Protocol. From 1.6.0 until 1.32.0 in @modelcontextprotocol/sdk, from 2.0.0 until 2.3.0 in @modelcontextprotocol/server, from 2.0.0 until 2.0.2 in @modelcontextprotocol/express, and from 2.0.0 until 2.3.1 in @modelcontextprotocol/server-legacy, server-side bearer authentication could accept a valid access token issued for a different service because the SDK did not enforce the token audience. The affected surface is server-side HTTP bearer authentication. The trigger is a valid token whose audience names another service. The authorization server must issue tokens for multiple services, and the application's verifyAccessToken() must not independently validate aud. Applications already validating aud inside verifyAccessToken() are not affected. An attacker with a token for another service could authenticate to the MCP server and obtain the confidentiality and integrity capabilities granted to an authenticated caller. Upgrading alone leaves the new audience validation disabled. Operators must enable audience validation and provide the token audience together. Enabling only the expected audience check causes every request to receive HTTP 401. This issue is fixed in @modelcontextprotocol/sdk 1.32.0, @modelcontextprotocol/server 2.3.0, @modelcontextprotocol/express 2.0.2, and @modelcontextprotocol/server-legacy 2.3.1.
 id: DHI-fkbv-7vdo-jgsd-7nl6
-modified: "2026-12-03T00:20:54Z"
+modified: "2026-12-03T16:09:51Z"
 published: "2026-11-13T17:09:32Z"
 references:
     - type: ADVISORY

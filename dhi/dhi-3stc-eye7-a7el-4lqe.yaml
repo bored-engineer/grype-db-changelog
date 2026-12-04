@@ -639,8 +639,15 @@ affected:
         name: grist
         purl: pkg:deb/dhi/grist
       ranges:
-        - events:
-            - introduced: 1.7.17-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.7.22-2
+          events:
+            - introduced: "0"
+            - fixed: 1.7.22-2
           type: ECOSYSTEM
       versions:
         - 1.7.17-0
@@ -671,24 +678,6 @@ affected:
         - 1.7.21-8
         - 1.7.21-9
         - 1.7.22-1
-        - 1.7.22-10
-        - 1.7.22-11
-        - 1.7.22-12
-        - 1.7.22-13
-        - 1.7.22-14
-        - 1.7.22-15
-        - 1.7.22-16
-        - 1.7.22-2
-        - 1.7.22-3
-        - 1.7.22-4
-        - 1.7.22-5
-        - 1.7.22-6
-        - 1.7.22-7
-        - 1.7.22-8
-        - 1.7.22-9
-        - 1.7.23-0
-        - 1.7.23-1
-        - 1.7.23-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -916,6 +905,7 @@ affected:
         - 2.18.2-0
         - 2.18.2-1
         - 2.18.2-2
+        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1271,7 +1261,7 @@ affected:
         - 3.13.217-4
 details: decode-uri-component provides a more robust alternative to decodeURIComponent. Prior to 0.5.1, decodeUriComponent in index.js falls back to customDecodeURIComponent after native decoding throws, and the fallback collects every distinct percent-encoded run before performing a full-string regular-expression replacement for each entry. Malformed input containing many distinct runs can therefore make both the number of replacements and the scanned input length grow together, causing quadratic CPU consumption and blocking the Node.js event loop; request-body inputs can reach the demonstrated size, while ordinary URL header limits reduce the practical delay. This issue is fixed in version 0.5.1.
 id: DHI-3stc-eye7-a7el-4lqe
-modified: "2026-12-02T22:56:32Z"
+modified: "2026-12-03T05:16:02Z"
 published: "2026-11-20T01:49:34Z"
 references:
     - type: ADVISORY

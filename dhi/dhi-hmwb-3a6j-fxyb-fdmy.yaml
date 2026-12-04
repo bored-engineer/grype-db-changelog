@@ -7,21 +7,23 @@ affected:
         name: curl
         purl: pkg:apk/dhi/curl
       ranges:
-        - events:
-            - introduced: 8.17.0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.17.0
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.22.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 8.17.0
+            - introduced: 8.21.0-r0
+            - fixed: 8.22.0-r0
           type: ECOSYSTEM
       versions:
-        - 8.17.0
-        - 8.17.0-r1
-        - 8.18.0
-        - 8.18.0-r0
-        - 8.19.0-r0
-        - 8.20.0-r0
-        - 8.20.0-r1
         - 8.21.0-r0
-        - 8.22.0-r0
-        - 8.23.0-r0
-        - 8.23.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -29,15 +31,23 @@ affected:
         name: curl
         purl: pkg:apk/dhi/curl
       ranges:
-        - events:
-            - introduced: 8.20.0-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.20.0-r1
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 8.22.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 8.20.0-r1
+            - introduced: 8.21.0-r0
+            - fixed: 8.22.0-r0
           type: ECOSYSTEM
       versions:
-        - 8.20.0-r1
         - 8.21.0-r0
-        - 8.22.0-r0
-        - 8.22.0-r1
-        - 8.23.0-r0
 details: |-
     An `ftp://` transfer configured with `CURLUSESSL_NONE` can reuse a pooled FTP
     control connection that a previous easy handle upgraded with `STARTTLS` and
@@ -45,7 +55,7 @@ details: |-
     new TLS handshake nor a new FTP login, so the server continues to authorize it
     under the first handle's certificate identity.
 id: DHI-hmwb-3a6j-fxyb-fdmy
-modified: "2026-11-25T01:27:44Z"
+modified: "2026-12-03T08:23:10Z"
 published: "2026-11-11T15:41:32Z"
 references:
     - type: ADVISORY

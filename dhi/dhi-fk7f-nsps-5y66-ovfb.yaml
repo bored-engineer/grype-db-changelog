@@ -1,7 +1,30 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: tiff
+        purl: pkg:deb/dhi/tiff
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-30"
+                      kind: advisory
+                      version: 4.7.0-3+deb13u3+dhi3
+          events:
+            - introduced: "0"
+            - fixed: 4.7.0-3+deb13u3+dhi3
+          type: ECOSYSTEM
+      versions:
+        - 4.7.0-3+deb13u2+dhi0
+        - 4.7.0-3+deb13u3+dhi0
+        - 4.7.0-3+deb13u3+dhi1
+        - 4.7.0-3+deb13u3+dhi2
 details: A flaw was found in libtiff. A heap-buffer overflow vulnerability exists in the `tiff2pdf` utility due to an integer truncation error when processing crafted BigTIFF files. An attacker can provide a specially crafted BigTIFF file, causing a 64-bit `StripByteCounts` value to be truncated to a 32-bit integer. This leads to an undersized memory allocation and a subsequent out-of-bounds memory copy, resulting in a crash and severe memory corruption.
 id: DHI-fk7f-nsps-5y66-ovfb
-modified: "2026-11-30T23:15:27Z"
+modified: "2026-12-03T03:22:43Z"
 published: "2026-11-30T23:10:39Z"
 references:
     - type: ADVISORY
@@ -33,4 +56,3 @@ severity:
 summary: A flaw was found in libtiff. A heap-buffer overflow vulnerability exists in the `tiff2pdf` utility due to an integer…
 upstream:
     - CVE-2026-18495
-withdrawn: "2026-11-30T23:15:27Z"

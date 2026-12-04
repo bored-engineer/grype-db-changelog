@@ -7,12 +7,18 @@ affected:
         name: libsndfile
         purl: pkg:apk/dhi/libsndfile
       ranges:
-        - events:
-            - introduced: 1.2.2-r2
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.2.2-r3
+          events:
+            - introduced: "0"
+            - fixed: 1.2.2-r3
           type: ECOSYSTEM
       versions:
         - 1.2.2-r2
-        - 1.2.2-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -20,18 +26,37 @@ affected:
         name: libsndfile
         purl: pkg:apk/dhi/libsndfile
       ranges:
-        - events:
-            - introduced: 1.2.2-r2
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.2.2-r3
+          events:
+            - introduced: "0"
+            - fixed: 1.2.2-r3
           type: ECOSYSTEM
       versions:
         - 1.2.2-r2
-        - 1.2.2-r3
-        - 1.2.2-r4
-        - 1.2.2-r5
-        - 1.2.2-r6
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsndfile
+        purl: pkg:deb/dhi/libsndfile
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 1.2.2-2+deb13u1+dhi1
+        - 1.2.2-2+deb13u1+dhi2
+        - 1.2.2-2+deb13u1+dhi3
+        - 1.2.2-2+deb13u1+dhi4
+        - 1.2.2-2+deb13u1dhi0
 details: An issue was discovered in libsndfile 1.2.2 IMA ADPCM codec. The AIFF code path (line 241) was fixed with (sf_count_t) cast, but the WAV code path (line 235) and close path (line 167) were not. When samplesperblock (int) * blocks (int) exceeds INT_MAX, the 32-bit multiplication overflows before being assigned to sf.frames (sf_count_t/int64). With samplesperblock=50000 and blocks=50000, the product 2500000000 overflows to -1794967296. This causes incorrect frame count leading to heap buffer overflow or denial of service. Both values come from the WAV file header and are attacker-controlled. This issue was discovered after an incomplete fix for CVE-2022-33065.
 id: DHI-vdy4-anh2-ftay-v7ic
-modified: "2026-11-24T13:26:28Z"
+modified: "2026-12-03T01:20:37Z"
 published: "2026-11-11T18:47:00Z"
 references:
     - type: ADVISORY

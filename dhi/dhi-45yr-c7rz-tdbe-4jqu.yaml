@@ -474,36 +474,23 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2026.07.28-6
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-6
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
         - 2026.07.28-1
-        - 2026.07.28-10
-        - 2026.07.28-11
-        - 2026.07.28-12
-        - 2026.07.28-13
-        - 2026.07.28-14
-        - 2026.07.28-15
-        - 2026.07.28-16
-        - 2026.07.28-17
-        - 2026.07.28-18
-        - 2026.07.28-19
         - 2026.07.28-2
-        - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
-        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
-        - 2026.07.28-6
-        - 2026.07.28-7
-        - 2026.07.28-8
-        - 2026.07.28-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -652,6 +639,7 @@ affected:
         - 1.111.1-0
         - 1.112.0-0
         - 1.112.0-1
+        - 1.112.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1149,7 +1137,7 @@ affected:
         - 0.5.1-9
 details: AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, when the pipelined request queue is full, the pure-Python parser stores the unparsed remainder internally and also returns the same data to its caller. After a handler declines an upgrade request, the caller feeds the remainder back to the parser, causing the buffer to grow with each handled request and dispatching already-handled requests to the application again. The issue affects deployments using AIOHTTP_NO_EXTENSIONS or otherwise running without the standard C-extension wheel, and can cause excessive memory use and repeated request processing. This issue is fixed in version 3.14.4.
 id: DHI-45yr-c7rz-tdbe-4jqu
-modified: "2026-12-02T23:29:30Z"
+modified: "2026-12-03T11:38:24Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

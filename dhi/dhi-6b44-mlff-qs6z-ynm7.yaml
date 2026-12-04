@@ -3,6 +3,18 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: perl-io-socket-ssl
+        purl: pkg:apk/dhi/perl-io-socket-ssl
+      ranges:
+        - events:
+            - introduced: 2.093-r0
+          type: ECOSYSTEM
+      versions:
+        - 2.093-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: libio-socket-ssl-perl
         purl: pkg:deb/dhi/libio-socket-ssl-perl
@@ -20,7 +32,7 @@ details: |-
 
     An attacker on the network path when the updater runs chooses the suffix boundary the module reports to every caller on the host, and that answer persists in the installed module until it is reinstalled. Dropping one rule makes the hostname check in IO::Socket::SSL accept a wildcard certificate that spans the whole public suffix that rule named.
 id: DHI-6b44-mlff-qs6z-ynm7
-modified: "2026-11-24T05:51:31Z"
+modified: "2026-12-03T16:31:25Z"
 published: "2026-11-18T20:42:12Z"
 references:
     - type: ADVISORY
@@ -31,6 +43,8 @@ references:
       url: https://scout.docker.com/v/DHI-6b44-mlff-qs6z-ynm7
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-129891
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-129891
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-129891
 schema_version: 1.8.0

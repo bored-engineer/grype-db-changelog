@@ -8,7 +8,7 @@ affected:
         purl: pkg:deb/dhi/expat
       ranges:
         - events:
-            - introduced: 2.7.1-2dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 2.7.1-2+dhi1
@@ -35,15 +35,23 @@ database_specific:
         - legacy_package_image_owner
 details: libexpat through 2.11.0 contains a NULL pointer dereference vulnerability in doContent() in lib/xmlparse.c that mishandles parser suspension inside CDATA sections within internal general entities. Attackers can supply a crafted XML document to applications whose handlers suspend the parser inside the CDATA section, corrupting parser state and causing a crash.
 id: DHI-g7n7-uon6-uqzh-aqnj
-modified: "2026-12-02T14:19:45Z"
+modified: "2026-12-03T20:15:12Z"
 published: "2026-12-02T14:19:45Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-141596
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-141596
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-g7n7-uon6-uqzh-aqnj
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-141596
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-141596
+    - type: FIX
+      url: https://github.com/libexpat/libexpat/pull/1545
+    - type: WEB
+      url: https://github.com/libexpat/libexpat/issues/1419
 schema_version: 1.8.0
 severity:
     - score: CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
