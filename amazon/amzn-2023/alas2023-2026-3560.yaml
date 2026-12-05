@@ -1,0 +1,98 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: 'Issue summary: When an application passes a stack toPEM_X509_INFO_read_bio_ex() to add entries to, and reading fails,OpenSSL frees every entry in the stack, both the old ones and any newones, but leaves them in the stack.Impact summary: An application that passes an existing stack toPEM_X509_INFO_read_bio_ex() and keeps using it after a failed read mayuse memory that was already freed. This can cause a crash or, inprinciple, memory corruption. Malformed PEM data can make the read fail,but only applications that pass an existing stack are affected, andOpenSSL itself does not do this.CWE: CWE-416: Use After FreeDescription: PEM_X509_INFO_read_bio_ex() reads certificates, CRLs andprivate keys from PEM data and adds them to a stack of X509_INFOstructures. If the application passes a stack that is not NULL, thefunction adds the new entries to it and must leave the entries that arealready there unchanged.If reading fails, the function frees every entry in the stack. Thisincludes the entries that were there before the call, and the entriesadded by the call. It does not remove these entries from the stack, sothe stack keeps pointers to freed memory. The failure can happen at anypoint, even before any entry was added. A PEM item with invalid contentis enough.  This also happens if the stack was empty: entries addedbefore the failure are freed but stay in the stack.An application that then reads or frees the stack will use memory thatwas already freed. This can crash the application or, in principle,corrupt memory.Only applications that pass a stack that is not NULL are affected.OpenSSL itself never does this. Its own callers, including the code thatTLS uses to load CA certificates, always pass NULL. When the stack isNULL, the function frees only the entries that it created itself, whichis safe. We expect that very few applications pass an existing stack. Anattacker can make the read fail with malformed PEM data, but cannot makean application pass an existing stack.The same problem affects PEM_X509_INFO_read_bio(), PEM_X509_INFO_read()and PEM_X509_INFO_read_ex(), which use the same code. OpenSSL 1.1.1 and1.0.2 have only the first two of these functions.FIPS impact: noThe affected code is outside the FIPS module boundary. (CVE-2026-107493)The QUIC stack queues a RETIRE_CONNECTION_ID frame also for retransmitted NEW_CONNECTION_ID frames. This allows a remote malicious QUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames. (CVE-2026-107494)CMS_encrypt() and CMS_encrypt_ex() encrypt a message to one ormore recipient certificates and, for an EC recipient, generate an ephemeralkey in the recipient''s group. If the certificate declares a group order of 1,random scalar generation can only produce zero. The key generation routinethen retries without limit while waiting for a nonzero private scalar, so thecall never returns. (CVE-2026-107496)Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may consume excessive CPU time, growing with the square of the message size. (CVE-2026-121482)Issue summary: A server configured with the Suite B certificate flag throughSSL_CTX_set_cert_flags() and with TLS 1.3 enabled may read past the end of afixed group list when it processes a ClientHello whose supported_groups andkey_share contain no Suite B group.Impact summary: A remote client can send a ClientHello that makes the serverread past the end of a static array. The values read are never returned to theclient, so no memory is disclosed; on builds with sanitizers or hardenedallocators the read may crash the process, causing Denial of Service.CWE: CWE-125: Out-of-bounds ReadDescription: When the Suite B certificate flag is set, OpenSSL restricts theaccepted groups to P-256 and P-384 by substituting a fixed two-element listfor the configured group list. The tuple machinery used for key-shareselection was not updated for this substitution: tls1_get_group_tuples() stillreturns the configured tuples, which by default describe eight groups. Theserver-side walk in tls_parse_ctos_key_share() then advances through thetwo-element list using those tuple counts without checking the cumulativeoffset against the number of groups present.Only applications that call SSL_CTX_set_cert_flags() withSSL_CERT_FLAG_SUITEB_128_LOS and leave TLS 1.3 enabled are affected. Theopenssl s_server -suiteB_128 option sets an X.509 verification parameterinstead, so the stock command line server is not vulnerable. Defaultconfigurations do not reach this code.A client that offers only groups outside the Suite B set, such as X25519,forces every tuple to be walked and the read to run past the array. The bytesread are compared against client group IDs and never sent back, so no memoryis disclosed. On builds with address sanitizers or hardened allocators theread can abort the process; in ordinary release builds it reads a few bytes ofadjacent constant data.FIPS impact: noThe affected code is outside the FIPS module boundary. (CVE-2026-35190)Issue summary: A QUIC peer that sends many small out-of-order STREAM fragmentswhile withholding the first byte of the stream may cause OpenSSL to buffera large number of reassembly nodes occupying much larger memory thanthe actual data sent.Impact summary: A remote peer can pin large amounts of memory on a server thataccepts incoming QUIC streams, potentially exhausting memory and causingDenial of Service.CWE: CWE-770: Allocation of Resources Without Limits or ThrottlingDescription: QUIC receive flow control limits the highest byte offset a peermay reach on a stream. It does not limit how many out-of-order fragments thereceiver buffers. OpenSSL allocates a reassembly node for each non-adjacentSTREAM fragment and never caps the count. A peer that opens a stream and sendsmany one-byte fragments at increasing offsets, while withholding the firstbyte, makes the receiver retain one node per fragment without delivering anydata.Only applications that accept incoming streams are exposed. With the defaultpolicy, which rejects peer-initiated streams, the stream is torn down beforestate accumulates. Because the read side never advances past the missingprefix, the flow control window never slides and the nodes stay pinned for thelife of the connection.The per-stream window bounds the highest offset, so the memory one stream canpin is finite, but it can reach tens of megabytes and, across many streams andconnections, drive memory pressure and Denial of Service. The severity islimited because the exhaustion is bounded by flow control and requires anon-default configuration.FIPS impact: noThe affected code is outside the FIPS module boundary. (CVE-2026-84785)A DANE-enabled TLS client may crash by dereferencing a NULL pointer when processing an unusual combination of certificate and TLSA records. (CVE-2026-84786)The OpenSSL QUIC stack contains a feature in which, when using analready connected socket, it will auto-detect the peer address during the SSLhandshake.  This feature uses the getpeername() function, passing a buffer ofsufficient length to hold any supported address family, but passes a bufferlength that is only sized such that larger addresses, such as IPv6, cannot beretrieved. The getpeername() function however, still returns the full addresslength, which is accepted as the valid input buffer length, leading to theaddress buffer containing uninitialized stack data instead of the actual peeraddress. The invalid peer address is then used as destination for the outgoingpackets which leads to a connectivity breakage and a leakage of theuninitialized stack data to passive network observers. (CVE-2026-88822)An application passing AAD in multiple chunks of which some havezero length will have the previous AAD chunks effectively unauthenticated. Also,on context re-initialisation, the AAD was not reset, which meant that any AADaccumulated from the previous context usage were also included in the AAD of thenew message. (CVE-2026-88823)During CRYPTO stream processing, a pointer into the first frame''smemory on the stream is lent to the TLS handshake processing. The memorymust remain stable until it is processed and released. However the processingof retransmitted CRYPTO frames could release the memory if the retransmittedframe fully overlapped the existing frame. This then causes use-after-free readwhen the TLS handshake processing continues. (CVE-2026-95691)AES-GCM-SIV copies the caller-supplied IV or nonce into itsinternal state using a copy whose length is taken from the expected nonce sizerather than from the length the caller actually provided. When the callerpasses a shorter IV, the copy reads past the end of the caller''s buffer;AddressSanitizer confirms a heap out-of-bounds read reached throughEVP_CipherInit_ex() into ossl_aes_gcm_siv_init(). When the caller passes alonger IV, the implementation silently discards the trailing bytes instead ofrejecting the length. (CVE-2026-95692)'
+    FixedIn:
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-debuginfo
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-debugsource
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-devel
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-fips-provider-latest
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-fips-provider-latest-debuginfo
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-libs
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-libs-debuginfo
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-perl
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-snapsafe-libs
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: openssl-snapsafe-libs-debuginfo
+          NamespaceName: amzn:2023
+          Version: 3.5.8-1.amzn2023.0.5
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3560.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-107493
+            - Name: CVE-2026-107494
+            - Name: CVE-2026-107496
+            - Name: CVE-2026-121482
+            - Name: CVE-2026-35190
+            - Name: CVE-2026-84785
+            - Name: CVE-2026-84786
+            - Name: CVE-2026-88822
+            - Name: CVE-2026-88823
+            - Name: CVE-2026-95691
+            - Name: CVE-2026-95692
+    Name: ALAS2023-2026-3560
+    NamespaceName: amzn:2023
+    Severity: Medium

@@ -1,0 +1,75 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: "7-Zip before 26.03 contains an uninitialized memory disclosure vulnerability in the SquashFS v4 archive handler (SquashfsHandler.cpp) that allows attackers to leak heap memory by crafting a malicious archive where the superblockâ\x80\x99s no_ids field is set so that the final metadata blockâ\x80\x99s expected size is miscomputed and bypasses the size validation check. By listing or extracting the crafted archive, attackers can cause the application to return uninitialized heap memory as the kpidUserId and kpidGroupId properties, exposing potentially sensitive process memory contents to the user. (CVE-2026-104086)7-Zip before 26.06 contains a heap out-of-bounds write vulnerability in the LZX decoder that lets attackers corrupt memory when a continuation CAB volume declares a smaller window. Attackers can entice victims to extract crafted multi-volume CAB archives, where a stale _pos value bypasses bounds checks, enabling arbitrary code execution. (CVE-2026-125742)"
+    FixedIn:
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-debuginfo
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-debugsource
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-reduced
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-reduced-debuginfo
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-standalone
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-standalone-all
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-standalone-all-debuginfo
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: 7zip-standalone-debuginfo
+          NamespaceName: amzn:2023
+          Version: 26.06-1.amzn2023
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3531.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-104086
+            - Name: CVE-2026-125742
+    Name: ALAS2023-2026-3531
+    NamespaceName: amzn:2023
+    Severity: High

@@ -1,0 +1,26 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: A flaw was found in ansible-core's ansible.builtin.git module. The moduleinvokes git (ls-remote, clone, fetch) with the repository URL as a positionalargument and without a "--" separator, so a repository URL that begins with adash is interpreted by git as a command-line option. A caller that passes anattacker-controlled repository URL to the module can trigger argumentinjection (for example --upload-pack/--exec), resulting in arbitrary commandexecution on the host running the module. (CVE-2026-84503)A flaw was found in ansible-core. When installing a collection with`ansible-galaxy collection install`, the archive extractor validates memberpaths using lexical path normalisation (os.path.abspath) instead of resolvingsymbolic links (os.path.realpath), and it performs no containment check onsymlink-typed directory members before creating them. A crafted collectiontarball can chain symlink directory entries so that a subsequent file member iswritten outside the intended destination directory. This allows an attacker whocan get a victim to install a malicious collection to overwrite arbitrary fileswith the privileges of the user running ansible-galaxy, leading to codeexecution on the control node. This is a bypass of the fix for CVE-2020-10691. (CVE-2026-89091)
+    FixedIn:
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: ansible-core
+          NamespaceName: amzn:2023
+          Version: 2.15.3-1.amzn2023.0.14
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-04"
+            Kind: advisory
+          Name: ansible-test
+          NamespaceName: amzn:2023
+          Version: 2.15.3-1.amzn2023.0.14
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3528.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-84503
+            - Name: CVE-2026-89091
+    Name: ALAS2023-2026-3528
+    NamespaceName: amzn:2023
+    Severity: High
