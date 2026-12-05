@@ -214,6 +214,7 @@ affected:
         - 1.9.0.1-14
         - 1.9.0.2-14
         - 1.9.0.2-15
+        - 1.9.0.3-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -221,36 +222,21 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2026.07.28-4
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-4
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
         - 2026.07.28-1
-        - 2026.07.28-10
-        - 2026.07.28-11
-        - 2026.07.28-12
-        - 2026.07.28-13
-        - 2026.07.28-14
-        - 2026.07.28-15
-        - 2026.07.28-16
-        - 2026.07.28-17
-        - 2026.07.28-18
-        - 2026.07.28-19
         - 2026.07.28-2
-        - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
-        - 2026.07.28-25
         - 2026.07.28-3
-        - 2026.07.28-4
-        - 2026.07.28-5
-        - 2026.07.28-6
-        - 2026.07.28-7
-        - 2026.07.28-8
-        - 2026.07.28-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -347,7 +333,7 @@ affected:
         - 2026.8.31-9
 details: Soup Sieve is a CSS selector library designed to be used with Beautiful Soup 4. Prior to 2.10, matching a developer-authored selector that places the general sibling combinator inside :has() repeatedly scans each candidate element's following siblings when the right-hand side is absent, producing quadratic work on attacker-controlled HTML. Applications that evaluate a fixed selector such as div:has(a ~ b) over untrusted markup can have a worker occupied for minutes by a small document, while the adjacent sibling form and trusted-only document processing are not affected in the same way. This issue is fixed in version 2.10.
 id: DHI-5qjy-vfgi-pa4u-s4fg
-modified: "2026-12-02T23:29:30Z"
+modified: "2026-12-04T07:06:58Z"
 published: "2026-11-13T22:56:52Z"
 references:
     - type: ADVISORY

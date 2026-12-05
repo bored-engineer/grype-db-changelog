@@ -891,6 +891,7 @@ affected:
         - 1.9.0.1-14
         - 1.9.0.2-14
         - 1.9.0.2-15
+        - 1.9.0.3-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -1366,8 +1367,15 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-12"
+                      kind: advisory
+                      version: 6.1.0-13
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-13
           type: ECOSYSTEM
       versions:
         - 6.1.0-0
@@ -1375,43 +1383,9 @@ affected:
         - 6.1.0-10
         - 6.1.0-11
         - 6.1.0-12
-        - 6.1.0-13
-        - 6.1.0-14
-        - 6.1.0-15
-        - 6.1.0-16
-        - 6.1.0-17
-        - 6.1.0-18
-        - 6.1.0-19
         - 6.1.0-2
-        - 6.1.0-20
-        - 6.1.0-21
-        - 6.1.0-22
-        - 6.1.0-23
-        - 6.1.0-24
-        - 6.1.0-25
-        - 6.1.0-26
-        - 6.1.0-27
-        - 6.1.0-28
-        - 6.1.0-29
         - 6.1.0-3
-        - 6.1.0-30
-        - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
         - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -1440,7 +1414,7 @@ affected:
         - 7.6.5-9
 details: fast-uri is a URI parser for Node.js. Its custom parser for bracketed IPv6 literals does not validate the complete IPv6 grammar, so invalid trailing text in an authority can be silently discarded and a malformed attacker-controlled host is turned into a different valid IPv6 destination. For example, a bracketed literal with invalid trailing characters is normalized to the unspecified address, which a Node HTTP client then connects to a local service over loopback, and other malformed literals collapse to private-range addresses. No error is set on the parsed result, so an application checking the error field cannot detect the rewrite. An application that normalizes untrusted URLs before outbound requests, redirects, proxy routing, or address-policy enforcement can be redirected to a local or private IPv6 target, giving a server-side request forgery and address-policy bypass primitive. The affected versions are 2.3.1 up to but not including 2.4.5, 3.0.0 up to but not including 3.1.6, and 4.0.0 up to but not including 4.1.3. The issue is fixed in 2.4.5, 3.1.6, and 4.1.3, which validate bracketed IP literals against the full grammar and mark malformed literals as authority errors. Users should upgrade to a patched version.
 id: DHI-kxop-7nyh-fgqc-eo3a
-modified: "2026-12-03T15:19:18Z"
+modified: "2026-12-04T05:33:44Z"
 published: "2026-11-12T01:41:48Z"
 references:
     - type: ADVISORY

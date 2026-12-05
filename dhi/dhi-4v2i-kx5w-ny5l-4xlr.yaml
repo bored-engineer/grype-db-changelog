@@ -29,6 +29,7 @@ affected:
         - 1.1308.3-r0
         - 1.1308.4-r0
         - 1.1309.0-r0
+        - 1.1309.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -282,6 +283,7 @@ affected:
         - 1.1308.3-r0
         - 1.1308.4-r0
         - 1.1309.0-r0
+        - 1.1309.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -536,6 +538,7 @@ affected:
         - 1.1308.3-0
         - 1.1308.4-0
         - 1.1309.0-0
+        - 1.1309.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -556,6 +559,7 @@ affected:
         - 1.1308.3-0
         - 1.1308.4-0
         - 1.1309.0-0
+        - 1.1309.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -782,7 +786,7 @@ affected:
         - 1.29.7-9
 details: The package github.com/gomarkdown/markdown is a Go library for parsing Markdown text and rendering as HTML. Prior to 0.0.0-20260724235538-61af6e1e6971, parser.IsSafeURL in parser/parser.go slices url[:nPath] before the len(url) >= nPath guard. A short destination causes a slice-bounds panic when the loop reaches a relative-path prefix for which len(url) < nPath and cap(url) < nPath. The one-byte destination / is an explicit non-panic counterexample because it matches the first valid path and returns before a longer prefix is sliced. Demonstrated panic cases include empty, ., and .. destinations under those conditions. The panic is reachable when markdown.ToHTML renders untrusted Markdown with html.Safelink enabled, including an empty link destination, and is also reachable by callers that pass a short attacker-controlled URL directly to the exported parser.IsSafeURL function. An uncaught panic can terminate the calling process and cause denial of service. This issue is fixed in 0.0.0-20260724235538-61af6e1e6971.
 id: DHI-4v2i-kx5w-ny5l-4xlr
-modified: "2026-11-25T20:06:09Z"
+modified: "2026-12-04T23:58:55Z"
 published: "2026-11-11T19:20:17Z"
 references:
     - type: ADVISORY

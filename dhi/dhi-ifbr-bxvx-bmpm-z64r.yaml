@@ -7,17 +7,42 @@ affected:
         name: cups
         purl: pkg:apk/dhi/cups
       ranges:
-        - events:
-            - introduced: 2.4.13-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.4.18-r0
+          events:
+            - introduced: "0"
+            - fixed: 2.4.18-r0
           type: ECOSYSTEM
       versions:
         - 2.4.13-r0
         - 2.4.16-r0
-        - 2.4.18-r0
-        - 2.4.18-r1
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: cups
+        purl: pkg:deb/dhi/cups
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 2.4.10-3+deb13u2+dhi1
+        - 2.4.10-3+deb13u2+dhi2
+        - 2.4.10-3+deb13u2+dhi3
+        - 2.4.10-3+deb13u2+dhi4
+        - 2.4.10-3+deb13u2+dhi5
+        - 2.4.10-3+deb13u2+dhi6
+        - 2.4.10-3+deb13u2+dhi7
+        - 2.4.10-3+deb13u2+dhi8
+        - 2.4.10-3+deb13u2dhi0
 details: OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. In versions 2.4.16 and prior, CUPS daemon (cupsd) contains an authorization bypass vulnerability due to case-insensitive username comparison during authorization checks. The vulnerability allows an unprivileged user to gain unauthorized access to restricted operations by using a user with a username that differs only in case from an authorized user. At time of publication, there are no publicly available patches.
 id: DHI-ifbr-bxvx-bmpm-z64r
-modified: "2026-11-25T01:27:44Z"
+modified: "2026-12-04T11:23:59Z"
 published: "2026-11-11T17:14:36Z"
 references:
     - type: ADVISORY

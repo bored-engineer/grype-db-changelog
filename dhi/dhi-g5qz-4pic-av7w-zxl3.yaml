@@ -7,15 +7,34 @@ affected:
         name: libx11
         purl: pkg:apk/dhi/libx11
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.8.14-r0
+          events:
             - introduced: 1.8.13-r0
+            - fixed: 1.8.14-r0
           type: ECOSYSTEM
       versions:
         - 1.8.13-r0
-        - 1.8.14-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libx11
+        purl: pkg:deb/dhi/libx11
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 2:1.8.12-1+deb13u0+dhi0
+        - 2:1.8.12-1+dhi0
 details: A malicious X server could exploit a buffer overflow in libX11 before 1.8.14 during handling of XkbGetMap overflowing the key_sym_map.
 id: DHI-g5qz-4pic-av7w-zxl3
-modified: "2026-11-30T23:18:09Z"
+modified: "2026-12-04T08:08:03Z"
 published: "2026-11-11T21:43:19Z"
 references:
     - type: ADVISORY

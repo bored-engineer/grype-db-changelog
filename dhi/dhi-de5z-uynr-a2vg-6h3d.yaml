@@ -1057,8 +1057,15 @@ affected:
         name: kubeflow-pipelines-frontend
         purl: pkg:deb/dhi/kubeflow-pipelines-frontend
       ranges:
-        - events:
-            - introduced: 2.17.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 2.18.2-0
+          events:
+            - introduced: "0"
+            - fixed: 2.18.2-0
           type: ECOSYSTEM
       versions:
         - 2.17.0-0
@@ -1079,10 +1086,6 @@ affected:
         - 2.18.0-1
         - 2.18.0-2
         - 2.18.1-0
-        - 2.18.2-0
-        - 2.18.2-1
-        - 2.18.2-2
-        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1508,7 +1511,7 @@ affected:
         - 3.5.5-9
 details: 'http-proxy-middleware is node.js http-proxy middleware. From 0.8.0 until 2.0.12, 3.0.11, and 4.2.2, an Upgrade request whose path does not match pathFilter can leave the raw socket without an error listener when ws: true is enabled. A remote unauthenticated client can send such an Upgrade request and reset the TCP connection, causing an unhandled ECONNRESET error that terminates the gateway process even when middleware and server error callbacks are configured. This issue is fixed in versions 2.0.12, 3.0.11, and 4.2.2.'
 id: DHI-de5z-uynr-a2vg-6h3d
-modified: "2026-12-03T05:16:02Z"
+modified: "2026-12-04T10:52:36Z"
 published: "2026-12-01T21:54:20Z"
 references:
     - type: ADVISORY

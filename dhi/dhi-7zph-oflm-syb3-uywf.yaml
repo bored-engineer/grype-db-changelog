@@ -355,8 +355,15 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 6.1.0-22
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-22
           type: ECOSYSTEM
       versions:
         - 6.1.0-0
@@ -374,33 +381,8 @@ affected:
         - 6.1.0-2
         - 6.1.0-20
         - 6.1.0-21
-        - 6.1.0-22
-        - 6.1.0-23
-        - 6.1.0-24
-        - 6.1.0-25
-        - 6.1.0-26
-        - 6.1.0-27
-        - 6.1.0-28
-        - 6.1.0-29
         - 6.1.0-3
-        - 6.1.0-30
-        - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
         - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -408,7 +390,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrecognized JPEG mode can be decoded as JCS_UNKNOWN with four components, causing ImagingJpegDecode to write four-component scanlines into the two-byte tile buffer. An attacker can supply a crafted OLE2 FlashPix file to an application with the optional olefile dependency installed that opens or thumbnails untrusted input. This can corrupt heap memory and may allow arbitrary code execution. This issue is fixed in version 13.0.0.
 id: DHI-7zph-oflm-syb3-uywf
-modified: "2026-12-04T00:04:14Z"
+modified: "2026-12-04T05:14:22Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

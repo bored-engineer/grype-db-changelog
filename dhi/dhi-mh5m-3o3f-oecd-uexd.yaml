@@ -7,15 +7,40 @@ affected:
         name: libxpm
         purl: pkg:apk/dhi/libxpm
       ranges:
-        - events:
-            - introduced: 3.5.19-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.5.20-r0
+          events:
+            - introduced: "0"
+            - fixed: 3.5.20-r0
           type: ECOSYSTEM
       versions:
         - 3.5.19-r0
-        - 3.5.20-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libxpm
+        purl: pkg:deb/dhi/libxpm
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1:3.5.17-1+deb13u1+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 1:3.5.17-1+deb13u1+dhi1
+          type: ECOSYSTEM
+      versions:
+        - 1:3.5.17-1+deb13u1+dhi0
 details: A denial of service via unsigned underflow in libXpm's write path in libXpm before 3.5.19 could be used by local attackers to cause unbounded CPU usage and memory exhaustion.
 id: DHI-mh5m-3o3f-oecd-uexd
-modified: "2026-11-30T23:18:09Z"
+modified: "2026-12-04T05:11:00Z"
 published: "2026-11-11T22:33:27Z"
 references:
     - type: ADVISORY

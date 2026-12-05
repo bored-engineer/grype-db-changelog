@@ -7,8 +7,15 @@ affected:
         name: busybox
         purl: pkg:apk/dhi/busybox
       ranges:
-        - events:
-            - introduced: 1.37.0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 1.37.0_git20261201-r34
+          events:
+            - introduced: "0"
+            - fixed: 1.37.0_git20261201-r34
           type: ECOSYSTEM
       versions:
         - 1.37.0
@@ -20,7 +27,6 @@ affected:
         - 1.37.0_git20260212-r31
         - 1.37.0_git20260817-r32
         - 1.37.0_git20261126-r33
-        - 1.37.0_git20261201-r34
     - database_specific:
         owner_kind: HSP
       package:
@@ -28,8 +34,15 @@ affected:
         name: busybox
         purl: pkg:apk/dhi/busybox
       ranges:
-        - events:
-            - introduced: 1.37.0-r32
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 1.37.0_git20261201-r35
+          events:
+            - introduced: "0"
+            - fixed: 1.37.0_git20261201-r35
           type: ECOSYSTEM
       versions:
         - 1.37.0-r32
@@ -38,20 +51,13 @@ affected:
         - 1.37.0_git20260813-r32
         - 1.37.0_git20260817-r33
         - 1.37.0_git20261126-r34
-        - 1.37.0_git20261201-r35
-        - 1.38.0-r5
-        - 1.38.0_git20260625-r1
-        - 1.38.0_git20260627-r2
-        - 1.38.0_git20260722-r3
-        - 1.38.0_git20260723-r4
-        - 1.38.0_git20260724-r5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: Alpine Linux busybox-extras-openrc 1.38.0-r8 starts BusyBox httpd without an explicit document root or reduced-privilege user when HTTPD_OPTS is unset. In the validated standard OpenRC boot path, the service runs as UID/GID 0 with / as its working directory and listens on port 80. Because BusyBox uses its current directory as the default HTTP home, an unauthenticated network client can retrieve URL-addressable files and special filesystem objects that the root process can open.
 id: DHI-dlet-2qri-h4re-ktmv
-modified: "2026-12-02T02:11:48Z"
+modified: "2026-12-04T05:24:44Z"
 published: "2026-12-01T20:27:45Z"
 references:
     - type: ADVISORY

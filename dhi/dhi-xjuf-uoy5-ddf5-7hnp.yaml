@@ -355,8 +355,15 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 6.1.0-22
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-22
           type: ECOSYSTEM
       versions:
         - 6.1.0-0
@@ -374,33 +381,8 @@ affected:
         - 6.1.0-2
         - 6.1.0-20
         - 6.1.0-21
-        - 6.1.0-22
-        - 6.1.0-23
-        - 6.1.0-24
-        - 6.1.0-25
-        - 6.1.0-26
-        - 6.1.0-27
-        - 6.1.0-28
-        - 6.1.0-29
         - 6.1.0-3
-        - 6.1.0-30
-        - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
         - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -408,7 +390,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's JPEG decoder can write a full-width scanline into a buffer sized for a requested draft scale. ImagingJpegDecode does not verify libjpeg's actual output width and component count after scaling is requested, and an 8-bit lossless SOF3 JPEG decoded by a build linked to libjpeg-turbo 3.x can ignore the requested downscaling geometry. An attacker can supply such a JPEG to an application that uses draft() or thumbnail() to request downscaling. This can corrupt heap memory, crash the process, or potentially allow code execution. Older libjpeg-turbo 2.x and IJG builds reject the SOF3 input. This issue is fixed in version 13.0.0.
 id: DHI-xjuf-uoy5-ddf5-7hnp
-modified: "2026-12-04T00:14:59Z"
+modified: "2026-12-04T05:14:32Z"
 published: "2026-11-20T16:49:49Z"
 references:
     - type: ADVISORY

@@ -7,19 +7,16 @@ affected:
         name: adminer
         purl: pkg:deb/dhi/adminer
       ranges:
-        - events:
-            - introduced: 6.0.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 6.0.1-0
+          events:
+            - introduced: "0"
+            - fixed: 6.0.1-0
           type: ECOSYSTEM
-      versions:
-        - 6.0.1-0
-        - 6.1.0-0
-        - 6.1.1-0
-        - 6.1.2-0
-        - 6.2.0-0
-        - 6.3.0-0
-        - 6.3.0-1
-        - 6.3.0-2
-        - 6.3.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -34,9 +31,10 @@ affected:
         - 6.3.0-1
         - 6.3.0-2
         - 6.3.1-0
+        - 6.3.2-0
 details: Adminer before 5.5.0 contains a server-side request forgery vulnerability in the login form's server field validator, which only inspects leading integers for privileged ports and fails to reject non-numeric port values. Attackers can inject PDO DSN keys like host= and port= into the server parameter to bypass the privileged-port restriction and establish TCP connections to arbitrary internal hosts and ports before authentication.
 id: DHI-3dq6-2aoq-so7n-ayuk
-modified: "2026-11-23T23:13:53Z"
+modified: "2026-12-04T18:02:56Z"
 published: "2026-11-11T16:07:25Z"
 references:
     - type: ADVISORY

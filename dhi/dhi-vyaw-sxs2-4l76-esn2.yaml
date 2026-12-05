@@ -760,6 +760,7 @@ affected:
         - 1.9.0.1-14
         - 1.9.0.2-14
         - 1.9.0.2-15
+        - 1.9.0.3-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -1480,8 +1481,15 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 6.1.0-25
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-25
           type: ECOSYSTEM
       versions:
         - 6.1.0-0
@@ -1502,30 +1510,8 @@ affected:
         - 6.1.0-22
         - 6.1.0-23
         - 6.1.0-24
-        - 6.1.0-25
-        - 6.1.0-26
-        - 6.1.0-27
-        - 6.1.0-28
-        - 6.1.0-29
         - 6.1.0-3
-        - 6.1.0-30
-        - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
         - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -1575,7 +1561,7 @@ affected:
         - 0.15.4-9
 details: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.5, constructed string and indefinite-length ANY decoding repeatedly concatenates each fragment onto a growing bytes value. Attacker-controlled BER or CER data can use many constructed OCTET STRING or character-string fragments. DER rejects constructed OCTET STRING without a schema, but accepts its definite-length form when asn1Spec selects univ.OctetString; it also accepts constructed character strings such as UTF8String without a schema, even though those encodings are not valid DER. The separate indefinite-length ANY path is reachable in BER and CER when asn1Spec selects univ.Any; DER rejects indefinite lengths. OctetStringPayloadDecoder uses growing header concatenation and AnyPayloadDecoder.indefLenValueDecoder uses growing chunk concatenation, repeatedly copying an increasing prefix and causing quadratic work. A sufficiently fragmented value can occupy decoding workers and cause CPU exhaustion without confidentiality or integrity impact. This issue is fixed in version 0.6.5.
 id: DHI-vyaw-sxs2-4l76-esn2
-modified: "2026-12-03T18:44:42Z"
+modified: "2026-12-04T04:44:33Z"
 published: "2026-11-20T16:52:06Z"
 references:
     - type: ADVISORY

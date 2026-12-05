@@ -27,8 +27,15 @@ affected:
         name: mariadb
         purl: pkg:deb/dhi/mariadb
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1:11.8.9+ds-0+deb13u1+dhi0
+          events:
             - introduced: "0"
+            - fixed: 1:11.8.9+ds-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 1:11.8.6-0+deb13u1+dhi0
@@ -36,10 +43,9 @@ affected:
         - 1:11.8.6-0+deb13u1+dhi2
         - 1:11.8.6-0+deb13u1+dhi3
         - 1:11.8.9+ds-0+deb13u1
-        - 1:11.8.9+ds-0+deb13u1+dhi0
 details: MariaDB server is a community developed fork of MySQL server. From versions 10.6.1 to before 10.6.26, 10.11.1 to before 10.11.17, 11.4.1 to before 11.4.11, 11.8.1 to before 11.8.7, and 12.3.1, MariaDB allowed SELECT ... INTO OUTFILE and SELECT ... INTO DUMPFILE without verifying the FILE privilege if the FROM clause contained only subqueries. This issue has been patched in versions 10.6.26, 10.11.17, 11.4.11, 11.8.7, and 12.3.2.
 id: DHI-dgui-pc42-vqfe-cb5e
-modified: "2026-12-01T22:44:27Z"
+modified: "2026-12-04T06:45:49Z"
 published: "2026-11-11T15:53:53Z"
 references:
     - type: ADVISORY

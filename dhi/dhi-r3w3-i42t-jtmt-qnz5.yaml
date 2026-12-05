@@ -68,9 +68,11 @@ affected:
         - 0.8.9-4
 details: websocket-driver is a WebSocket protocol handler with pluggable input and output. Prior to 0.8.2, StreamReader.read() uses Buffer.slice() for small reads, so small fragmented message frames can retain references to much larger TCP input Buffer objects. Before 0.8.1, unfinished fragments can retain source TCP reads until the message completes or reaches maxLength; in 0.8.1, compaction occurs after 1,000,000 fragments but can still retain up to 1,000,000 TCP inputs. An unauthenticated remote client can exploit this retention to cause substantial memory inflation and potentially exhaust server memory. This issue is fixed in version 0.8.2.
 id: DHI-r3w3-i42t-jtmt-qnz5
-modified: "2026-12-03T08:30:36Z"
+modified: "2026-12-04T07:21:12Z"
 published: "2026-12-03T03:28:51Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-140000
     - type: ADVISORY
       url: https://github.com/advisories/GHSA-j7r2-xppq-m353
     - type: ADVISORY
@@ -81,6 +83,8 @@ references:
       url: https://scout.docker.com/v/DHI-r3w3-i42t-jtmt-qnz5
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-140000
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-140000
     - type: FIX
       url: https://github.com/faye/websocket-driver-node/commit/93c3c5fc43e40726eaa3c25d13d200f0ec12cfed
 schema_version: 1.8.0

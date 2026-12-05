@@ -1,0 +1,52 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: busybox
+        purl: pkg:deb/dhi/busybox
+      ranges:
+        - events:
+            - introduced: 1:1.37.0-6dhi0
+          type: ECOSYSTEM
+      versions:
+        - 1:1.37.0-6+b7dhi0
+        - 1:1.37.0-6+deb13u0+dhi3
+        - 1:1.37.0-6+deb13u0+dhi4
+        - 1:1.37.0-6+deb13u0+dhi5
+        - 1:1.37.0-6+deb13u0+dhi6
+        - 1:1.37.0-6+deb13u0+dhi7
+        - 1:1.37.0-6+deb13u0+dhi8
+        - 1:1.37.0-6+dhi0
+        - 1:1.37.0-6+dhi1
+        - 1:1.37.0-6+dhi2
+        - 1:1.37.0-6+dhi3
+        - 1:1.37.0-6dhi0
+details: |-
+    BusyBox libarchive Symlink Directory Traversal Arbitrary File Creation Vulnerability. This vulnerability allows remote attackers to create arbitrary files on affected installations of BusyBox. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.
+
+    The specific flaw exists within the libarchive component. The issue results from the lack of proper validation of a user-supplied path prior to using it in file operations. An attacker can leverage this vulnerability to create files in the context of the current user. Was ZDI-CAN-27556.
+id: DHI-cmy4-7gbg-oclc-szkk
+modified: "2026-12-04T20:37:39Z"
+published: "2026-12-04T20:38:53Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-92205
+    - type: ADVISORY
+      url: https://access.redhat.com/security/cve/CVE-2026-92205
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-92205
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-cmy4-7gbg-oclc-szkk
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-92205
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-92205
+schema_version: 1.8.0
+severity:
+    - score: CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L
+      type: CVSS_V3
+summary: BusyBox libarchive Symlink Directory Traversal Arbitrary File Creation Vulnerability. This vulnerability allows remote…
+upstream:
+    - CVE-2026-92205

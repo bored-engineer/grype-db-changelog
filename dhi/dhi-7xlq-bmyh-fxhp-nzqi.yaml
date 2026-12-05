@@ -3,52 +3,25 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
-        ecosystem: Docker Hardened Images:Alpine:3.23
-        name: rsync
-        purl: pkg:apk/dhi/rsync
-      ranges:
-        - events:
-            - introduced: 3.4.1-r1
-          type: ECOSYSTEM
-      versions:
-        - 3.4.1-r1
-        - 3.4.1-r2
-        - 3.4.2-r0
-        - 3.4.3-r0
-        - 3.5.0-r0
-        - 3.5.2-r1
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Alpine:3.24
-        name: rsync
-        purl: pkg:apk/dhi/rsync
-      ranges:
-        - events:
-            - introduced: 3.4.3-r1
-          type: ECOSYSTEM
-      versions:
-        - 3.4.3-r1
-        - 3.5.0-r0
-        - 3.5.2-r1
-    - database_specific:
-        owner_kind: HSP
-      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: rsync
         purl: pkg:deb/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.1+ds1-5+deb13u4+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.5.0+ds1-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 3.5.0+ds1-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 3.4.1+ds1-5+deb13u4+dhi0
-        - 3.5.0+ds1-0+deb13u1+dhi0
-        - 3.5.0+ds1-0+deb13u1+dhi1
-        - 3.5.0+ds1-0+deb13u2+dhi0
 details: rsync before 3.5.0 contains a time-of-check to time-of-use (TOCTOU) race condition vulnerability in the rrsync restricted shell wrapper that allows authenticated clients to escape enforced directory restrictions by substituting a symlink for a path component after validation but before transfer processing. Attackers can additionally leverage unrestricted flags such as --copy-unsafe-links, -D, and --log-file through rrsync to read or write files outside the permitted directory subtree.
 id: DHI-7xlq-bmyh-fxhp-nzqi
-modified: "2026-11-25T02:58:05Z"
+modified: "2026-12-04T11:01:36Z"
 published: "2026-11-11T18:24:29Z"
 references:
     - type: ADVISORY

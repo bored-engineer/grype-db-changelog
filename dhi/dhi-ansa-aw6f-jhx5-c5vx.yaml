@@ -7,8 +7,15 @@ affected:
         name: rsync
         purl: pkg:apk/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.1-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 3.5.2-r1
+          events:
+            - introduced: "0"
+            - fixed: 3.5.2-r1
           type: ECOSYSTEM
       versions:
         - 3.4.1-r1
@@ -16,7 +23,6 @@ affected:
         - 3.4.2-r0
         - 3.4.3-r0
         - 3.5.0-r0
-        - 3.5.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -24,13 +30,19 @@ affected:
         name: rsync
         purl: pkg:apk/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.3-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 3.5.2-r1
+          events:
+            - introduced: "0"
+            - fixed: 3.5.2-r1
           type: ECOSYSTEM
       versions:
         - 3.4.3-r1
         - 3.5.0-r0
-        - 3.5.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -38,17 +50,22 @@ affected:
         name: rsync
         purl: pkg:deb/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.1+ds1-5+deb13u4+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 3.5.0+ds1-0+deb13u1+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 3.5.0+ds1-0+deb13u1+dhi1
           type: ECOSYSTEM
       versions:
         - 3.4.1+ds1-5+deb13u4+dhi0
         - 3.5.0+ds1-0+deb13u1+dhi0
-        - 3.5.0+ds1-0+deb13u1+dhi1
-        - 3.5.0+ds1-0+deb13u2+dhi0
 details: rsync before 3.5.2 contains a denial of service vulnerability in the delta-transfer sender's hash_search() in match.c that allows malicious receivers to trigger unbounded strong-checksum work at consecutive offsets. Unauthenticated attackers pulling from a public daemon module can supply weak checksums colliding with consecutive rolling windows plus non-matching strong checksums, exhausting sender CPU across concurrent connections.
 id: DHI-ansa-aw6f-jhx5-c5vx
-modified: "2026-11-30T15:22:22Z"
+modified: "2026-12-04T10:57:08Z"
 published: "2026-11-10T04:22:50Z"
 references:
     - type: ADVISORY

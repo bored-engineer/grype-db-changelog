@@ -7,19 +7,16 @@ affected:
         name: adminer
         purl: pkg:deb/dhi/adminer
       ranges:
-        - events:
-            - introduced: 6.0.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 6.0.1-0
+          events:
+            - introduced: "0"
+            - fixed: 6.0.1-0
           type: ECOSYSTEM
-      versions:
-        - 6.0.1-0
-        - 6.1.0-0
-        - 6.1.1-0
-        - 6.1.2-0
-        - 6.2.0-0
-        - 6.3.0-0
-        - 6.3.0-1
-        - 6.3.0-2
-        - 6.3.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -34,9 +31,10 @@ affected:
         - 6.3.0-1
         - 6.3.0-2
         - 6.3.1-0
+        - 6.3.2-0
 details: 'Adminer 4.6.0 before 5.5.0 prepends the client-supplied X-Forwarded-Prefix header to $_SERVER["REQUEST_URI"] with no trusted-proxy check and no validation of the prefix value. An attacker can supply an absolute URL (e.g. X-Forwarded-Prefix: https://evil.example) that flows into Location redirect headers, the Set-Cookie path attribute, and self-referential links. This enables an authenticated open redirect after state-changing POSTs, unauthenticated control of the session cookie path attribute, and poisoning of self-referential links; CR/LF cannot be injected, so header splitting/XSS is not possible.'
 id: DHI-ha6o-f4k6-v5b5-sidm
-modified: "2026-11-23T23:13:53Z"
+modified: "2026-12-04T18:02:56Z"
 published: "2026-11-11T16:07:25Z"
 references:
     - type: ADVISORY

@@ -541,20 +541,28 @@ affected:
         name: firecrawl-mcp
         purl: pkg:deb/dhi/firecrawl-mcp
       ranges:
-        - events:
-            - introduced: 3.2.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 3.2.1-0
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 3.24.1-15
+          events:
+            - introduced: "0"
+            - fixed: 3.2.1-0
+            - introduced: 3.24.1-1
+            - fixed: 3.24.1-15
           type: ECOSYSTEM
       versions:
-        - 3.2.1-0
-        - 3.2.1-2
         - 3.24.1-1
         - 3.24.1-10
         - 3.24.1-11
         - 3.24.1-12
         - 3.24.1-13
         - 3.24.1-14
-        - 3.24.1-15
-        - 3.24.1-16
         - 3.24.1-2
         - 3.24.1-3
         - 3.24.1-4
@@ -563,11 +571,6 @@ affected:
         - 3.24.1-7
         - 3.24.1-8
         - 3.24.1-9
-        - 3.36.1-0
-        - 3.36.1-1
-        - 3.36.1-2
-        - 3.36.1-3
-        - 3.36.1-4
     - database_specific:
         owner_kind: HSP
       package:
@@ -592,6 +595,7 @@ affected:
         - 1.13.2-18
         - 1.13.2-19
         - 1.13.2-2
+        - 1.13.2-20
         - 1.13.2-3
         - 1.13.2-4
         - 1.13.2-5
@@ -624,6 +628,7 @@ affected:
         - 2.8.0-1
         - 2.8.0-2
         - 2.8.0-3
+        - 2.9.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -916,6 +921,7 @@ affected:
         - 3.227.1-4
         - 3.227.1-5
         - 3.227.1-6
+        - 3.227.1-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -981,6 +987,9 @@ affected:
         - 4.86.0-2
         - 4.91.0-0
         - 4.92.0-0
+        - 4.93.0-0
+        - 4.93.0-1
+        - 4.94.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1302,7 +1311,7 @@ affected:
         - 2.5.9-1
 details: undici is an HTTP client library for Node.js. In versions 7.0.0 through 7.30.0 and 8.0.0 through 8.12.1, when an originless Agent composes the redirect and cache interceptors in that order with a shared cache store, the cache builds its key from the original request URL before the redirect handler changes the origin, so a response produced after a cross-origin redirect is stored under the original key. An attacker who controls the target of a redirect from a trusted URL can have their response cached under that trusted URL and served to later callers, allowing persistent cache poisoning, and the same key confusion lets a private, non-stored redirect response to a user-specific resource be stored under the original URL and served to a later unauthenticated caller, disclosing private data. Applications are affected only when an originless Agent, a shared cache store, and the redirect-then-cache composition are all used. The issue is fixed in undici 7.30.1 and 8.12.2, which verify the producing origin still matches the cache key and preserve each redirect hop's cache-control policy before storing, and users should upgrade to one of those versions or later. As a workaround, compose the cache interceptor before the redirect interceptor, use per-origin dispatchers and cache stores, or disable shared caching on redirect-capable requests.
 id: DHI-kpqa-agww-qvsh-xhwx
-modified: "2026-12-03T17:10:44Z"
+modified: "2026-12-04T23:04:58Z"
 published: "2026-11-13T17:02:28Z"
 references:
     - type: ADVISORY

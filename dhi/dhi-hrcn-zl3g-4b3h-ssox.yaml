@@ -1195,6 +1195,7 @@ affected:
         - 1.7.0.1-31
         - 1.7.0.1-32
         - 1.7.0.1-33
+        - 1.7.0.1-34
         - 1.7.0.1-4
         - 1.7.0.1-5
         - 1.7.0.1-6
@@ -1251,6 +1252,7 @@ affected:
         - 1.9.0.1-14
         - 1.9.0.2-14
         - 1.9.0.2-15
+        - 1.9.0.3-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -1910,7 +1912,7 @@ affected:
         - 2.2.2-8
 details: Insertion of sensitive information into log files in the Snowflake Python, Go, JDBC, Node.js, PHP PDO, and ODBC drivers allowed authentication tokens, query-result encryption keys, pre-signed cloud-storage URLs, and SAML assertions to be written to diagnostic logs in circumstances where the available log redaction did not cover all affected log paths and data types. An attacker with read access to the log destination, whether the local filesystem, a log aggregation service, or a CI/CD artifact store, could obtain credentials and decryption keys that, if still valid at the time of access, could be used to authenticate to the corresponding Snowflake account or cloud-storage object. Successful exploitation requires read access to the log destination, and impact is bounded by credential lifetime and object scope. The fix is available in Snowflake Connector for Python v4.7.3, Snowflake Go Driver v2.2.0, Snowflake JDBC Driver v4.3.4 (including the snowflake-jdbc-fips and snowflake-jdbc-thin), Snowflake Node.js Driver v3.3.0, Snowflake PHP PDO Driver v4.2.0, and Snowflake ODBC Driver v3.20.0. Users must manually upgrade and should securely delete previously generated diagnostic logs containing sensitive information where retention is not required.
 id: DHI-hrcn-zl3g-4b3h-ssox
-modified: "2026-12-02T09:26:04Z"
+modified: "2026-12-04T22:48:16Z"
 published: "2026-11-13T16:59:06Z"
 references:
     - type: ADVISORY

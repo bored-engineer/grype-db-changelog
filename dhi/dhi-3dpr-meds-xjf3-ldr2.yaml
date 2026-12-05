@@ -1,35 +1,11 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: binutils
-        purl: pkg:deb/dhi/binutils
-      ranges:
-        - events:
-            - introduced: 2.44-3dhi1
-          type: ECOSYSTEM
-      versions:
-        - 2.44-3+deb13u0+dhi10
-        - 2.44-3+deb13u0+dhi9
-        - 2.44-3+dhi5
-        - 2.44-3+dhi6
-        - 2.44-3+dhi7
-        - 2.44-3+dhi8
-        - 2.44-3+dhi9
-        - 2.44-3dhi1
-        - 2.44-3dhi2
-        - 2.44-3dhi3
-        - 2.44-3dhi4
-        - 2.44-3dhi5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: 'GNU Binutils thru 2.46 readelf contains a double free vulnerability when processing a crafted ELF binary with malformed relocation data. During GOT relocation handling, dump_relocations may return early without initializing the all_relocations array. As a result, process_got_section_contents() may pass an uninitialized r_symbol pointer to free(), leading to a double free and terminating the program with SIGABRT. No evidence of exploitable memory corruption or code execution was observed; the impact is limited to denial of service. NOTE: this is disputed by third parties because the observed behavior occurred only in pre-release code and did not affect any tagged version.'
 id: DHI-3dpr-meds-xjf3-ldr2
-modified: "2026-11-23T14:53:28Z"
+modified: "2026-12-04T05:43:59Z"
 published: "2026-11-19T21:02:33Z"
 references:
     - type: ADVISORY
@@ -57,3 +33,4 @@ severity:
 summary: GNU Binutils thru 2.46 readelf contains a double free vulnerability when processing a crafted ELF binary with malformed…
 upstream:
     - CVE-2025-69650
+withdrawn: "2026-12-04T05:43:59Z"

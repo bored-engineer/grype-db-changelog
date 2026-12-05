@@ -7,14 +7,18 @@ affected:
         name: socat
         purl: pkg:apk/dhi/socat
       ranges:
-        - events:
-            - introduced: 1.7.4.4-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.8.1.2-r0
+          events:
+            - introduced: 1.8.0.3-r1
+            - fixed: 1.8.1.2-r0
           type: ECOSYSTEM
       versions:
-        - 1.7.4.4-r1
         - 1.8.0.3-r1
-        - 1.8.1.2-r0
-        - 1.8.1.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -22,13 +26,18 @@ affected:
         name: socat
         purl: pkg:apk/dhi/socat
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.8.1.2-r0
+          events:
             - introduced: 1.8.1.1-r0
+            - fixed: 1.8.1.2-r0
           type: ECOSYSTEM
       versions:
         - 1.8.1.1-r0
-        - 1.8.1.2-r0
-        - 1.8.1.3-r0
 details: |-
     socat versions 1.8.0.0 through 1.8.1.1 contain a heap-based buffer overflow vulnerability that allows a malicious SOCKS5 proxy server to overwrite adjacent heap memory by exploiting a sign-extension flaw in the DOMAINNAME reply parser. During connection setup, the domain name length byte is read through a signed char field causing a negative bytes_to_read value that is implicitly converted to size_t, resulting in an unbounded heap write into the 262-byte reply buffer with attacker-controlled size and content.
 
@@ -38,7 +47,7 @@ details: |-
     [bookworm] - socat <not-affected> (SOCKS5 client (xio-socks5.c) introduced in 1.8.0.0)
     [bullseye] - socat <not-affected> (SOCKS5 client (xio-socks5.c) introduced in 1.8.0.0)
 id: DHI-fvpg-wy53-ylhv-iiyi
-modified: "2026-11-24T12:28:06Z"
+modified: "2026-12-04T10:55:17Z"
 published: "2026-11-11T18:58:10Z"
 references:
     - type: ADVISORY

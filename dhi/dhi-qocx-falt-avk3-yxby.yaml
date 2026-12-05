@@ -7,16 +7,21 @@ affected:
         name: rsync
         purl: pkg:apk/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.1-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.5.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 3.5.0-r0
           type: ECOSYSTEM
       versions:
         - 3.4.1-r1
         - 3.4.1-r2
         - 3.4.2-r0
         - 3.4.3-r0
-        - 3.5.0-r0
-        - 3.5.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -24,13 +29,18 @@ affected:
         name: rsync
         purl: pkg:apk/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.3-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.5.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 3.5.0-r0
           type: ECOSYSTEM
       versions:
         - 3.4.3-r1
-        - 3.5.0-r0
-        - 3.5.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -38,17 +48,21 @@ affected:
         name: rsync
         purl: pkg:deb/dhi/rsync
       ranges:
-        - events:
-            - introduced: 3.4.1+ds1-5+deb13u4+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.5.0+ds1-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 3.5.0+ds1-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 3.4.1+ds1-5+deb13u4+dhi0
-        - 3.5.0+ds1-0+deb13u1+dhi0
-        - 3.5.0+ds1-0+deb13u1+dhi1
-        - 3.5.0+ds1-0+deb13u2+dhi0
 details: rsync 3.2.3 before 3.5.0 contains an out-of-bounds write in parse_size_arg() where the return value of snprintf() is used directly as an index into a .bss-segment array without bounds checking. When snprintf truncates the formatted size string, the return value equals the number of characters that would have been written including the truncated portion, and this value may exceed the array length. The subsequent indexed write targets memory outside the intended array bounds, corrupting .bss memory.
 id: DHI-qocx-falt-avk3-yxby
-modified: "2026-11-25T02:58:55Z"
+modified: "2026-12-04T11:04:10Z"
 published: "2026-11-11T18:24:53Z"
 references:
     - type: ADVISORY

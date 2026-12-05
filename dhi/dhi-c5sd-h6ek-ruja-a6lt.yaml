@@ -7,8 +7,15 @@ affected:
         name: unbound
         purl: pkg:apk/dhi/unbound
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.25.2-r5
+          events:
             - introduced: 1.25.1-r0
+            - fixed: 1.25.2-r5
           type: ECOSYSTEM
       versions:
         - 1.25.1-r0
@@ -17,7 +24,6 @@ affected:
         - 1.25.2-r2
         - 1.25.2-r3
         - 1.25.2-r4
-        - 1.25.2-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -35,7 +41,7 @@ affected:
         - 1.26.2-0+deb13u1+dhi0
 details: When NLnet Labs Unbound 1.0.1 up to and including version 1.26.1 is configured with both a root trust anchor and an additional 'trust-anchor:' for an island-of-security zone whose parent is provably insecure under the root chain, a malicious actor with a forged NSEC reply with the SOA bit cleared can trick Unbound to treat the configured trust island as insecure. This happens because the DNSSEC validator in Unbound accepts and caches the NSEC insecure response bypassing the RRSIG validation that the validator was supposed to do. The acceptance of the NSEC record at the trust anchor apex was allowed due to and old fix for type DS and NSEC queries from clients when trust anchor for that name existed.
 id: DHI-c5sd-h6ek-ruja-a6lt
-modified: "2026-11-23T15:48:10Z"
+modified: "2026-12-04T08:13:53Z"
 published: "2026-11-11T15:55:45Z"
 references:
     - type: ADVISORY

@@ -880,8 +880,15 @@ affected:
         name: kubeflow-pipelines-frontend
         purl: pkg:deb/dhi/kubeflow-pipelines-frontend
       ranges:
-        - events:
-            - introduced: 2.17.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.18.0-0
+          events:
+            - introduced: "0"
+            - fixed: 2.18.0-0
           type: ECOSYSTEM
       versions:
         - 2.17.0-0
@@ -898,14 +905,6 @@ affected:
         - 2.17.2-4
         - 2.17.2-5
         - 2.17.3-0
-        - 2.18.0-0
-        - 2.18.0-1
-        - 2.18.0-2
-        - 2.18.1-0
-        - 2.18.2-0
-        - 2.18.2-1
-        - 2.18.2-2
-        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1123,8 +1122,15 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 6.1.0-32
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-32
           type: ECOSYSTEM
       versions:
         - 6.1.0-0
@@ -1153,22 +1159,7 @@ affected:
         - 6.1.0-3
         - 6.1.0-30
         - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
         - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -1261,7 +1252,7 @@ affected:
         - 3.13.217-4
 details: decode-uri-component provides a more robust alternative to decodeURIComponent. Prior to 0.5.1, decodeUriComponent in index.js falls back to customDecodeURIComponent after native decoding throws, and the fallback collects every distinct percent-encoded run before performing a full-string regular-expression replacement for each entry. Malformed input containing many distinct runs can therefore make both the number of replacements and the scanned input length grow together, causing quadratic CPU consumption and blocking the Node.js event loop; request-body inputs can reach the demonstrated size, while ordinary URL header limits reduce the practical delay. This issue is fixed in version 0.5.1.
 id: DHI-3stc-eye7-a7el-4lqe
-modified: "2026-12-03T05:16:02Z"
+modified: "2026-12-04T05:19:36Z"
 published: "2026-11-20T01:49:34Z"
 references:
     - type: ADVISORY

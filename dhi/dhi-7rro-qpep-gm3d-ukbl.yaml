@@ -118,6 +118,7 @@ affected:
         - 1.9.0.1-14
         - 1.9.0.2-14
         - 1.9.0.2-15
+        - 1.9.0.3-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -161,8 +162,15 @@ affected:
         name: superset
         purl: pkg:deb/dhi/superset
       ranges:
-        - events:
-            - introduced: 6.1.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-12"
+                      kind: advisory
+                      version: 6.1.0-13
+          events:
+            - introduced: "0"
+            - fixed: 6.1.0-13
           type: ECOSYSTEM
       versions:
         - 6.1.0-0
@@ -170,43 +178,9 @@ affected:
         - 6.1.0-10
         - 6.1.0-11
         - 6.1.0-12
-        - 6.1.0-13
-        - 6.1.0-14
-        - 6.1.0-15
-        - 6.1.0-16
-        - 6.1.0-17
-        - 6.1.0-18
-        - 6.1.0-19
         - 6.1.0-2
-        - 6.1.0-20
-        - 6.1.0-21
-        - 6.1.0-22
-        - 6.1.0-23
-        - 6.1.0-24
-        - 6.1.0-25
-        - 6.1.0-26
-        - 6.1.0-27
-        - 6.1.0-28
-        - 6.1.0-29
         - 6.1.0-3
-        - 6.1.0-30
-        - 6.1.0-31
-        - 6.1.0-32
-        - 6.1.0-33
-        - 6.1.0-34
-        - 6.1.0-35
-        - 6.1.0-36
-        - 6.1.0-37
-        - 6.1.0-38
-        - 6.1.0-39
         - 6.1.0-4
-        - 6.1.0-40
-        - 6.1.0-41
-        - 6.1.0-42
-        - 6.1.0-43
-        - 6.1.0-44
-        - 6.1.0-45
-        - 6.1.0-46
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -214,7 +188,7 @@ affected:
         - 6.1.0-9
 details: Handlebars provides the power necessary to let users build semantic templates. In versions 4.0.0 through 4.7.8, `Handlebars.compile()` accepts a pre-parsed AST object in addition to a template string. The `value` field of a `NumberLiteral` AST node is emitted directly into the generated JavaScript without quoting or sanitization. An attacker who can supply a crafted AST to `compile()` can therefore inject and execute arbitrary JavaScript, leading to Remote Code Execution on the server. Version 4.7.9 fixes the issue. Some workarounds are available. Validate input type before calling `Handlebars.compile()`; ensure the argument is always a  `string`, never a plain object or JSON-deserialized value. Use the Handlebars runtime-only build (`handlebars/runtime`) on the server if templates are pre-compiled at build time; `compile()` will be unavailable.
 id: DHI-7rro-qpep-gm3d-ukbl
-modified: "2026-12-01T15:09:49Z"
+modified: "2026-12-04T07:57:59Z"
 published: "2026-11-12T03:28:18Z"
 references:
     - type: ADVISORY

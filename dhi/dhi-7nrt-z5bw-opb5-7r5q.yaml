@@ -1,0 +1,54 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: gnupg2
+        purl: pkg:deb/dhi/gnupg2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-04"
+                      kind: advisory
+                      version: 2.4.7-21+deb13u1+dhi4
+          events:
+            - introduced: "0"
+            - fixed: 2.4.7-21+deb13u1+dhi4
+          type: ECOSYSTEM
+      versions:
+        - 2.4.7-21+deb13u1+dhi1
+        - 2.4.7-21+deb13u1+dhi2
+        - 2.4.7-21+deb13u1+dhi3
+        - 2.4.7-21+deb13u1dhi1
+details: |-
+    CMS (Cryptographic Message Syntax) parsing in gpgsm in GnuPG through 2.5.20 mishandles the CMS format for AES-GCM because aes-ICVlen is supposed to be 12 bytes but 4 bytes is accepted. NOTE: this is related to CVE-2026-34182.
+
+    ---
+    - gnupg2 2.4.9-5
+    [trixie] - gnupg2 <no-dsa> (Minor issue)
+    [bookworm] - gnupg2 <postponed> (Minor issue)
+    [bullseye] - gnupg2 <not-affected> (gpgsm GCM CMS-decrypt path not present; introduced after 2.2.27)
+    https://blog.calif.io/p/how-to-format-a-ciphertext
+    Fixed by: https://github.com/gpg/gnupg/commit/4c7e68cf3d335328821bdbb70db309a60d0e4fd4
+id: DHI-7nrt-z5bw-opb5-7r5q
+modified: "2026-12-04T10:07:53Z"
+published: "2026-12-04T10:15:20Z"
+references:
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-57062
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-57062
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2023/ALAS-2026-1912.html
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-7nrt-z5bw-opb5-7r5q
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-57062
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-57062
+schema_version: 1.8.0
+summary: CMS (Cryptographic Message Syntax) parsing in gpgsm in GnuPG through 2.5.20 mishandles the CMS format for AES-GCM…
+upstream:
+    - CVE-2026-57062

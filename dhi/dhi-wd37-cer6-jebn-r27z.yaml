@@ -7,19 +7,19 @@ affected:
         name: adminer
         purl: pkg:deb/dhi/adminer
       ranges:
-        - events:
-            - introduced: 6.0.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 6.1.1-0
+          events:
+            - introduced: "0"
+            - fixed: 6.1.1-0
           type: ECOSYSTEM
       versions:
         - 6.0.1-0
         - 6.1.0-0
-        - 6.1.1-0
-        - 6.1.2-0
-        - 6.2.0-0
-        - 6.3.0-0
-        - 6.3.0-1
-        - 6.3.0-2
-        - 6.3.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -34,9 +34,10 @@ affected:
         - 6.3.0-1
         - 6.3.0-2
         - 6.3.1-0
+        - 6.3.2-0
 details: Adminer before 6.1.1 contains a remote code execution vulnerability that allows authenticated SQLite users to bypass ATTACH and VACUUM INTO restrictions by prefixing statements with a UTF-8 byte-order mark. Attackers can attach a database file at a PHP-served path and create a table named with PHP code to execute it as the web server user.
 id: DHI-wd37-cer6-jebn-r27z
-modified: "2026-11-23T23:12:31Z"
+modified: "2026-12-04T18:02:56Z"
 published: "2026-11-11T16:07:25Z"
 references:
     - type: ADVISORY

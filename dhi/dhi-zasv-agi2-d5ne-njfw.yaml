@@ -289,6 +289,7 @@ affected:
         - 1.9.0.1-14
         - 1.9.0.2-14
         - 1.9.0.2-15
+        - 1.9.0.3-15
     - database_specific:
         owner_kind: HSP
       package:
@@ -296,8 +297,15 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 2026.07.28-14
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-14
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
@@ -306,19 +314,7 @@ affected:
         - 2026.07.28-11
         - 2026.07.28-12
         - 2026.07.28-13
-        - 2026.07.28-14
-        - 2026.07.28-15
-        - 2026.07.28-16
-        - 2026.07.28-17
-        - 2026.07.28-18
-        - 2026.07.28-19
         - 2026.07.28-2
-        - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
-        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
@@ -760,7 +756,7 @@ affected:
         - 1.99.4-7
 details: Tornado is a Python web framework and asynchronous networking library. Prior to 6.6, Tornado's HTTP header parser accepts obsolete line folding and repeatedly concatenates short continuation lines, causing quadratic CPU consumption on the IOLoop thread. An unauthenticated client can submit a header block containing many obsolete line-folding continuations before application code runs, blocking other connections served by the process. The cost grows with max_header_size, and only availability is affected. This issue is fixed in version 6.6.
 id: DHI-zasv-agi2-d5ne-njfw
-modified: "2026-12-03T18:44:42Z"
+modified: "2026-12-04T06:56:42Z"
 published: "2026-11-10T21:07:30Z"
 references:
     - type: ADVISORY

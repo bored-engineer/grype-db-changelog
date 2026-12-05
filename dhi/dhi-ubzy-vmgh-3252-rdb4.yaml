@@ -45,7 +45,7 @@ affected:
         purl: pkg:apk/dhi/flink-kubernetes-operator
       ranges:
         - events:
-            - introduced: 1.15.0-r1
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.15.0-r1
@@ -91,8 +91,15 @@ affected:
         name: gradle-8
         purl: pkg:apk/dhi/gradle-8
       ranges:
-        - events:
-            - introduced: 8.14.4-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 8.14.6-r0
+          events:
+            - introduced: "0"
+            - fixed: 8.14.6-r0
           type: ECOSYSTEM
       versions:
         - 8.14.4-r0
@@ -106,11 +113,6 @@ affected:
         - 8.14.5-r7
         - 8.14.5-r8
         - 8.14.5-r9
-        - 8.14.6-r0
-        - 8.14.6-r1
-        - 8.14.6-r2
-        - 8.14.7-r0
-        - 8.14.8-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -530,6 +532,8 @@ affected:
         - 0.65.7.4-r0
         - 0.65.8-r0
         - 0.65.8.1-r0
+        - 0.65.8.2-r0
+        - 0.65.8.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1005,7 +1009,7 @@ affected:
         purl: pkg:apk/dhi/flink-kubernetes-operator
       ranges:
         - events:
-            - introduced: 1.15.0-r1
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.15.0-r1
@@ -1051,8 +1055,15 @@ affected:
         name: gradle-8
         purl: pkg:apk/dhi/gradle-8
       ranges:
-        - events:
-            - introduced: 8.14.5-r3
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 8.14.6-r0
+          events:
+            - introduced: "0"
+            - fixed: 8.14.6-r0
           type: ECOSYSTEM
       versions:
         - 8.14.5-r3
@@ -1061,10 +1072,6 @@ affected:
         - 8.14.5-r6
         - 8.14.5-r7
         - 8.14.5-r8
-        - 8.14.6-r0
-        - 8.14.6-r1
-        - 8.14.7-r0
-        - 8.14.8-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1478,6 +1485,8 @@ affected:
         - 0.65.7.4-r0
         - 0.65.8-r0
         - 0.65.8.1-r0
+        - 0.65.8.2-r0
+        - 0.65.8.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1915,8 +1924,15 @@ affected:
         name: cass-config-builder
         purl: pkg:deb/dhi/cass-config-builder
       ranges:
-        - events:
-            - introduced: 1.0.21-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.0.22-1
+          events:
+            - introduced: "0"
+            - fixed: 1.0.22-1
           type: ECOSYSTEM
       versions:
         - 1.0.21-0
@@ -1924,15 +1940,6 @@ affected:
         - 1.0.21-2
         - 1.0.21-3
         - 1.0.22-0
-        - 1.0.22-1
-        - 1.0.22-2
-        - 1.0.23-0
-        - 1.0.23-1
-        - 1.0.23-2
-        - 1.0.23-3
-        - 1.0.23-4
-        - 1.0.23-5
-        - 1.0.24-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2414,6 +2421,7 @@ affected:
         - 1.7.0.1-3
         - 1.7.0.1-30
         - 1.7.0.1-31
+        - 1.7.0.1-32
         - 1.7.0.1-4
         - 1.7.0.1-5
         - 1.7.0.1-6
@@ -2481,6 +2489,7 @@ affected:
         - 1.7.0.1-44
         - 1.7.0.1-45
         - 1.7.0.1-46
+        - 1.7.0.1-47
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -3063,7 +3072,7 @@ affected:
         purl: pkg:deb/dhi/flink-kubernetes-operator
       ranges:
         - events:
-            - introduced: 1.15.0-1
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.15.0-1
@@ -3726,6 +3735,8 @@ affected:
         - 0.65.7.4-0
         - 0.65.8-0
         - 0.65.8.1-0
+        - 0.65.8.2-0
+        - 0.65.8.2-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -4705,7 +4716,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'UTF8DataInputJsonParser._reportInvalidToken() in FasterXML jackson-core builds the offending-token text for its error message by appending Java identifier characters to a StringBuilder in a loop that has no upper bound. Unlike the three sibling parser implementations, including UTF8StreamJsonParser, it never consults ErrorReportConfiguration.getMaxErrorTokenLength() (default 256). A malformed token supplied to a parser created through JsonFactory.createParser(DataInput) is therefore accumulated in full. No StreamReadConstraints setting mitigates this: maxDocumentLength cannot be applied to DataInput sources at all, and maxStringLength does not cover this path because the accumulation bypasses ReadConstrainedTextBuffer. The reporter measured a 20,000,109-character exception message from a 20-million-character malformed token on the DataInput path, against 367 characters for identical input on the InputStream path. Scaling the payload drives the StringBuilder, which also incurs byte-to-char expansion and internal array doubling, to many times the raw payload size and can trigger OutOfMemoryError for the whole JVM. UTF8DataInputJsonParser was introduced in 2.8.0 together with createParser(DataInput); releases before 2.8.0 do not contain the affected class.'
 id: DHI-ubzy-vmgh-3252-rdb4
-modified: "2026-12-03T18:44:42Z"
+modified: "2026-12-04T16:52:57Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY
