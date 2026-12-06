@@ -347,6 +347,8 @@ affected:
         - 1.104.0-r0
         - 1.104.1-r0
         - 1.104.2-r0
+        - 1.104.2-r1
+        - 1.104.3-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -746,6 +748,8 @@ affected:
         - 1.104.0-r0
         - 1.104.1-r0
         - 1.104.2-r0
+        - 1.104.2-r1
+        - 1.104.3-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -1404,6 +1408,8 @@ affected:
         - 1.104.0-0
         - 1.104.1-0
         - 1.104.2-0
+        - 1.104.2-1
+        - 1.104.3-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -1726,7 +1732,7 @@ affected:
         - 7.6.5-9
 details: fast-uri is a dependency-free RFC 3986 URI parser for Node.js, used by Fastify and ajv. In versions before 2.4.7, from 3.0.0 through 3.1.7, and from 4.0.0 through 4.1.4, fast-uri folds the host to lowercase before it percent-decodes the host, so a percent-encoded uppercase octet such as %41 decodes to a literal A that is never folded. For a scheme-relative reference such as //host there is no scheme, so the host canonicalization that would normally repair this does not run, and parse, normalize, and equal then disagree on the same host. An application that makes a case-sensitive host decision on fast-uri output, for example a host allowlist or denylist that compares the parsed host or uses equal, can be steered past the check with a percent-encoded uppercase octet, and because hostnames are case-insensitive in DNS and HTTP the evading spelling still reaches the host the check meant to gate. The issue is fixed in fast-uri 2.4.7, 3.1.8, and 4.1.5, and users should upgrade to one of those versions or later. As a workaround, compare hosts case-insensitively by lowercasing the parsed host before any allowlist or denylist decision.
 id: DHI-yx45-dnu3-hjnn-ifts
-modified: "2026-12-04T02:10:36Z"
+modified: "2026-12-05T03:29:16Z"
 published: "2026-11-12T01:41:48Z"
 references:
     - type: ADVISORY

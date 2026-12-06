@@ -36,6 +36,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -72,6 +73,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -108,6 +110,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -144,6 +147,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -180,6 +184,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -216,6 +221,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -252,6 +258,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -288,6 +295,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -324,6 +332,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -360,6 +369,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -396,6 +406,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -432,6 +443,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -491,6 +503,8 @@ affected:
         - 1.112.0-0
         - 1.112.0-1
         - 1.112.1-0
+        - 1.112.1-1
+        - 1.112.2-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -577,6 +591,8 @@ affected:
         - 1.104.0-0
         - 1.104.1-0
         - 1.104.2-0
+        - 1.104.2-1
+        - 1.104.3-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -643,6 +659,7 @@ affected:
         - 2.5.11-3
         - 2.5.12-0
         - 2.5.13-0
+        - 2.5.13-1
         - 2.5.3-0
         - 2.5.3-1
         - 2.5.4-0
@@ -659,7 +676,7 @@ database_specific:
         - legacy_package_image_owner
 details: undici bundles a WebSocket client whose permessage-deflate size-limit cleanup removes all listeners from the internal zlib inflate stream, including its error listener, while that stream can still emit. When a remote peer sends a compressed payload that crosses the built-in 128 MiB decompressed-payload limit and then contains a malformed DEFLATE byte, the inflate stream emits a data error with no listener attached, which Node.js treats as a fatal unhandled error and terminates the entire process. Exploitation is remote and unauthenticated, requires no application mistake, and is asymmetric, since roughly 130 KB on the wire expands past the limit and crashes the process, and reconnecting can repeat the crash. This affects undici versions from 6.25.0 up to 6.28.1, from 7.28.0 up to 7.29.1, and from 8.1.0 up to 8.10.2. Users should upgrade to undici 6.28.1, 7.29.1, or 8.10.2.
 id: DHI-c5cq-ch4l-o7oz-joee
-modified: "2026-12-03T15:19:18Z"
+modified: "2026-12-05T04:00:22Z"
 published: "2026-11-20T09:27:42Z"
 references:
     - type: ADVISORY

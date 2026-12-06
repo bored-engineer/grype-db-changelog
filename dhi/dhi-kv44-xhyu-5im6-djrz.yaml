@@ -13,6 +13,7 @@ affected:
       versions:
         - 4.8.5-r0
         - 4.9.3-r0
+        - 4.9.3-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -26,6 +27,7 @@ affected:
       versions:
         - 4.8.5-r0
         - 4.9.3-r0
+        - 4.9.3-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -41,7 +43,7 @@ affected:
         - 4.9.3-0
 details: 'The net/http HTTP/1.1 client mishandled the case where a server responds to a request with an "Expect: 100-continue" header with a non-informational (200 or higher) status. This mishandling could leave a client connection in an invalid state, where the next request sent on the connection will fail. An attacker sending a request to a net/http/httputil.ReverseProxy proxy can exploit this mishandling to cause a denial of service by sending "Expect: 100-continue" requests which elicit a non-informational response from the backend. Each such request leaves the proxy with an invalid connection, and causes one subsequent request using that connection to fail.'
 id: DHI-kv44-xhyu-5im6-djrz
-modified: "2026-12-04T18:30:40Z"
+modified: "2026-12-06T00:11:09Z"
 published: "2026-12-04T18:25:52Z"
 references:
     - type: ADVISORY

@@ -1,7 +1,22 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: capstone
+        purl: pkg:deb/dhi/capstone
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 5.0.7-1~deb13u1+dhi0
+        - 5.0.7-1~deb13u1+dhi1
+        - 5.0.7-1~deb13u1+dhi2
 details: Capstone is a disassembly framework. Prior to version 6.0.0-Alpha9, Capstone's public `cs_insn_name()` API forwards caller-supplied instruction IDs directly to the selected architecture backend. Most backends validate the ID before indexing instruction-name tables, but the M68K and RISCV backends have missing or incomplete bounds checks. On a Capstone handle opened for M68K or RISCV, a caller-controlled invalid instruction ID can trigger an out-of-bounds read and crash the process. The demonstrated impact is availability loss in applications or bindings that expose instruction-name lookup to untrusted IDs. No code execution or data disclosure was demonstrated. Version 6.0.0-Alpha9 patches the issue.
 id: DHI-4idk-x5fd-oriz-a5ar
-modified: "2026-11-30T23:20:34Z"
+modified: "2026-12-05T07:43:55Z"
 published: "2026-11-30T23:13:25Z"
 references:
     - type: ADVISORY
@@ -25,4 +40,3 @@ severity:
 summary: Capstone is a disassembly framework. Prior to version 6.0.0-Alpha9, Capstone's public `cs_insn_name()` API forwards…
 upstream:
     - CVE-2026-49282
-withdrawn: "2026-11-30T23:20:34Z"

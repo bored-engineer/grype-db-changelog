@@ -1855,6 +1855,8 @@ affected:
         - 1.11.1-4
         - 1.11.1-5
         - 1.11.1-6
+        - 1.11.1-7
+        - 1.11.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -1914,6 +1916,8 @@ affected:
         - 1.112.0-0
         - 1.112.0-1
         - 1.112.1-0
+        - 1.112.1-1
+        - 1.112.2-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -2809,7 +2813,7 @@ database_specific:
         - legacy_package_image_owner
 details: urllib3 is an HTTP client library for Python. From 1.26.0 until 2.8.0, the proxy_ssl_context, proxy_assert_hostname, proxy_assert_fingerprint, ssl_context, cert_reqs, verify_mode, use_forwarding_for_https=True, and CERT_NONE configuration paths fail to remain separated because target-server TLS settings are incorrectly applied to the HTTPS proxy connection. The trigger is that an application uses an HTTPS proxy and configures target-server TLS settings that must remain separate from the proxy TLS handshake, including HTTPS forwarding with target-specific identity or credentials. Applying cert_reqs=CERT_NONE can overwrite proxy_ssl_context.verify_mode in place, and the mutation persists so later connections reusing the same context may connect to the HTTPS proxy without certificate verification. The attack mechanism is that an attacker intercepts and impersonates the HTTPS proxy after the effective proxy policy accepts the attacker's certificate. The impact is that the attacker can observe or modify forwarded traffic or receive a target TLS client certificate, while CONNECT tunneling still preserves the separate end-to-end target TLS connection. This issue is fixed in version 2.8.0.
 id: DHI-c3gj-ovvi-bpta-obtf
-modified: "2026-12-04T19:49:20Z"
+modified: "2026-12-05T09:35:05Z"
 published: "2026-11-19T21:18:15Z"
 references:
     - type: ADVISORY

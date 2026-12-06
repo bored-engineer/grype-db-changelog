@@ -36,6 +36,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -72,6 +73,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -108,6 +110,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -144,6 +147,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -180,6 +184,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -216,6 +221,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -252,6 +258,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -288,6 +295,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -324,6 +332,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -360,6 +369,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -396,6 +406,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -432,6 +443,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -507,6 +519,8 @@ affected:
         - 1.104.0-0
         - 1.104.1-0
         - 1.104.2-0
+        - 1.104.2-1
+        - 1.104.3-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -573,6 +587,7 @@ affected:
         - 2.5.11-3
         - 2.5.12-0
         - 2.5.13-0
+        - 2.5.13-1
         - 2.5.3-0
         - 2.5.3-1
         - 2.5.4-0
@@ -585,7 +600,7 @@ affected:
         - 2.5.9-1
 details: undici's cache interceptor documents that only safe HTTP methods are cached, but its logic to skip caching is built by subtracting the configured methods from the set of safe methods, so an unsafe method such as POST, PUT, or DELETE is never placed in the skip list and instead falls through to the full cache-read path. The response-storage gate also lacked a method check, so a response to an unsafe request that is heuristically cacheable or carries an explicit Cache-Control directive is stored and later replayed from cache. Because response headers from a remote origin are untrusted, an origin can answer once with a cacheable status and then have the client's own subsequent state-changing requests to that path served from the stale cache entry without ever reaching the origin, an integrity failure that occurs under the interceptor's default configuration. This affects undici versions from 7.0.0 up to 7.29.1 and from 8.0.0 up to 8.10.2. Users should upgrade to undici 7.29.1 or 8.10.2.
 id: DHI-bncd-zwv2-7rme-andz
-modified: "2026-12-03T15:19:18Z"
+modified: "2026-12-05T04:00:22Z"
 published: "2026-11-13T16:59:06Z"
 references:
     - type: ADVISORY

@@ -170,6 +170,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -206,6 +207,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -242,6 +244,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -278,6 +281,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -448,6 +452,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -484,6 +489,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -520,6 +526,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -556,6 +563,7 @@ affected:
         - 2.9.1-r5
         - 2.9.1-r6
         - 2.9.1-r7
+        - 2.9.1-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -779,6 +787,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -815,6 +824,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -851,6 +861,7 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -887,13 +898,14 @@ affected:
         - 2.9.1-5
         - 2.9.1-6
         - 2.9.1-7
+        - 2.9.1-8
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: brace-expansion through 5.0.7 is vulnerable to denial of service via memory exhaustion. The expand() function limits the number of results with a max option (default 100,000) but does not bound the length of each result string. By chaining multiple brace groups, an attacker keeps the result count under the limit while making each result progressively longer, so total memory scales with both count and string length until the process hits a fatal, uncatchable out-of-memory error. About 7.5 KB of input ('{a,b}'.repeat(1500)) crashes a default Node.js process. Any application that passes attacker-influenced strings to brace-expansion.expand() - directly or transitively via minimatch / glob brace patterns - can be crashed by a small request. Fixed in 5.0.8 by adding a maxLength option (default 4,000,000) that bounds accumulated output and intermediate arrays.
 id: DHI-nas2-kcb3-emc6-dudt
-modified: "2026-12-04T02:09:16Z"
+modified: "2026-12-05T01:02:31Z"
 published: "2026-11-21T08:54:17Z"
 references:
     - type: ADVISORY

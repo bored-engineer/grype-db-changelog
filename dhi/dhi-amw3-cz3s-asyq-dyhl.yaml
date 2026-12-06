@@ -1,7 +1,32 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libarchive
+        purl: pkg:deb/dhi/libarchive
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-30"
+                      kind: advisory
+                      version: 3.7.4-4+deb13u1+dhi4
+          events:
+            - introduced: "0"
+            - fixed: 3.7.4-4+deb13u1+dhi4
+          type: ECOSYSTEM
+      versions:
+        - 3.7.4-4+deb13u1+dhi0
+        - 3.7.4-4+deb13u1+dhi1
+        - 3.7.4-4+deb13u1+dhi2
+        - 3.7.4-4+deb13u1+dhi3
+        - 3.7.4-4+deb13u1dhi0
+        - 3.7.4-4dhi0
 details: A flaw was found in libarchive. An attacker can cause a Denial of Service (DoS) or potential information disclosure due to a use-after-free vulnerability, which occurs when a program reads memory that has already been released. This issue arises when the archive_entry_copy_mac_metadata() function deallocates an internal buffer before completing a data copy. An attacker who can supply input to an application utilizing this function can trigger the flaw to crash the application or read uninitialized memory data.
 id: DHI-amw3-cz3s-asyq-dyhl
-modified: "2026-11-30T23:15:27Z"
+modified: "2026-12-05T03:19:59Z"
 published: "2026-11-30T23:10:28Z"
 references:
     - type: ADVISORY
@@ -23,4 +48,3 @@ severity:
 summary: A flaw was found in libarchive. An attacker can cause a Denial of Service (DoS) or potential information disclosure due…
 upstream:
     - CVE-2026-17591
-withdrawn: "2026-11-30T23:15:27Z"

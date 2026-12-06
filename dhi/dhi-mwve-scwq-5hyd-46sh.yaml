@@ -1,7 +1,21 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: ffmpeg
+        purl: pkg:deb/dhi/ffmpeg
+      ranges:
+        - events:
+            - introduced: 7:7.1.5-0+deb13u1+dhi0
+          type: ECOSYSTEM
+      versions:
+        - 7:7.1.5-0+deb13u1+dhi0
+        - 7:7.1.5-0+deb13u1+dhi1
 details: FFmpeg 7.1 before 8.1 contains a NULL pointer dereference vulnerability in decode_slice() in libavcodec/hevc/hevcdec.c that leaves a stale slice_initialized flag after early returns. Attackers can supply a crafted HEVC stream whose dependent slice segment decodes against inconsistent state, crashing hls_prediction_unit() and causing denial of service.
 id: DHI-mwve-scwq-5hyd-46sh
-modified: "2026-12-01T16:46:50Z"
+modified: "2026-12-05T16:57:31Z"
 published: "2026-11-30T11:53:23Z"
 references:
     - type: ADVISORY
@@ -37,4 +51,3 @@ severity:
 summary: FFmpeg 7.1 before 8.1 contains a NULL pointer dereference vulnerability in decode_slice() in libavcodec/hevc/hevcdec.c…
 upstream:
     - CVE-2025-71476
-withdrawn: "2026-12-01T16:46:50Z"

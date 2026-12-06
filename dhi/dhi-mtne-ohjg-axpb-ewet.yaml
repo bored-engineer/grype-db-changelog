@@ -41,9 +41,27 @@ affected:
       versions:
         - 2.42-r0
         - 2.42.1-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: util-linux
+        purl: pkg:deb/dhi/util-linux
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 2.41-5+dhi0
+        - 2.41-5+dhi1
+        - 2.41-5+dhi2
+        - 2.41-5+dhi3
+        - 2.41-5dhi0
+        - 2.41.5-0+deb13u1+dhi2
+        - 2.41.5-0+deb13u1+dhi3
 details: A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.
 id: DHI-mtne-ohjg-axpb-ewet
-modified: "2026-12-03T02:27:23Z"
+modified: "2026-12-05T06:00:20Z"
 published: "2026-11-19T22:32:30Z"
 references:
     - type: ADVISORY
