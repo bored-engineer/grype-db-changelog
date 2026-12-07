@@ -1,7 +1,23 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsoup3
+        purl: pkg:deb/dhi/libsoup3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-3+deb13u0+dhi1
+        - 3.6.5-3+deb13u0+dhi2
+        - 3.6.5-3+dhi0
+        - 3.6.5-3+dhi1
 details: A flaw was found in libsoup, an HTTP client/server library. This HTTP Request Smuggling vulnerability arises from non-RFC-compliant parsing in the soup_filter_input_stream_read_line() logic, where libsoup accepts malformed chunk headers, such as lone line feed (LF) characters instead of the required carriage return and line feed (CRLF). A remote attacker can exploit this without authentication or user interaction by sending specially crafted chunked requests. This allows libsoup to parse and process multiple HTTP requests from a single network message, potentially leading to information disclosure.
 id: DHI-wwea-yj7q-jt2d-ogtg
-modified: "2026-11-30T23:19:14Z"
+modified: "2026-12-06T08:07:53Z"
 published: "2026-11-30T23:13:25Z"
 references:
     - type: ADVISORY
@@ -47,4 +63,3 @@ severity:
 summary: A flaw was found in libsoup, an HTTP client/server library. This HTTP Request Smuggling vulnerability arises from…
 upstream:
     - CVE-2026-1801
-withdrawn: "2026-11-30T23:19:14Z"

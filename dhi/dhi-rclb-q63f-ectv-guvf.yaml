@@ -1,7 +1,21 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: json-glib
+        purl: pkg:deb/dhi/json-glib
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 1.10.6+ds-2+deb13u0+dhi0
+        - 1.10.6+ds-2+dhi0
 details: A flaw was found in json-glib. The JSONPath slice evaluator used by json_path_query() can enter an infinite loop when given a slice expression with a negative step. An application that evaluates attacker-controlled JSONPath expressions can be forced into a hang, leading to a denial of service.
 id: DHI-rclb-q63f-ectv-guvf
-modified: "2026-12-02T19:05:53Z"
+modified: "2026-12-06T07:51:36Z"
 published: "2026-11-30T23:15:27Z"
 references:
     - type: ADVISORY
@@ -49,4 +63,3 @@ severity:
 summary: A flaw was found in json-glib. The JSONPath slice evaluator used by json_path_query() can enter an infinite loop when…
 upstream:
     - CVE-2026-120194
-withdrawn: "2026-11-30T23:20:34Z"

@@ -1,7 +1,23 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsoup3
+        purl: pkg:deb/dhi/libsoup3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-3+deb13u0+dhi1
+        - 3.6.5-3+deb13u0+dhi2
+        - 3.6.5-3+dhi0
+        - 3.6.5-3+dhi1
 details: An out-of-bounds read vulnerability was found in libsoup's multipart processing subsystem. The flaw exists in the soup_multipart_input_stream_read_headers() function inside soup-multipart-input-stream.c, which does not adequately restrict or validate the size of incoming multipart boundary strings. When processing a crafted HTTP response containing a malformed or oversized boundary parameter, the internal stream reader reads past the allocated buffer bounds. A remote, unauthenticated attacker can exploit this behavior to cause a service denial (DoS) through application failure or potentially read fragments of unauthorized memory metadata.
 id: DHI-kftp-7do6-n3lf-v4z2
-modified: "2026-11-30T23:19:14Z"
+modified: "2026-12-06T08:15:50Z"
 published: "2026-11-30T23:14:30Z"
 references:
     - type: ADVISORY
@@ -69,4 +85,3 @@ severity:
 summary: An out-of-bounds read vulnerability was found in libsoup's multipart processing subsystem. The flaw exists in the…
 upstream:
     - CVE-2026-15714
-withdrawn: "2026-11-30T23:19:14Z"

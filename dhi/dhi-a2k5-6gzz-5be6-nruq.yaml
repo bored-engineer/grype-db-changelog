@@ -1,7 +1,23 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsoup3
+        purl: pkg:deb/dhi/libsoup3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-3+deb13u0+dhi1
+        - 3.6.5-3+deb13u0+dhi2
+        - 3.6.5-3+dhi0
+        - 3.6.5-3+dhi1
 details: A flaw was found in libsoup. This stack-based buffer overflow vulnerability occurs during the parsing of multipart HTTP responses due to an incorrect length calculation. A remote attacker can exploit this by sending a specially crafted multipart HTTP response, which can lead to memory corruption. This issue may result in application crashes or arbitrary code execution in applications that process untrusted server responses, and it does not require authentication or user interaction.
 id: DHI-a2k5-6gzz-5be6-nruq
-modified: "2026-11-30T23:20:34Z"
+modified: "2026-12-06T08:27:48Z"
 published: "2026-11-30T23:14:30Z"
 references:
     - type: ADVISORY
@@ -81,4 +97,3 @@ severity:
 summary: A flaw was found in libsoup. This stack-based buffer overflow vulnerability occurs during the parsing of multipart HTTP…
 upstream:
     - CVE-2026-1761
-withdrawn: "2026-11-30T23:20:34Z"

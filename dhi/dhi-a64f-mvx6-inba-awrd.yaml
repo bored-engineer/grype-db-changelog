@@ -7,36 +7,24 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2026.07.28-7
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-7
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
         - 2026.07.28-1
-        - 2026.07.28-10
-        - 2026.07.28-11
-        - 2026.07.28-12
-        - 2026.07.28-13
-        - 2026.07.28-14
-        - 2026.07.28-15
-        - 2026.07.28-16
-        - 2026.07.28-17
-        - 2026.07.28-18
-        - 2026.07.28-19
         - 2026.07.28-2
-        - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
-        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
         - 2026.07.28-6
-        - 2026.07.28-7
-        - 2026.07.28-8
-        - 2026.07.28-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -404,7 +392,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's rank-based filters can dereference invalid image storage for a zero-size image. ImagingExpand() allocates a non-empty output and then faults while replicating edges by reading the first pixel from empty input storage; ImagingRankFilter is never reached. An attacker can supply or cause creation of a zero-size image to an application that applies a rank, median, minimum, or maximum filter. This causes a native process crash. This issue is fixed in version 13.0.0.
 id: DHI-a64f-mvx6-inba-awrd
-modified: "2026-12-05T04:00:22Z"
+modified: "2026-12-06T03:36:21Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

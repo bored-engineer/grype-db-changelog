@@ -1,7 +1,23 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsoup3
+        purl: pkg:deb/dhi/libsoup3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-3+deb13u0+dhi1
+        - 3.6.5-3+deb13u0+dhi2
+        - 3.6.5-3+dhi0
+        - 3.6.5-3+dhi1
 details: A flaw was found in the asynchronous message queue handling of the libsoup library, widely used by GNOME and WebKit-based applications to manage HTTP/2 communications. When network operations are aborted at specific timing intervals, an internal message queue item may be freed twice due to missing state synchronization. This leads to a use-after-free memory access, potentially crashing the affected application. Attackers could exploit this behavior remotely by triggering specific HTTP/2 read and cancel sequences, resulting in a denial-of-service condition.
 id: DHI-3yme-webf-odl5-y5pi
-modified: "2026-11-30T23:19:14Z"
+modified: "2026-12-06T07:05:47Z"
 published: "2026-11-30T23:14:30Z"
 references:
     - type: ADVISORY
@@ -37,4 +53,3 @@ severity:
 summary: A flaw was found in the asynchronous message queue handling of the libsoup library, widely used by GNOME and…
 upstream:
     - CVE-2025-12105
-withdrawn: "2026-11-30T23:19:14Z"

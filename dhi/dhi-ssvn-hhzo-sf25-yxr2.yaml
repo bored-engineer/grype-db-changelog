@@ -44,6 +44,7 @@ affected:
         - 0.29.1-r3
         - 0.29.1-r4
         - 0.29.1-r5
+        - 0.30.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -88,6 +89,7 @@ affected:
         - 0.29.1-r3
         - 0.29.1-r4
         - 0.29.1-r5
+        - 0.30.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2476,6 +2478,7 @@ affected:
       versions:
         - 4.8.5-r0
         - 4.9.3-r0
+        - 4.9.3-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2787,6 +2790,7 @@ affected:
       versions:
         - 4.8.5-r0
         - 4.9.3-r0
+        - 4.9.3-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2833,13 +2837,14 @@ affected:
       versions:
         - 4.8.5-0
         - 4.9.3-0
+        - 4.9.3-1
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: On Linux, if the target of Root.Chmod is replaced with a symlink while the chmod operation is in progress, Chmod can operate on the target of the symlink, even when the target lies outside the root. The Linux fchmodat syscall silently ignores the AT_SYMLINK_NOFOLLOW flag, which Root.Chmod uses to avoid symlink traversal. Root.Chmod checks its target before acting and returns an error if the target is a symlink lying outside the root, so the impact is limited to cases where the target is replaced with a symlink between the check and operation.
 id: DHI-ssvn-hhzo-sf25-yxr2
-modified: "2026-12-04T18:28:36Z"
+modified: "2026-12-06T05:08:16Z"
 published: "2026-11-19T21:09:05Z"
 references:
     - type: ADVISORY

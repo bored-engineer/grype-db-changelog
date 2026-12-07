@@ -178,8 +178,15 @@ affected:
         name: webflow-mcp
         purl: pkg:apk/dhi/webflow-mcp
       ranges:
-        - events:
-            - introduced: 1.0.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 1.0.0-r8
+          events:
+            - introduced: "0"
+            - fixed: 1.0.0-r8
           type: ECOSYSTEM
       versions:
         - 1.0.0-r0
@@ -190,8 +197,6 @@ affected:
         - 1.0.0-r5
         - 1.0.0-r6
         - 1.0.0-r7
-        - 1.0.0-r8
-        - 1.0.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -370,8 +375,15 @@ affected:
         name: webflow-mcp
         purl: pkg:apk/dhi/webflow-mcp
       ranges:
-        - events:
-            - introduced: 1.0.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 1.0.0-r8
+          events:
+            - introduced: "0"
+            - fixed: 1.0.0-r8
           type: ECOSYSTEM
       versions:
         - 1.0.0-r0
@@ -382,8 +394,6 @@ affected:
         - 1.0.0-r5
         - 1.0.0-r6
         - 1.0.0-r7
-        - 1.0.0-r8
-        - 1.0.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -861,6 +871,7 @@ affected:
         - 2.5.2-0
         - 2.5.2-1
         - 2.5.2-10
+        - 2.5.2-11
         - 2.5.2-2
         - 2.5.2-3
         - 2.5.2-4
@@ -928,8 +939,15 @@ affected:
         name: webflow-mcp
         purl: pkg:deb/dhi/webflow-mcp
       ranges:
-        - events:
-            - introduced: 1.0.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 1.0.0-8
+          events:
+            - introduced: "0"
+            - fixed: 1.0.0-8
           type: ECOSYSTEM
       versions:
         - 1.0.0-0
@@ -940,11 +958,9 @@ affected:
         - 1.0.0-5
         - 1.0.0-6
         - 1.0.0-7
-        - 1.0.0-8
-        - 1.0.0-9
 details: The Model Context Protocol TypeScript SDK provides TypeScript client and server implementations of the Model Context Protocol. From 1.6.0 until 1.32.0 in @modelcontextprotocol/sdk, from 2.0.0 until 2.3.0 in @modelcontextprotocol/server, from 2.0.0 until 2.0.2 in @modelcontextprotocol/express, and from 2.0.0 until 2.3.1 in @modelcontextprotocol/server-legacy, server-side bearer authentication could accept a valid access token issued for a different service because the SDK did not enforce the token audience. The affected surface is server-side HTTP bearer authentication. The trigger is a valid token whose audience names another service. The authorization server must issue tokens for multiple services, and the application's verifyAccessToken() must not independently validate aud. Applications already validating aud inside verifyAccessToken() are not affected. An attacker with a token for another service could authenticate to the MCP server and obtain the confidentiality and integrity capabilities granted to an authenticated caller. Upgrading alone leaves the new audience validation disabled. Operators must enable audience validation and provide the token audience together. Enabling only the expected audience check causes every request to receive HTTP 401. This issue is fixed in @modelcontextprotocol/sdk 1.32.0, @modelcontextprotocol/server 2.3.0, @modelcontextprotocol/express 2.0.2, and @modelcontextprotocol/server-legacy 2.3.1.
 id: DHI-fkbv-7vdo-jgsd-7nl6
-modified: "2026-12-05T01:11:37Z"
+modified: "2026-12-06T10:58:58Z"
 published: "2026-11-13T17:09:32Z"
 references:
     - type: ADVISORY

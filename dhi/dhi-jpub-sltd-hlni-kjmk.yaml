@@ -1,7 +1,23 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsoup3
+        purl: pkg:deb/dhi/libsoup3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-3+deb13u0+dhi1
+        - 3.6.5-3+deb13u0+dhi2
+        - 3.6.5-3+dhi0
+        - 3.6.5-3+dhi1
 details: A flaw was found in libsoup. A remote attacker, by controlling the method parameter of the `soup_message_new()` function, could inject arbitrary headers and additional request data. This vulnerability, known as CRLF (Carriage Return Line Feed) injection, occurs because the method value is not properly escaped during request line construction, potentially leading to HTTP request injection.
 id: DHI-jpub-sltd-hlni-kjmk
-modified: "2026-11-30T23:19:14Z"
+modified: "2026-12-06T08:07:49Z"
 published: "2026-11-30T23:14:30Z"
 references:
     - type: ADVISORY
@@ -27,4 +43,3 @@ severity:
 summary: A flaw was found in libsoup. A remote attacker, by controlling the method parameter of the `soup_message_new()`…
 upstream:
     - CVE-2026-3633
-withdrawn: "2026-11-30T23:19:14Z"

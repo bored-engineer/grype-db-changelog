@@ -1,7 +1,22 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: capstone
+        purl: pkg:deb/dhi/capstone
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 5.0.7-1~deb13u1+dhi0
+        - 5.0.7-1~deb13u1+dhi1
+        - 5.0.7-1~deb13u1+dhi2
 details: Capstone is a disassembly framework. Prior to version 6.0.0-Alpha9, Capstone's WebAssembly backend accepts attacker-controlled raw WASM instruction bytes through the public `cs_disasm()` and `cs_disasm_iter()` APIs. For a large but well-formed `br_table` instruction, the WASM decoder accumulates the immediate length in a wider local variable but returns it through a `uint16_t` instruction-size path. When the encoded instruction length is exactly 65,536 bytes, the size wraps to zero and `cs_disasm()` can repeatedly decode the same instruction without advancing. For larger lengths, `cs_disasm_iter()` advances into the middle of the `br_table` payload and decodes target bytes as subsequent instructions. This is an availability and parser-integrity issue. Version 6.0.0-Alpha9 patches the issue.
 id: DHI-ubpr-ctvh-2ity-bozw
-modified: "2026-11-30T23:20:34Z"
+modified: "2026-12-06T02:10:19Z"
 published: "2026-11-30T23:13:25Z"
 references:
     - type: ADVISORY
@@ -25,4 +40,3 @@ severity:
 summary: Capstone is a disassembly framework. Prior to version 6.0.0-Alpha9, Capstone's WebAssembly backend accepts…
 upstream:
     - CVE-2026-49263
-withdrawn: "2026-11-30T23:20:34Z"

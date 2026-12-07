@@ -1,7 +1,23 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libsoup3
+        purl: pkg:deb/dhi/libsoup3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-3+deb13u0+dhi1
+        - 3.6.5-3+deb13u0+dhi2
+        - 3.6.5-3+dhi0
+        - 3.6.5-3+dhi1
 details: A flaw was found in libsoup. An attacker controlling the value used to set the Content-Type header can inject a Carriage Return Line Feed (CRLF) sequence due to improper input sanitization in the `soup_message_headers_set_content_type()` function. This vulnerability allows for the injection of arbitrary header-value pairs, potentially leading to HTTP header injection and response splitting attacks.
 id: DHI-wqmp-znoo-3ciq-pymj
-modified: "2026-11-30T23:19:14Z"
+modified: "2026-12-06T08:11:48Z"
 published: "2026-11-30T23:14:30Z"
 references:
     - type: ADVISORY
@@ -27,4 +43,3 @@ severity:
 summary: A flaw was found in libsoup. An attacker controlling the value used to set the Content-Type header can inject a…
 upstream:
     - CVE-2026-3634
-withdrawn: "2026-11-30T23:19:14Z"
