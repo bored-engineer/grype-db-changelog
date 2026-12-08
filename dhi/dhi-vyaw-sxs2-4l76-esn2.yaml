@@ -885,8 +885,15 @@ affected:
         name: kubeflow-pipelines-metadata-writer
         purl: pkg:deb/dhi/kubeflow-pipelines-metadata-writer
       ranges:
-        - events:
-            - introduced: 2.17.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.18.0-6
+          events:
+            - introduced: "0"
+            - fixed: 2.18.0-6
           type: ECOSYSTEM
       versions:
         - 2.17.0-0
@@ -910,15 +917,6 @@ affected:
         - 2.18.0-3
         - 2.18.0-4
         - 2.18.0-5
-        - 2.18.0-6
-        - 2.18.0-7
-        - 2.18.0-8
-        - 2.18.1-0
-        - 2.18.1-1
-        - 2.18.2-0
-        - 2.18.2-1
-        - 2.18.2-2
-        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1530,8 +1528,15 @@ affected:
         name: zscaler-mcp
         purl: pkg:deb/dhi/zscaler-mcp
       ranges:
-        - events:
-            - introduced: 0.13.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 0.15.4-19
+          events:
+            - introduced: "0"
+            - fixed: 0.15.4-19
           type: ECOSYSTEM
       versions:
         - 0.13.1-0
@@ -1556,7 +1561,6 @@ affected:
         - 0.15.4-16
         - 0.15.4-17
         - 0.15.4-18
-        - 0.15.4-19
         - 0.15.4-2
         - 0.15.4-3
         - 0.15.4-4
@@ -1567,7 +1571,7 @@ affected:
         - 0.15.4-9
 details: pyasn1 is a generic ASN.1 library for Python. Prior to 0.6.5, constructed string and indefinite-length ANY decoding repeatedly concatenates each fragment onto a growing bytes value. Attacker-controlled BER or CER data can use many constructed OCTET STRING or character-string fragments. DER rejects constructed OCTET STRING without a schema, but accepts its definite-length form when asn1Spec selects univ.OctetString; it also accepts constructed character strings such as UTF8String without a schema, even though those encodings are not valid DER. The separate indefinite-length ANY path is reachable in BER and CER when asn1Spec selects univ.Any; DER rejects indefinite lengths. OctetStringPayloadDecoder uses growing header concatenation and AnyPayloadDecoder.indefLenValueDecoder uses growing chunk concatenation, repeatedly copying an increasing prefix and causing quadratic work. A sufficiently fragmented value can occupy decoding workers and cause CPU exhaustion without confidentiality or integrity impact. This issue is fixed in version 0.6.5.
 id: DHI-vyaw-sxs2-4l76-esn2
-modified: "2026-12-06T19:43:05Z"
+modified: "2026-12-07T21:10:58Z"
 published: "2026-11-20T16:52:06Z"
 references:
     - type: ADVISORY

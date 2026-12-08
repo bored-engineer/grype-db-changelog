@@ -313,6 +313,7 @@ affected:
       versions:
         - 3.10.6-0
         - 3.10.6-1
+        - 3.10.6-10
         - 3.10.6-2
         - 3.10.6-3
         - 3.10.6-4
@@ -334,6 +335,7 @@ affected:
       versions:
         - 3.11.10-0
         - 3.11.10-1
+        - 3.11.10-10
         - 3.11.10-2
         - 3.11.10-3
         - 3.11.10-4
@@ -388,7 +390,7 @@ affected:
         - 0.62.0-2
 details: rustls-webpki through 0.103.12 (and 0.104.0-alpha releases before 0.104.0-alpha.7) contains a reachable panic in bit_string_flags() in src/der.rs. The input guard fails to reject a named-bit BIT STRING whose content is exactly [0x00] (zero padding bits and no data bytes), so raw_bits.len() - 1 underflows on the empty slice and the subsequent index operation panics (subtract-with-overflow in debug, index-out-of-bounds in release). The condition is reachable through the public API BorrowedCertRevocationList::from_der() when a CRL contains an issuingDistributionPoint extension with such an onlySomeReasons value. Exploitation requires an application that explicitly opts in to CRL revocation checking by passing RevocationOptions to verify_for_usage() and that parses CRL bytes obtained from a source the attacker can influence; the default rustls configuration, which does not use RevocationOptions, is unaffected. A crafted CRL causes a denial of service via the panic. Fixed in 0.103.13 and 0.104.0-alpha.7.
 id: DHI-im3l-y6db-gwad-yqo3
-modified: "2026-12-05T01:57:59Z"
+modified: "2026-12-08T00:20:04Z"
 published: "2026-11-10T04:52:32Z"
 references:
     - type: ADVISORY

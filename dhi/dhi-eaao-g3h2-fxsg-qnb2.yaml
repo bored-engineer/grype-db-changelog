@@ -7,35 +7,19 @@ affected:
         name: kubeflow-pipelines-frontend
         purl: pkg:deb/dhi/kubeflow-pipelines-frontend
       ranges:
-        - events:
-            - introduced: 2.17.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2.17.0-0
+          events:
+            - introduced: "0"
+            - fixed: 2.17.0-0
           type: ECOSYSTEM
-      versions:
-        - 2.17.0-0
-        - 2.17.0-1
-        - 2.17.0-2
-        - 2.17.0-3
-        - 2.17.0-4
-        - 2.17.1-0
-        - 2.17.1-1
-        - 2.17.2-0
-        - 2.17.2-1
-        - 2.17.2-2
-        - 2.17.2-3
-        - 2.17.2-4
-        - 2.17.2-5
-        - 2.17.3-0
-        - 2.18.0-0
-        - 2.18.0-1
-        - 2.18.0-2
-        - 2.18.1-0
-        - 2.18.2-0
-        - 2.18.2-1
-        - 2.18.2-2
-        - 2.18.3-0
 details: stream-json is a micro-library of stream components for processing JSON and JSONC with a minimal memory footprint. Prior to 3.6.0, the JSONC parser at stream-json/jsonc/parser.js and verifier at stream-json/jsonc/verifier.js restart comment-terminator scanning from the opening slash whenever a block or line comment spans an input chunk, while retaining the accumulated comment buffer. Delivering a large valid comment across many small chunks therefore causes quadratic CPU work and can stall the Node.js event loop. The maintainer characterizes the attack vector as local because the documented JSONC input is locally owned or user-controlled configuration, rather than input intended for the open internet. This JSONC-only scope does not include the plain JSON parser, which advances through and discards consumed string and number data. This issue is fixed in version 3.6.0.
 id: DHI-eaao-g3h2-fxsg-qnb2
-modified: "2026-12-03T05:20:15Z"
+modified: "2026-12-07T21:22:57Z"
 published: "2026-11-13T19:31:02Z"
 references:
     - type: ADVISORY

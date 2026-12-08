@@ -27,15 +27,23 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 contains an authorizer bypass vulnerability in xferOptimization() that allows attackers to read protected tables by skipping SQLITE_SELECT and SQLITE_READ authorizer checks. Attackers submitting untrusted SQL can run INSERT INTO dst SELECT * FROM src into a schema-compatible table to copy rows the authorizer denies and read them.
 id: DHI-l4mh-43yf-ywhx-6tb5
-modified: "2026-12-06T15:35:49Z"
+modified: "2026-12-07T09:53:09Z"
 published: "2026-12-06T14:44:48Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-145577
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-145577
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-l4mh-43yf-ywhx-6tb5
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-145577
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-145577
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/blob/version-3.53.7/src/insert.c#L1030-L1035
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/commit/6ae99493992cd05bcbae9734d6974d2405070593
 schema_version: 1.8.0
 severity:
     - score: CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X

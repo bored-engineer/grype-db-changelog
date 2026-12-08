@@ -1,0 +1,202 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: grist
+        purl: pkg:deb/dhi/grist
+      ranges:
+        - events:
+            - introduced: 1.7.17-0
+          type: ECOSYSTEM
+      versions:
+        - 1.7.17-0
+        - 1.7.17-1
+        - 1.7.17-2
+        - 1.7.17-3
+        - 1.7.17-4
+        - 1.7.17-5
+        - 1.7.17-6
+        - 1.7.19-2
+        - 1.7.19-3
+        - 1.7.19-4
+        - 1.7.19-5
+        - 1.7.19-6
+        - 1.7.20-0
+        - 1.7.20-10
+        - 1.7.20-7
+        - 1.7.20-8
+        - 1.7.20-9
+        - 1.7.21-0
+        - 1.7.21-1
+        - 1.7.21-2
+        - 1.7.21-3
+        - 1.7.21-4
+        - 1.7.21-5
+        - 1.7.21-6
+        - 1.7.21-7
+        - 1.7.21-8
+        - 1.7.21-9
+        - 1.7.22-1
+        - 1.7.22-10
+        - 1.7.22-11
+        - 1.7.22-12
+        - 1.7.22-13
+        - 1.7.22-14
+        - 1.7.22-15
+        - 1.7.22-16
+        - 1.7.22-2
+        - 1.7.22-3
+        - 1.7.22-4
+        - 1.7.22-5
+        - 1.7.22-6
+        - 1.7.22-7
+        - 1.7.22-8
+        - 1.7.22-9
+        - 1.7.23-0
+        - 1.7.23-1
+        - 1.7.23-2
+        - 1.7.23-3
+details: |-
+    A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be written outside the intended extraction directory.
+
+    Although CVE-2018-1002203 addressed classic `../../` traversal attacks, the current protection relies on a string-prefix check that does not enforce directory boundaries. An attacker can craft archive entries that escape into sibling directories whose names share the extraction directory's prefix.
+
+    For example:
+
+    * Extraction directory: `/tmp/dest`
+    * Malicious archive entry: `../dest-evil/escaped.txt`
+
+    This results in a file being written to:
+
+    ```text
+    /tmp/dest-evil/escaped.txt
+    ```
+
+    which is outside the intended extraction root.
+
+    ## Affected Versions
+
+    * All versions up to and including `0.12.3`
+    * No patched version currently available
+
+    ## Vulnerability Type
+
+    * CWE-22: Improper Limitation of a Pathname to a Restricted Directory ("Path Traversal")
+    * Zip Slip / Arbitrary File Write
+
+    ## Root Cause
+
+    In `lib/extract.js`:
+
+    ```js
+    opts.path = path.resolve(path.normalize(opts.path));
+
+    const extractPath = path.join(
+      opts.path,
+      entry.path.replace(/\\/g, '/')
+    );
+
+    if (extractPath.indexOf(opts.path) != 0) {
+      return cb();
+    }
+    ```
+
+    The validation only checks whether the resulting path begins with the destination string.
+
+    Example:
+
+    ```text
+    Destination: /srv/out
+    Target Path: /srv/out-evil/file.txt
+    ```
+
+    Since `/srv/out-evil/file.txt` begins with `/srv/out`, the check succeeds even though the file is outside the extraction root.
+
+    A similar validation issue exists in `lib/Open/directory.js`.
+
+    ## Proof of Concept
+
+    Create a ZIP archive containing:
+
+    ```text
+    ../dest-evil/escaped.txt
+    ```
+
+    and extract it using:
+
+    ```js
+    const unzipper = require('unzipper');
+    const fs = require('fs');
+
+    fs.createReadStream('evil.zip')
+      .pipe(unzipper.Extract({ path: '/tmp/dest' }));
+    ```
+
+    Observed output:
+
+    ```text
+    escaped OUTSIDE dest?       true => PWNED: unzipper sibling-prefix zip-slip
+    classic ../../ blocked?     true
+    intended dest contents:     []
+    >>> VULNERABLE: file written outside extraction root
+    ```
+
+    The classic `../../` vector remains blocked, demonstrating that this is a bypass of the existing mitigation rather than the original CVE-2018-1002203 issue.
+
+    ## Impact
+
+    Applications that extract untrusted ZIP archives using `unzipper` may allow attackers to write files outside the intended extraction directory.
+
+    Potential consequences include:
+
+    * Overwriting application files
+    * Creating attacker-controlled files in adjacent directories
+    * Corrupting configuration or build artifacts
+    * Potential code execution where writable locations are subsequently executed or served
+
+    While the attack is constrained to sibling paths sharing a destination prefix, the package's widespread adoption significantly increases potential impact.
+
+    ## Suggested Fix
+
+    Replace the string-prefix validation with a boundary-aware containment check:
+
+    ```js
+    const rel = path.relative(opts.path, extractPath);
+
+    if (rel.startsWith('..') || path.isAbsolute(rel)) {
+      return cb();
+    }
+    ```
+
+    Alternatively, compare against:
+
+    ```js
+    opts.path + path.sep
+    ```
+
+    to ensure path-boundary enforcement.
+
+    The same fix should be applied consistently in both `lib/extract.js` and `lib/Open/directory.js`.
+id: DHI-dan6-numm-s55p-pvtb
+modified: "2026-12-07T23:08:46Z"
+published: "2026-12-07T23:08:46Z"
+references:
+    - type: ADVISORY
+      url: https://github.com/ZJONSSON/node-unzipper/security/advisories/GHSA-2756-j7rr-9464
+    - type: ADVISORY
+      url: https://github.com/advisories/GHSA-2756-j7rr-9464
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-59972
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-dan6-numm-s55p-pvtb
+    - type: FIX
+      url: https://github.com/ZJONSSON/node-unzipper/commit/dd164d828787396d3b657ec08291dac885c11c87
+schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H
+      type: CVSS_V3
+summary: A path traversal vulnerability exists in `unzipper` (latest version 0.12.3) that allows ZIP archive entries to be…
+upstream:
+    - CVE-2026-59972

@@ -48,6 +48,7 @@ affected:
         - 2.92.0-r0
         - 2.93.0-r0
         - 2.94.0-r0
+        - 2.94.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -506,6 +507,7 @@ affected:
         - 0.5.1-r31
         - 0.5.1-r32
         - 0.5.1-r33
+        - 0.5.1-r34
         - 0.5.1-r4
         - 0.5.1-r5
         - 0.5.1-r6
@@ -601,6 +603,7 @@ affected:
         - 2.92.0-r0
         - 2.93.0-r0
         - 2.94.0-r0
+        - 2.94.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1047,6 +1050,7 @@ affected:
         - 0.5.1-r31
         - 0.5.1-r32
         - 0.5.1-r33
+        - 0.5.1-r34
         - 0.5.1-r4
         - 0.5.1-r5
         - 0.5.1-r6
@@ -1770,8 +1774,15 @@ affected:
         name: kubeflow-pipelines-metadata-writer
         purl: pkg:deb/dhi/kubeflow-pipelines-metadata-writer
       ranges:
-        - events:
-            - introduced: 2.17.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.17.2-4
+          events:
+            - introduced: "0"
+            - fixed: 2.17.2-4
           type: ECOSYSTEM
       versions:
         - 2.17.0-0
@@ -1784,26 +1795,6 @@ affected:
         - 2.17.2-1
         - 2.17.2-2
         - 2.17.2-3
-        - 2.17.2-4
-        - 2.17.2-5
-        - 2.17.3-0
-        - 2.17.3-1
-        - 2.17.3-2
-        - 2.18.0-0
-        - 2.18.0-1
-        - 2.18.0-2
-        - 2.18.0-3
-        - 2.18.0-4
-        - 2.18.0-5
-        - 2.18.0-6
-        - 2.18.0-7
-        - 2.18.0-8
-        - 2.18.1-0
-        - 2.18.1-1
-        - 2.18.2-0
-        - 2.18.2-1
-        - 2.18.2-2
-        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2340,6 +2331,7 @@ affected:
         - 2.9.0-5
         - 2.9.1-0
         - 2.9.1-1
+        - 2.9.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -2767,7 +2759,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'urllib3 is an HTTP client library for Python. From 2.6.2 until 2.8.0, HTTPResponse.stream and HTTPResponse.read_chunked can enter an infinite loop because the Deflate decoder retains trailing bytes as unconsumed input after reaching end-of-stream and repeatedly decodes them without progress. The issue occurs when an untrusted server sends a chunked Deflate response whose decoded body exceeds a positive finite chunk size and whose encoded body has trailing bytes, specifically a response with Transfer-Encoding: chunked and Content-Encoding: deflate, content decoding enabled, and the positive finite amt=N streaming chunk size. The attack mechanism is that a malicious server returns a compressed chunked response with trailing bytes after the Deflate stream. The impact is excessive CPU usage and a request that does not complete, and network read timeouts do not interrupt the loop because no further socket read occurs. This issue is fixed in version 2.8.0.'
 id: DHI-sio7-nl6f-2hkg-xz72
-modified: "2026-12-06T19:42:29Z"
+modified: "2026-12-07T20:46:17Z"
 published: "2026-11-19T21:18:15Z"
 references:
     - type: ADVISORY

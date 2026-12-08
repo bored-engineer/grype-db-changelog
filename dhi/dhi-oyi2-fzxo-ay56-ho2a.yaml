@@ -48,6 +48,7 @@ affected:
         - 2.92.0-r0
         - 2.93.0-r0
         - 2.94.0-r0
+        - 2.94.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -295,6 +296,7 @@ affected:
         - 2.9.0-r6
         - 2.9.1-r0
         - 2.9.1-r1
+        - 2.9.1-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -391,6 +393,7 @@ affected:
         - 2.92.0-r0
         - 2.93.0-r0
         - 2.94.0-r0
+        - 2.94.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -641,6 +644,7 @@ affected:
         - 2.9.0-r6
         - 2.9.1-r0
         - 2.9.1-r1
+        - 2.9.1-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -1532,8 +1536,15 @@ affected:
         name: kubeflow-pipelines-metadata-writer
         purl: pkg:deb/dhi/kubeflow-pipelines-metadata-writer
       ranges:
-        - events:
-            - introduced: 2.17.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 2.18.0-6
+          events:
+            - introduced: "0"
+            - fixed: 2.18.0-6
           type: ECOSYSTEM
       versions:
         - 2.17.0-0
@@ -1557,15 +1568,6 @@ affected:
         - 2.18.0-3
         - 2.18.0-4
         - 2.18.0-5
-        - 2.18.0-6
-        - 2.18.0-7
-        - 2.18.0-8
-        - 2.18.1-0
-        - 2.18.1-1
-        - 2.18.2-0
-        - 2.18.2-1
-        - 2.18.2-2
-        - 2.18.3-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2157,6 +2159,7 @@ affected:
         - 2.9.0-5
         - 2.9.1-0
         - 2.9.1-1
+        - 2.9.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -2214,7 +2217,7 @@ affected:
         - 3.9.6-4
 details: OAuthLib is an implementation of the OAuth request-signing logic for Python 3.6+. From 3.3.0 until 4.0.1, OAuthLib's RFC 8628 device workflow does not require DeviceCodeGrant.validate_token_request to check that the device_code parameter is present and valid. A caller whose client request is accepted by the configured validator and who knows a valid client ID enabled for the device workflow can submit a missing or bogus device code to the token endpoint and obtain a bearer token without completing device authorization. This issue is fixed in version 4.0.1.
 id: DHI-oyi2-fzxo-ay56-ho2a
-modified: "2026-12-06T12:33:12Z"
+modified: "2026-12-07T22:42:02Z"
 published: "2026-11-10T01:03:51Z"
 references:
     - type: ADVISORY

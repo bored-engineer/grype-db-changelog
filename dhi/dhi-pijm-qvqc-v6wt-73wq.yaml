@@ -4,6 +4,23 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
+        name: gcc-13
+        purl: pkg:deb/dhi/gcc-13
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 13.3.0-16+deb13u0+dhi5
+          events:
+            - introduced: "0"
+            - fixed: 13.3.0-16+deb13u0+dhi5
+          type: ECOSYSTEM
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
         name: gcc-14
         purl: pkg:deb/dhi/gcc-14
       ranges:
@@ -25,7 +42,7 @@ affected:
         - 14.2.0-19dhi0
 details: A flaw was found in the libstdc++ component of GCC. An attacker who can provide an excessively large element count to a boolean vector (std::vector<bool>) constructor can trigger an integer wrap during internal memory calculations. This issue leaves the container in an inconsistent state, leading to out-of-bounds memory access and resulting in an application crash or a Denial of Service (DoS) during subsequent operations.
 id: DHI-pijm-qvqc-v6wt-73wq
-modified: "2026-12-02T23:13:42Z"
+modified: "2026-12-07T18:54:00Z"
 published: "2026-12-01T10:48:24Z"
 references:
     - type: ADVISORY

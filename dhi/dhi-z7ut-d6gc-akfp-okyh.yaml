@@ -23,6 +23,7 @@ affected:
         - 2.1.5-r0
         - 2.2.0-r0
         - 2.2.0-r1
+        - 2.2.0-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -59,6 +60,7 @@ affected:
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
+        - 12.7.0-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -118,6 +120,7 @@ affected:
         - 0.18.1-r0
         - 0.18.1-r1
         - 0.18.1-r2
+        - 0.18.1-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -125,8 +128,15 @@ affected:
         name: postman-mcp
         purl: pkg:apk/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.11.2-r5
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-14"
+                      kind: advisory
+                      version: 2.15.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-r1
           type: ECOSYSTEM
       versions:
         - 2.11.2-r5
@@ -136,8 +146,6 @@ affected:
         - 2.13.0-r0
         - 2.14.0-r0
         - 2.15.0-r0
-        - 2.15.0-r1
-        - 2.15.0-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -161,6 +169,7 @@ affected:
         - 2.1.5-r0
         - 2.2.0-r0
         - 2.2.0-r1
+        - 2.2.0-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -197,6 +206,7 @@ affected:
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
+        - 12.7.0-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -256,6 +266,7 @@ affected:
         - 0.18.1-r0
         - 0.18.1-r1
         - 0.18.1-r2
+        - 0.18.1-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -263,8 +274,15 @@ affected:
         name: postman-mcp
         purl: pkg:apk/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.9.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-14"
+                      kind: advisory
+                      version: 2.15.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-r1
           type: ECOSYSTEM
       versions:
         - 2.11.0-r0
@@ -281,8 +299,6 @@ affected:
         - 2.13.0-r0
         - 2.14.0-r0
         - 2.15.0-r0
-        - 2.15.0-r1
-        - 2.15.0-r2
         - 2.9.1-r0
     - database_specific:
         owner_kind: HSP
@@ -307,6 +323,7 @@ affected:
         - 2.1.5-0
         - 2.2.0-0
         - 2.2.0-1
+        - 2.2.0-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -368,6 +385,7 @@ affected:
         - 12.7.0-3
         - 12.7.0-4
         - 12.7.0-5
+        - 12.7.0-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -665,8 +683,15 @@ affected:
         name: postman-mcp
         purl: pkg:deb/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.9.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-14"
+                      kind: advisory
+                      version: 2.15.0-1
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-1
           type: ECOSYSTEM
       versions:
         - 2.11.0-0
@@ -684,12 +709,10 @@ affected:
         - 2.13.0-1
         - 2.14.0-0
         - 2.15.0-0
-        - 2.15.0-1
-        - 2.15.0-2
         - 2.9.1-0
 details: Hono is a Web application framework that provides support for any JavaScript runtime. From 4.12.4 until 4.13.11, serveStatic can interpret a malformed percent-encoded path differently from upstream routing middleware and bypass protection for a static prefix. The root cause is serveStatic decodes a routed request path a second time before filesystem lookup. The attack mechanism is malformed percent encoding survives the first routing interpretation and becomes a protected path only during the later static-file decode. The affected component is serveStatic. The trigger conditions are an application protects a static prefix with upstream middleware and serveStatic receives an attacker-controlled malformed percent-encoded path. The impact is unauthorized disclosure of a static file that upstream middleware was intended to protect. The issue does not permit traversal outside the configured static root. This issue is fixed in version 4.13.11.
 id: DHI-z7ut-d6gc-akfp-okyh
-modified: "2026-12-06T11:01:25Z"
+modified: "2026-12-07T22:06:57Z"
 published: "2026-11-14T01:12:02Z"
 references:
     - type: ADVISORY

@@ -173,6 +173,7 @@ affected:
         - 1.46.0-r6
         - 1.46.0-r7
         - 1.46.0-r8
+        - 1.46.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -180,8 +181,15 @@ affected:
         name: postman-mcp
         purl: pkg:apk/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.11.2-r5
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.15.0-r2
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-r2
           type: ECOSYSTEM
       versions:
         - 2.11.2-r5
@@ -192,7 +200,6 @@ affected:
         - 2.14.0-r0
         - 2.15.0-r0
         - 2.15.0-r1
-        - 2.15.0-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -387,6 +394,7 @@ affected:
         - 1.46.0-r6
         - 1.46.0-r7
         - 1.46.0-r8
+        - 1.46.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -394,8 +402,15 @@ affected:
         name: postman-mcp
         purl: pkg:apk/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.9.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.15.0-r2
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-r2
           type: ECOSYSTEM
       versions:
         - 2.11.0-r0
@@ -413,7 +428,6 @@ affected:
         - 2.14.0-r0
         - 2.15.0-r0
         - 2.15.0-r1
-        - 2.15.0-r2
         - 2.9.1-r0
     - database_specific:
         owner_kind: HSP
@@ -706,6 +720,7 @@ affected:
         - 1.46.0-6
         - 1.46.0-7
         - 1.46.0-8
+        - 1.46.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -741,8 +756,15 @@ affected:
         name: postman-mcp
         purl: pkg:deb/dhi/postman-mcp
       ranges:
-        - events:
-            - introduced: 2.9.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.15.0-2
+          events:
+            - introduced: "0"
+            - fixed: 2.15.0-2
           type: ECOSYSTEM
       versions:
         - 2.11.0-0
@@ -761,7 +783,6 @@ affected:
         - 2.14.0-0
         - 2.15.0-0
         - 2.15.0-1
-        - 2.15.0-2
         - 2.9.1-0
     - database_specific:
         owner_kind: HSP
@@ -786,7 +807,7 @@ affected:
         - 2.6.0-9
 details: Forge (also called node-forge) is a native implementation of Transport Layer Security in JavaScript. Prior to 1.4.3, a forge.tls client accepts a ServerHello compression_method that it did not offer. When the client later handles ServerHelloDone, tls.createConnectionState() rejects the unsupported compression algorithm by throwing an Error that propagates from connection.process(). A malicious server or an on-path attacker can alter the unauthenticated ServerHello compression byte before the server Finished message and terminate a Node.js process when the application does not catch the exception. The affected client paths include direct forge.tls use, forge.tls.wrapSocket, and forge.http; forge.tls servers are not affected, and the issue has no confidentiality or integrity impact. This issue is fixed in version 1.4.3.
 id: DHI-ofvh-k2t6-rzqk-jg3p
-modified: "2026-12-05T01:02:31Z"
+modified: "2026-12-07T22:51:10Z"
 published: "2026-11-20T01:49:54Z"
 references:
     - type: ADVISORY

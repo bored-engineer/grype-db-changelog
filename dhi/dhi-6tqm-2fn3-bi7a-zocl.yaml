@@ -34,6 +34,7 @@ affected:
         - 1.0.1-r9
         - 1.1.0-r0
         - 1.1.0-r1
+        - 1.1.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -109,6 +110,7 @@ affected:
         - 1.0.1-r9
         - 1.1.0-r0
         - 1.1.0-r1
+        - 1.1.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -196,6 +198,7 @@ affected:
         - 1.0.1-9
         - 1.1.0-0
         - 1.1.0-1
+        - 1.1.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -387,8 +390,15 @@ affected:
         name: zscaler-mcp
         purl: pkg:deb/dhi/zscaler-mcp
       ranges:
-        - events:
-            - introduced: 0.13.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 0.15.4-19
+          events:
+            - introduced: "0"
+            - fixed: 0.15.4-19
           type: ECOSYSTEM
       versions:
         - 0.13.1-0
@@ -413,7 +423,6 @@ affected:
         - 0.15.4-16
         - 0.15.4-17
         - 0.15.4-18
-        - 0.15.4-19
         - 0.15.4-2
         - 0.15.4-3
         - 0.15.4-4
@@ -424,7 +433,7 @@ affected:
         - 0.15.4-9
 details: Authlib is a Python library which builds OAuth and OpenID Connect servers. Prior to 1.9.0, the default RFC 7523 JWTBearerGrant.get_audiences() returns an empty list, causing JWTBearerGrant.verify_claims() to require only that an aud claim exists without matching the current authorization server. An attacker holding a legitimate assertion for another service can present it to a server that shares the signing key and uses the default grant, obtaining an access token across a trust boundary. Implementations that override get_audiences() with the server's valid audience identifiers are not affected. This issue is fixed in version 1.9.0.
 id: DHI-6tqm-2fn3-bi7a-zocl
-modified: "2026-12-06T19:36:05Z"
+modified: "2026-12-07T21:18:55Z"
 published: "2026-11-11T17:07:21Z"
 references:
     - type: ADVISORY

@@ -1,23 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: dhi-adminer-php-ext
-        purl: pkg:deb/dhi/dhi-adminer-php-ext
-      ranges:
-        - events:
-            - introduced: 6.3.0-1
-          type: ECOSYSTEM
-      versions:
-        - 6.3.0-1
-        - 6.3.0-2
-        - 6.3.1-0
-        - 6.3.2-0
 details: Adminer 4.8.1, when using Monolog for logging, allows a Denial of Service (memory consumption) via a crafted serialized payload (e.g., using s:1000000000), leading to a PHP Object Injection issue. Remote, unauthenticated attackers can trigger this by sending a malicious serialized object, which forces excessive memory usage, rendering Adminer’s interface unresponsive and causing a server-level DoS. While the server may recover after several minutes, multiple simultaneous requests can cause a complete crash requiring manual intervention.
 id: DHI-6ldm-fk42-47f2-dflb
-modified: "2026-12-04T18:02:56Z"
+modified: "2026-12-07T21:09:14Z"
 published: "2026-11-11T16:07:25Z"
 references:
     - type: ADVISORY
@@ -47,3 +31,4 @@ severity:
 summary: Adminer 4.8.1, when using Monolog for logging, allows a Denial of Service (memory consumption) via a crafted serialized…
 upstream:
     - CVE-2025-43960
+withdrawn: "2026-12-07T21:09:14Z"

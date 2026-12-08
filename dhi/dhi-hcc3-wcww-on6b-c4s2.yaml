@@ -397,8 +397,15 @@ affected:
         name: datascience-notebook
         purl: pkg:deb/dhi/datascience-notebook
       ranges:
-        - events:
-            - introduced: 2026.07.28-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 2026.07.28-21
+          events:
+            - introduced: "0"
+            - fixed: 2026.07.28-21
           type: ECOSYSTEM
       versions:
         - 2026.07.28-0
@@ -415,11 +422,6 @@ affected:
         - 2026.07.28-19
         - 2026.07.28-2
         - 2026.07.28-20
-        - 2026.07.28-21
-        - 2026.07.28-22
-        - 2026.07.28-23
-        - 2026.07.28-24
-        - 2026.07.28-25
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
@@ -977,7 +979,7 @@ affected:
         - 1.99.4-7
 details: Tornado is a Python web framework and asynchronous networking library. In versions through 6.6.0, applications using  tornado.web.RedirectHandler  with URL templates that allow attacker-controlled substitutions to influence the destination can be vulnerable to an open redirect using three or more leading slashes. Differences between Python’s URL parsing and browser URL interpretation allow a crafted destination to redirect a user to an attacker-controlled host. The remediation for CVE-2026-116578 in version 6.6.0 did not fully address this case. This issue is fixed in version 6.6.1.
 id: DHI-hcc3-wcww-on6b-c4s2
-modified: "2026-12-06T19:38:59Z"
+modified: "2026-12-07T22:18:56Z"
 published: "2026-11-18T21:50:54Z"
 references:
     - type: ADVISORY
