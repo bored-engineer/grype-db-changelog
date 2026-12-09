@@ -1,0 +1,67 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: When tarfile or zipfile command line interface (CLI) is used todecompress an archive, a Python script shadowing the stdlib can becreated. Then if an error occurs during decompressing the next file,the newly created Python script is executed. This is especially trueif the created Python is called traceback.py. The problem is thatPython adds the current directory to sys.path when python -m MODULE isrun, and the archive is also decompressed in the current directory.The fix removes sys.path[0] in gzip, tarfile and zipfile command lineinterface to prevent shadowing standard library modules from extractedfiles. (CVE-2026-115791)
+    FixedIn:
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python-debug
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python-debuginfo
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python-devel
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python-libs
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python-test
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: python-tools
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Name: tkinter
+          NamespaceName: amzn:2
+          Version: 2.7.18-1.amzn2.0.23
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4210.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-115791
+    Name: ALAS2-2026-4210
+    NamespaceName: amzn:2
+    Severity: High
