@@ -358,19 +358,23 @@ affected:
         name: filesystem-mcp
         purl: pkg:deb/dhi/filesystem-mcp
       ranges:
-        - events:
-            - introduced: 2026.7.10-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 2026.7.10-0
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 2026.8.31-5
+          events:
+            - introduced: "0"
+            - fixed: 2026.7.10-0
+            - introduced: 2026.8.31-4
+            - fixed: 2026.8.31-5
           type: ECOSYSTEM
       versions:
-        - 2026.7.10-0
-        - 2026.8.18-0
-        - 2026.8.31-0
-        - 2026.8.31-1
-        - 2026.8.31-2
         - 2026.8.31-4
-        - 2026.8.31-5
-        - 2026.8.31-6
-        - 2026.8.31-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -680,7 +684,7 @@ affected:
         - 2.5.9-1
 details: minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 11.0.3 until 11.0.8, the top-level minimatch() function stores compiled Minimatch objects in a module-level 256-entry Map whose entries are bounded by count but not by retained expansion weight below the braceExpandMax ceiling. An application that accepts unique attacker-controlled glob patterns can retain objects containing up to 100,000 expanded rows per entry, causing memory exhaustion and process termination; direct construction with new Minimatch() is not affected by this cache behavior. This issue is fixed in version 11.0.8.
 id: DHI-rgb6-ostz-pcfm-fqgh
-modified: "2026-12-07T22:05:16Z"
+modified: "2026-12-08T17:45:59Z"
 published: "2026-12-01T21:53:49Z"
 references:
     - type: ADVISORY

@@ -14,9 +14,10 @@ affected:
         - 0.54.0-0
         - 0.54.1-0
         - 0.55.0-0
+        - 0.55.2-0
 details: fzf is a command-line fuzzy finder. Prior to 0.74.5, trigger-driven zsh completion in shell/completion.zsh uses _fzf_feed_fifo to create a FIFO at the predictable shared path ${TMPDIR:-/tmp}/fzf-complete-fifo-$$ and continues after removal or creation errors. On a multi-user host, a local attacker can pre-create that path as a symlink so the victim's completion stream overwrites a victim-writable file, potentially enabling code execution when that file is later sourced. A pre-created FIFO can instead disclose a bounded stream of completion candidates or block completion. On default modern hosts, fs.protected_symlinks blocks the overwrite variant, and protected_fifos and protected_regular further limit the FIFO disclosure and blocking variants, so exploitation depends on the relevant kernel protections being disabled and on the victim invoking the affected completion. This issue is fixed in version 0.74.5.
 id: DHI-e7fu-nv7d-zu5n-32rn
-modified: "2026-12-01T17:11:33Z"
+modified: "2026-12-09T00:12:11Z"
 published: "2026-11-21T10:55:00Z"
 references:
     - type: ADVISORY

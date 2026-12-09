@@ -13,9 +13,10 @@ affected:
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi0
 details: FFmpeg versions from 0.5 up to, but not including, 9.0 contain an uninitialized heap memory disclosure vulnerability in the native TIFF decoder in libavcodec/tiff.c. An attacker who can cause FFmpeg to decode a crafted TIFF file can supply a valid Deflate-compressed strip that terminates successfully after producing fewer bytes than the declared strip requires. The tiff_unpack_zlib() function allocates a heap buffer sized for the full declared strip but copies all declared rows via memcpy() regardless of how many bytes zlib actually decompressed, causing unwritten bytes that can contain stale data from prior heap allocations to be incorporated into decoded image output and potentially exposing sensitive data in persistent services.
 id: DHI-iux3-gxi2-kuex-o4ry
-modified: "2026-12-05T17:18:05Z"
+modified: "2026-12-08T17:51:17Z"
 published: "2026-12-05T17:18:05Z"
 references:
     - type: ADVISORY

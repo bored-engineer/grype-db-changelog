@@ -13,9 +13,10 @@ affected:
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi0
 details: FFmpeg before commit 65b0dab contains an out-of-bounds read in the DASH demuxer (libavformat/dashdec.c). When a live DASH manifest is refreshed with a startNumber that is lower than the previous value, the current sequence number is driven negative. The fragment retrieval function checked only the upper bound before indexing the fragments array, allowing a negative index to be used and causing an out-of-bounds read. A malicious or misconfigured DASH server can trigger this by serving a live manifest with a decreasing startNumber across a manifest refresh.
 id: DHI-r546-2inm-mwlm-5b7d
-modified: "2026-12-05T17:18:05Z"
+modified: "2026-12-08T17:52:39Z"
 published: "2026-12-05T17:18:05Z"
 references:
     - type: ADVISORY

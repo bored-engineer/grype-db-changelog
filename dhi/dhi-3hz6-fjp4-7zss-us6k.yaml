@@ -4,6 +4,23 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
+        name: gcc-13
+        purl: pkg:deb/dhi/gcc-13
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 13.3.0-16+deb13u0+dhi5
+          events:
+            - introduced: "0"
+            - fixed: 13.3.0-16+deb13u0+dhi5
+          type: ECOSYSTEM
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
         name: gcc-14
         purl: pkg:deb/dhi/gcc-14
       ranges:
@@ -25,7 +42,7 @@ affected:
         - 14.2.0-19dhi0
 details: A flaw was found in GCC. An out-of-bounds memory access vulnerability exists in the libstdc++ parallel search implementation due to an undersized internal buffer. A local attacker can exploit this flaw by providing crafted search data to an application compiled with parallel mode, causing the process to crash and leading to a Denial of Service (DoS).
 id: DHI-3hz6-fjp4-7zss-us6k
-modified: "2026-12-02T23:13:42Z"
+modified: "2026-12-08T14:59:53Z"
 published: "2026-12-01T10:48:24Z"
 references:
     - type: ADVISORY
@@ -71,6 +88,8 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-98115.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-98524.html
+    - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-98526.html
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-98633.html
@@ -80,6 +99,8 @@ references:
       url: https://linux.oracle.com/cve/ELSA-2026-99632.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-98115.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-98524.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-98526.html
     - type: ADVISORY

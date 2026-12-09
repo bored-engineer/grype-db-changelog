@@ -68,6 +68,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -95,6 +96,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -122,6 +124,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -149,6 +152,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -1033,6 +1037,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -1060,6 +1065,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -1087,6 +1093,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -1114,6 +1121,7 @@ affected:
         - 2.9.17-r15
         - 2.9.17-r16
         - 2.9.17-r17
+        - 2.9.17-r18
         - 2.9.17-r2
         - 2.9.17-r3
         - 2.9.17-r4
@@ -1617,6 +1625,7 @@ affected:
         - 13.0.14-5
         - 13.0.14-6
         - 13.0.14-7
+        - 13.0.15-0
         - 13.0.8-0
         - 13.0.8-1
         - 13.0.8-2
@@ -1684,6 +1693,7 @@ affected:
         - 13.0.14-5
         - 13.0.14-6
         - 13.0.14-7
+        - 13.0.15-0
         - 13.0.8-0
         - 13.0.8-1
         - 13.0.8-2
@@ -1751,6 +1761,7 @@ affected:
         - 13.0.14-5
         - 13.0.14-6
         - 13.0.14-7
+        - 13.0.15-0
         - 13.0.8-0
         - 13.0.8-1
         - 13.0.8-2
@@ -1818,6 +1829,7 @@ affected:
         - 13.0.14-5
         - 13.0.14-6
         - 13.0.14-7
+        - 13.0.15-0
         - 13.0.8-0
         - 13.0.8-1
         - 13.0.8-2
@@ -1928,6 +1940,7 @@ affected:
         - 2.9.17-15
         - 2.9.17-16
         - 2.9.17-17
+        - 2.9.17-18
         - 2.9.17-2
         - 2.9.17-3
         - 2.9.17-4
@@ -1955,6 +1968,7 @@ affected:
         - 2.9.17-15
         - 2.9.17-16
         - 2.9.17-17
+        - 2.9.17-18
         - 2.9.17-2
         - 2.9.17-3
         - 2.9.17-4
@@ -1982,6 +1996,7 @@ affected:
         - 2.9.17-15
         - 2.9.17-16
         - 2.9.17-17
+        - 2.9.17-18
         - 2.9.17-2
         - 2.9.17-3
         - 2.9.17-4
@@ -2009,6 +2024,7 @@ affected:
         - 2.9.17-15
         - 2.9.17-16
         - 2.9.17-17
+        - 2.9.17-18
         - 2.9.17-2
         - 2.9.17-3
         - 2.9.17-4
@@ -2814,7 +2830,7 @@ affected:
         - 0.42.5-4
 details: "### Impact\r\n\r\nIn the Prometheus server's legacy web UI (enabled via the command-line flag `--enable-feature=old-ui`), the histogram heatmap chart view does not escape `le` label values when inserting them into the HTML for use as axis tick mark labels.\r\n\r\nAn attacker who can inject crafted metrics (e.g. via a compromised scrape target, remote write, or OTLP receiver endpoint) can execute JavaScript in the browser of any Prometheus user who views the metric in the heatmap chart UI. From the XSS context, an attacker could for example:\r\n\r\n- Read `/api/v1/status/config` to extract sensitive configuration (although credentials / secrets are redacted by the server)\r\n- Call `/-/quit` to shut down Prometheus (only if `--web.enable-lifecycle` is set)\r\n- Call `/api/v1/admin/tsdb/delete_series` to delete data (only if `--web.enable-admin-api` is set)\r\n- Exfiltrate metric data to an external server\r\n\r\nNote that this only affects users who have explicitly enabled the legacy Prometheus web UI using the `--enable-feature=old-ui` command-line flag.\r\n\r\n### Patches\r\n\r\nhttps://github.com/prometheus/prometheus/commit/38f23b9075ced1de2b82d2dad8b2bebb1ecd5b7d\r\n\r\n### Workarounds\r\n\r\nIf at all possible, disable the legacy web UI by removing the `--enable-feature=old-ui` command-line flag).\r\n\r\nIf this is not an option, take the following precautions:\r\n\r\n- If using the remote write receiver (`--web.enable-remote-write-receiver`), ensure it is not exposed to untrusted sources.\r\n- If using the OTLP receiver (`--web.enable-otlp-receiver`), ensure it is not exposed to untrusted sources.\r\n- Ensure scrape targets are trusted and not under attacker control.\r\n- Do not enable admin / mutating API endpoints (e.g. `--web.enable-admin-api` or `web.enable-lifecycle`) in cases where you cannot prevent untrusted data from being ingested.\r\n- Users should avoid clicking untrusted links, especially those containing functions such as `label_replace`, as they may generate poisoned label names and values.\r\n\r\n### References\r\n\r\n- CVE-2019-10215 — prior stored DOM XSS vulnerability in Prometheus query history, fixed in v2.7.2\r\n- CVE-2026-40179 — prior stored DOM XSS vulnerability in Prometheus web UI (hover tooltips and metrics explorer), fixed in v3.11.2"
 id: DHI-67qo-5akl-az4t-fqvh
-modified: "2026-12-07T23:09:25Z"
+modified: "2026-12-08T23:28:49Z"
 published: "2026-11-11T15:57:18Z"
 references:
     - type: ADVISORY

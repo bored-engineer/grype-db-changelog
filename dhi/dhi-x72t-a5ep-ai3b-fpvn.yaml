@@ -121,6 +121,7 @@ affected:
         - 12.7.0-r3
         - 12.7.0-r4
         - 12.7.0-r5
+        - 12.7.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -138,6 +139,7 @@ affected:
         - 4.4.5-r3
         - 4.4.5-r4
         - 4.4.5-r5
+        - 4.4.5-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -155,6 +157,7 @@ affected:
         - 4.4.5-r3
         - 4.4.5-r4
         - 4.4.5-r5
+        - 4.4.5-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -173,6 +176,7 @@ affected:
         - 1.11.1-r4
         - 1.11.1-r5
         - 1.11.1-r6
+        - 1.11.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -645,6 +649,7 @@ affected:
         - 12.7.0-r3
         - 12.7.0-r4
         - 12.7.0-r5
+        - 12.7.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -662,6 +667,7 @@ affected:
         - 4.4.5-r3
         - 4.4.5-r4
         - 4.4.5-r5
+        - 4.4.5-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -679,6 +685,7 @@ affected:
         - 4.4.5-r3
         - 4.4.5-r4
         - 4.4.5-r5
+        - 4.4.5-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -697,6 +704,7 @@ affected:
         - 1.11.1-r4
         - 1.11.1-r5
         - 1.11.1-r6
+        - 1.11.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1243,8 +1251,15 @@ affected:
         name: grist
         purl: pkg:deb/dhi/grist
       ranges:
-        - events:
-            - introduced: 1.7.17-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 1.7.23-3
+          events:
+            - introduced: "0"
+            - fixed: 1.7.23-3
           type: ECOSYSTEM
       versions:
         - 1.7.17-0
@@ -1293,7 +1308,6 @@ affected:
         - 1.7.23-0
         - 1.7.23-1
         - 1.7.23-2
-        - 1.7.23-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -1697,6 +1711,7 @@ affected:
         - 1.112.1-0
         - 1.112.1-1
         - 1.112.2-0
+        - 1.112.3-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1996,7 +2011,7 @@ database_specific:
         - legacy_package_image_owner
 details: node-tar is a tar archive manipulation library for Node.js. Prior to 8.0.0, on non-Windows hosts, SymbolicLink extraction applies Windows-style backslash separator semantics during the linkpath containment check but passes the raw linkpath to the filesystem, where a backslash is an ordinary filename character. A crafted archive can therefore plant a link inside the extraction directory that resolves to a host path outside it. A later consumer can read through the link, but node-tar does not itself establish an arbitrary-write impact. This issue is fixed in version 8.0.0.
 id: DHI-x72t-a5ep-ai3b-fpvn
-modified: "2026-12-07T23:09:25Z"
+modified: "2026-12-08T16:30:07Z"
 published: "2026-12-02T04:50:59Z"
 references:
     - type: ADVISORY

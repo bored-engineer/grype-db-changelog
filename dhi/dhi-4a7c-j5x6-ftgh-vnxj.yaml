@@ -13,9 +13,10 @@ affected:
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi0
 details: FFmpeg's RASC video decoder (decode_dlta in libavcodec/rasc.c) performs 32-bit reads and writes at the row cursor before the NEXT_LINE row-boundary check and validates the DLTA region in pixel rather than byte units, so a DLTA run on a PAL8 frame can access several bytes past the row allocation. A crafted media stream using the RASC FourCC, decoded by libavcodec, triggers a bitstream-controlled out-of-bounds heap write and adjacent out-of-bounds read, leading to memory corruption.
 id: DHI-4a7c-j5x6-ftgh-vnxj
-modified: "2026-12-05T17:18:05Z"
+modified: "2026-12-08T17:24:15Z"
 published: "2026-12-05T17:18:05Z"
 references:
     - type: ADVISORY

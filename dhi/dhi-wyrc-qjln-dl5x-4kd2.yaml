@@ -37,6 +37,7 @@ affected:
         - 3.3.19-r10
         - 3.3.19-r11
         - 3.3.19-r12
+        - 3.3.19-r13
         - 3.3.19-r2
         - 3.3.19-r3
         - 3.3.19-r4
@@ -82,6 +83,7 @@ affected:
         - 3.3.19-r10
         - 3.3.19-r11
         - 3.3.19-r12
+        - 3.3.19-r13
         - 3.3.19-r2
         - 3.3.19-r3
         - 3.3.19-r4
@@ -129,6 +131,7 @@ affected:
         - 3.4.16-r1
         - 3.4.16-r2
         - 3.4.16-r3
+        - 3.4.16-r4
         - 3.4.7-r1
         - 3.4.7-r2
         - 3.4.8-r0
@@ -179,6 +182,7 @@ affected:
         - 3.4.16-r1
         - 3.4.16-r2
         - 3.4.16-r3
+        - 3.4.16-r4
         - 3.4.7-r1
         - 3.4.7-r2
         - 3.4.8-r0
@@ -207,6 +211,7 @@ affected:
         - 3.5.10-r1
         - 3.5.10-r2
         - 3.5.10-r3
+        - 3.5.10-r4
         - 3.5.2-r0
         - 3.5.2-r1
         - 3.5.2-r2
@@ -257,6 +262,7 @@ affected:
         - 3.5.10-r1
         - 3.5.10-r2
         - 3.5.10-r3
+        - 3.5.10-r4
         - 3.5.2-r0
         - 3.5.2-r1
         - 3.5.2-r2
@@ -327,6 +333,7 @@ affected:
         - 3.3.19-r10
         - 3.3.19-r11
         - 3.3.19-r12
+        - 3.3.19-r13
         - 3.3.19-r2
         - 3.3.19-r3
         - 3.3.19-r4
@@ -372,6 +379,7 @@ affected:
         - 3.3.19-r10
         - 3.3.19-r11
         - 3.3.19-r12
+        - 3.3.19-r13
         - 3.3.19-r2
         - 3.3.19-r3
         - 3.3.19-r4
@@ -419,6 +427,7 @@ affected:
         - 3.4.16-r1
         - 3.4.16-r2
         - 3.4.16-r3
+        - 3.4.16-r4
         - 3.4.7-r1
         - 3.4.7-r2
         - 3.4.8-r0
@@ -469,6 +478,7 @@ affected:
         - 3.4.16-r1
         - 3.4.16-r2
         - 3.4.16-r3
+        - 3.4.16-r4
         - 3.4.7-r1
         - 3.4.7-r2
         - 3.4.8-r0
@@ -497,6 +507,7 @@ affected:
         - 3.5.10-r1
         - 3.5.10-r2
         - 3.5.10-r3
+        - 3.5.10-r4
         - 3.5.2-r0
         - 3.5.2-r1
         - 3.5.2-r2
@@ -547,6 +558,7 @@ affected:
         - 3.5.10-r1
         - 3.5.10-r2
         - 3.5.10-r3
+        - 3.5.10-r4
         - 3.5.2-r0
         - 3.5.2-r1
         - 3.5.2-r2
@@ -617,6 +629,7 @@ affected:
         - 3.3.19-10
         - 3.3.19-11
         - 3.3.19-12
+        - 3.3.19-13
         - 3.3.19-2
         - 3.3.19-3
         - 3.3.19-4
@@ -662,6 +675,7 @@ affected:
         - 3.3.19-10
         - 3.3.19-11
         - 3.3.19-12
+        - 3.3.19-13
         - 3.3.19-2
         - 3.3.19-3
         - 3.3.19-4
@@ -709,6 +723,7 @@ affected:
         - 3.4.16-1
         - 3.4.16-2
         - 3.4.16-3
+        - 3.4.16-4
         - 3.4.7-1
         - 3.4.7-2
         - 3.4.8-0
@@ -759,6 +774,7 @@ affected:
         - 3.4.16-1
         - 3.4.16-2
         - 3.4.16-3
+        - 3.4.16-4
         - 3.4.7-1
         - 3.4.7-2
         - 3.4.8-0
@@ -787,6 +803,7 @@ affected:
         - 3.5.10-1
         - 3.5.10-2
         - 3.5.10-3
+        - 3.5.10-4
         - 3.5.2-0
         - 3.5.2-1
         - 3.5.2-2
@@ -837,6 +854,7 @@ affected:
         - 3.5.10-1
         - 3.5.10-2
         - 3.5.10-3
+        - 3.5.10-4
         - 3.5.2-0
         - 3.5.2-1
         - 3.5.2-2
@@ -872,7 +890,7 @@ affected:
         - 3.5.9-1
 details: Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. From 2.10.0 until 3.3.15, 3.4.10, 3.5.4, and 3.6.0-rc2, Argo CD creates PostDelete resource hooks without applying the AppProject destination and resource authorization checks used during ordinary synchronization. The omitted checks include cluster-scoped and namespaced resource allow/deny lists. A user who can write to an Application's Git repository can commit a delete hook targeting a forbidden namespace, server, group, kind, or resource name, and deletion of the Application causes the application-controller to create that resource with its destination-cluster credentials. The reachable impact is bounded by the controller's cluster access but can include cluster-scoped resources, disallowed namespaces, persistent hook objects, and secondary objects created by a hook Job. PreSync, Sync, PostSync, and SyncFail hooks continue to use the normal project checks. This issue is fixed in versions 3.3.15, 3.4.10, 3.5.4, and 3.6.0-rc2.
 id: DHI-wyrc-qjln-dl5x-4kd2
-modified: "2026-12-05T06:03:16Z"
+modified: "2026-12-08T20:28:39Z"
 published: "2026-11-11T22:48:53Z"
 references:
     - type: ADVISORY

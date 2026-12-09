@@ -121,6 +121,7 @@ affected:
         - 12.7.0-r3
         - 12.7.0-r4
         - 12.7.0-r5
+        - 12.7.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -346,8 +347,16 @@ affected:
         name: npm
         purl: pkg:apk/dhi/npm
       ranges:
-        - events:
-            - introduced: 11.8.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 11.8.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 11.8.0-r0
+            - introduced: 11.9.0-r0
           type: ECOSYSTEM
       versions:
         - 11.10.0-r0
@@ -377,7 +386,6 @@ affected:
         - 11.21.3-r0
         - 11.21.3-r1
         - 11.21.3-r2
-        - 11.8.0-r0
         - 11.9.0-r0
         - 12.0.2-r0
         - 12.1.0-r0
@@ -593,6 +601,7 @@ affected:
         - 12.7.0-r3
         - 12.7.0-r4
         - 12.7.0-r5
+        - 12.7.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -819,7 +828,7 @@ affected:
         purl: pkg:apk/dhi/npm
       ranges:
         - events:
-            - introduced: 11.16.0-r1
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 11.16.0-r1
@@ -1484,6 +1493,7 @@ affected:
         - 1.112.1-0
         - 1.112.1-1
         - 1.112.2-0
+        - 1.112.3-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1580,7 +1590,7 @@ affected:
         purl: pkg:deb/dhi/npm
       ranges:
         - events:
-            - introduced: 11.16.0-0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 11.16.0-0
@@ -1783,7 +1793,7 @@ database_specific:
         - legacy_package_image_owner
 details: node-tar is a tar archive manipulation library for Node.js. From 7.5.5 until 8.0.0, tar.x incorrectly validates symbolic link targets when an archive contains chained symbolic links. An attacker who can supply a crafted archive can cause extraction to create a symbolic link that resolves outside the extraction directory. If the application subsequently follows the link, it may disclose or modify files outside that directory with the application's privileges. This issue is fixed in version 8.0.0.
 id: DHI-e7lo-i63n-rbpn-i2t4
-modified: "2026-12-07T22:03:23Z"
+modified: "2026-12-08T16:24:09Z"
 published: "2026-12-02T04:50:20Z"
 references:
     - type: ADVISORY

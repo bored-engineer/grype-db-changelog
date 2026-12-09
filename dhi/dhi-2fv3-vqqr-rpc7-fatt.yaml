@@ -4,6 +4,23 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
+        name: gcc-13
+        purl: pkg:deb/dhi/gcc-13
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 13.3.0-16+deb13u0+dhi5
+          events:
+            - introduced: "0"
+            - fixed: 13.3.0-16+deb13u0+dhi5
+          type: ECOSYSTEM
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
         name: gcc-14
         purl: pkg:deb/dhi/gcc-14
       ranges:
@@ -24,7 +41,7 @@ affected:
         - 14.2.0-19dhi0
 details: A flaw was found in libstdc++. When a byte-by-byte write operation fails during file stream processing, the library may still append data into the internal memory buffer. An attacker capable of inducing repeated write failures in an affected service can trigger a buffer overflow, potentially resulting in a Denial of Service (DoS) or memory corruption.
 id: DHI-2fv3-vqqr-rpc7-fatt
-modified: "2026-11-24T02:27:20Z"
+modified: "2026-12-08T14:42:31Z"
 published: "2026-11-19T20:54:32Z"
 references:
     - type: ADVISORY
