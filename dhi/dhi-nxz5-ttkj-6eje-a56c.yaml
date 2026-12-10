@@ -44,6 +44,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -92,6 +94,7 @@ affected:
         - 19.6.2-r6
         - 19.6.2-r7
         - 19.6.2-r8
+        - 19.6.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -136,6 +139,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -184,6 +189,7 @@ affected:
         - 19.6.2-r6
         - 19.6.2-r7
         - 19.6.2-r8
+        - 19.6.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -236,6 +242,8 @@ affected:
         - 18.11.14-9
         - 18.11.15-0
         - 18.11.15-1
+        - 18.11.15-10
+        - 18.11.15-11
         - 18.11.15-2
         - 18.11.15-3
         - 18.11.15-4
@@ -307,9 +315,11 @@ affected:
         - 19.6.2-7
         - 19.6.2-8
         - 19.6.2-9
+        - 19.6.3-0
+        - 19.6.3-1
 details: Active Storage makes it simple to upload and reference files in cloud services and attach those files to Active Record objects. Prior to 8.1.4.1 and 8.0.5.2, ActiveStorage::Blob#open writes a blob to a tempfile whose name carries the extension of the uploaded filename, and hands that path to ffprobe (VideoAnalyzer, AudioAnalyzer), ffmpeg (VideoPreviewer) and ImageMagick (ImageAnalyzer, the :mini_magick variant processor). These tools select a decoder from the file extension when the content does not identify its own format, so an attacker who chooses the filename and declares the content type of an upload chooses which decoder processes it. An FFmpeg built with AviSynth support treats a file with the .avs extension as an AviSynth script and evaluates it, which could disclose files readable by the application process through the preview image, or load a native library the attacker has also uploaded, possibly leading to remote code execution in the FFmpeg process. ImageMagick selects its coders and delegates from the extension in the same way. An application is affected if it accepts uploads from untrusted users and analyzes video or audio attachments, generates video previews, or processes images with ImageMagick. The AviSynth attack additionally requires an FFmpeg built with --enable-avisynth and the AviSynthPlus runtime on the host. Upstream FFmpeg and the common Linux distribution and Homebrew packages do not enable it; the GPL builds distributed for Windows and Linux from ffmpeg.org do. Other decoders that FFmpeg or ImageMagick select from the extension may be reachable without AviSynth. This issue is fixed in versions 8.1.4.1 and 8.0.5.2.
 id: DHI-nxz5-ttkj-6eje-a56c
-modified: "2026-12-08T23:28:49Z"
+modified: "2026-12-09T23:47:06Z"
 published: "2026-11-11T18:14:17Z"
 references:
     - type: ADVISORY

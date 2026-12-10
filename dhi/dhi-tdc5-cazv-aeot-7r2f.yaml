@@ -44,6 +44,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -88,6 +90,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -140,6 +144,8 @@ affected:
         - 18.11.14-9
         - 18.11.15-0
         - 18.11.15-1
+        - 18.11.15-10
+        - 18.11.15-11
         - 18.11.15-2
         - 18.11.15-3
         - 18.11.15-4
@@ -147,9 +153,10 @@ affected:
         - 18.11.15-6
         - 18.11.15-7
         - 18.11.15-8
+        - 18.11.15-9
 details: iCalendar is a Ruby library for dealing with iCalendar files in the iCalendar format defined by RFC-5545. Starting in version 2.0.0 and prior to version 2.12.2, .ics serialization does not properly sanitize URI property values, enabling ICS injection through attacker-controlled input, adding arbitrary calendar lines to the output. `Icalendar::Values::Uri` falls back to the raw input string when `URI.parse` fails and later serializes it with `value.to_s` without removing or escaping `\r` or `\n` characters. That value is embedded directly into the final ICS line by the normal serializer, so a payload containing CRLF can terminate the original property and create a new ICS property or component. (It looks like you can inject via url, source, image, organizer, attach, attendee, conference, tzurl because of this). Applications that generate `.ics` files from partially untrusted metadata are impacted. As a result, downstream calendar clients or importers may process attacker-supplied content as if it were legitimate event data, such as added attendees, modified URLs, alarms, or other calendar fields. Version 2.12.2 contains a patch for the issue.
 id: DHI-tdc5-cazv-aeot-7r2f
-modified: "2026-12-08T11:47:43Z"
+modified: "2026-12-09T23:46:30Z"
 published: "2026-11-11T15:31:45Z"
 references:
     - type: ADVISORY

@@ -499,6 +499,7 @@ affected:
         - 0.65.8.2-r1
         - 0.65.8.3-r0
         - 0.65.9-r0
+        - 0.65.9.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -511,6 +512,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 26.0.0.11-r0
+        - 26.0.0.11-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1417,6 +1419,7 @@ affected:
         - 0.65.8.2-r1
         - 0.65.8.3-r0
         - 0.65.9-r0
+        - 0.65.9.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1429,6 +1432,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 26.0.0.11-r0
+        - 26.0.0.11-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2259,6 +2263,7 @@ affected:
         - 594.0.1-3
         - 594.0.1-4
         - 595.0.0-0
+        - 595.0.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2399,6 +2404,7 @@ affected:
         - 1.7.0.1-45
         - 1.7.0.1-46
         - 1.7.0.1-47
+        - 1.7.0.1-48
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -2464,6 +2470,7 @@ affected:
         - 1.7.0.1-45
         - 1.7.0.1-46
         - 1.7.0.1-47
+        - 1.7.0.1-48
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -3614,6 +3621,7 @@ affected:
         - 0.65.8.2-1
         - 0.65.8.3-0
         - 0.65.9-0
+        - 0.65.9.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -3644,6 +3652,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 26.0.0.11-0
+        - 26.0.0.11-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -3923,6 +3932,7 @@ affected:
         - 1.35.3-4
         - 1.35.3-40
         - 1.35.3-41
+        - 1.35.3-42
         - 1.35.3-5
         - 1.35.3-6
         - 1.35.3-7
@@ -4391,7 +4401,9 @@ affected:
         - 484-26
         - 484-27
         - 484-28
+        - 484-29
         - 484-3
+        - 484-30
         - 484-4
         - 484-5
         - 484-6
@@ -4472,7 +4484,9 @@ affected:
         - 484-26
         - 484-27
         - 484-28
+        - 484-29
         - 484-3
+        - 484-30
         - 484-4
         - 484-5
         - 484-6
@@ -4593,7 +4607,7 @@ database_specific:
         - legacy_package_image_owner
 details: TypeDeserializerBase._findDeserializer() in FasterXML jackson-databind caches the resolved deserializer under the raw, attacker-supplied type ID. When name-based polymorphism is configured with a fallback, for example @JsonTypeInfo(use = Id.NAME, defaultImpl = ...), every distinct unrecognized type ID resolves to the same fallback deserializer but is retained as its own key in the _deserializers map. That map has no configurable bound and lives for the lifetime of the type deserializer, so an attacker who can repeatedly supply fresh unknown type IDs causes monotonic memory retention across requests. The reporter observed 10,000 retained entries from 10,000 distinct unknown IDs, against a single entry for a control that repeated one unknown ID the same number of times, isolating attacker-controlled key cardinality from request volume. Exploitation requires an application that enables name-based polymorphism with a defaultImpl or equivalent fallback, accepts attacker-influenced type IDs, and reuses a long-lived ObjectMapper across requests. The fix stops caching fallback resolutions for unrecognized IDs and bounds both the number of cached entries and the length of a cacheable type ID.
 id: DHI-pi3v-mt4e-2xkn-3lf2
-modified: "2026-12-08T22:29:18Z"
+modified: "2026-12-09T21:45:39Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

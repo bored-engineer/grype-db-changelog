@@ -62,6 +62,8 @@ affected:
         - 12.7.0-r4
         - 12.7.0-r5
         - 12.7.0-r6
+        - 12.7.0-r7
+        - 12.7.0-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -90,6 +92,7 @@ affected:
         - 0.9.0-r5
         - 0.9.0-r6
         - 0.9.0-r7
+        - 0.9.0-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -122,6 +125,7 @@ affected:
         - 0.18.1-r1
         - 0.18.1-r2
         - 0.18.1-r3
+        - 0.19.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -177,6 +181,7 @@ affected:
         - 0.65.8.2-r1
         - 0.65.8.3-r0
         - 0.65.9-r0
+        - 0.65.9.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -265,6 +270,8 @@ affected:
         - 12.7.0-r4
         - 12.7.0-r5
         - 12.7.0-r6
+        - 12.7.0-r7
+        - 12.7.0-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -293,6 +300,7 @@ affected:
         - 0.9.0-r5
         - 0.9.0-r6
         - 0.9.0-r7
+        - 0.9.0-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -325,6 +333,7 @@ affected:
         - 0.18.1-r1
         - 0.18.1-r2
         - 0.18.1-r3
+        - 0.19.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -380,6 +389,7 @@ affected:
         - 0.65.8.2-r1
         - 0.65.8.3-r0
         - 0.65.9-r0
+        - 0.65.9.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -492,6 +502,8 @@ affected:
         - 12.7.0-4
         - 12.7.0-5
         - 12.7.0-6
+        - 12.7.0-7
+        - 12.7.0-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -567,6 +579,7 @@ affected:
         - 9.4.10-0
         - 9.4.10-1
         - 9.4.10-2
+        - 9.4.10-3
         - 9.4.5-1
         - 9.4.7-0
         - 9.4.8-0
@@ -618,6 +631,7 @@ affected:
         - 9.5.7-0
         - 9.5.7-1
         - 9.5.7-2
+        - 9.5.7-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -788,6 +802,7 @@ affected:
         - 4.93.0-0
         - 4.93.0-1
         - 4.94.0-0
+        - 4.95.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -812,6 +827,7 @@ affected:
         - 0.8.0-1
         - 0.9.0-0
         - 0.9.0-1
+        - 0.9.0-10
         - 0.9.0-2
         - 0.9.0-3
         - 0.9.0-4
@@ -875,6 +891,7 @@ affected:
         - 0.65.8.2-1
         - 0.65.8.3-0
         - 0.65.9-0
+        - 0.65.9.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1009,6 +1026,7 @@ affected:
         - 2026.11.02-6
         - 2026.11.23-0
         - 2026.11.30-0
+        - 2026.11.30-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1037,7 +1055,7 @@ affected:
         - 1.0.0-7
 details: The Model Context Protocol TypeScript SDK provides TypeScript client and server implementations of the Model Context Protocol. Prior to 1.32.0 in @modelcontextprotocol/sdk and from 2.0.0 until 2.3.0 in @modelcontextprotocol/client, the HTTP client transports and OAuth client requests followed redirects to a different origin while retaining custom request headers and, for HTTP 307 or 308 responses, request bodies. The affected surfaces are StreamableHTTPClientTransport, SSEClientTransport, and OAuth client functions such as auth(). The trigger is an HTTP redirect to another origin. Custom headers and mcp-session-id can be re-sent to the redirected origin. HTTP 307 and 308 redirects can also re-send the request body. OAuth request bodies can contain refresh_token and client_secret values. Current runtimes already strip the Authorization header across origins. stdio clients do not use the affected HTTP path. A malicious or compromised MCP or authorization server could therefore receive API keys, session identifiers, OAuth refresh tokens, or OAuth client secrets. Restoring unrestricted redirect following after upgrading restores the exposure. This issue is fixed in @modelcontextprotocol/sdk 1.32.0 and @modelcontextprotocol/client 2.3.0.
 id: DHI-lwms-ju27-ibn3-btpi
-modified: "2026-12-08T18:02:50Z"
+modified: "2026-12-09T23:13:35Z"
 published: "2026-11-12T05:03:11Z"
 references:
     - type: ADVISORY

@@ -14,6 +14,7 @@ affected:
         - 4.8.5-r0
         - 4.9.3-r0
         - 4.9.3-r1
+        - 4.9.4-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -28,6 +29,7 @@ affected:
         - 4.8.5-r0
         - 4.9.3-r0
         - 4.9.3-r1
+        - 4.9.4-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -42,9 +44,10 @@ affected:
         - 4.8.5-0
         - 4.9.3-0
         - 4.9.3-1
+        - 4.9.4-0
 details: Before Go 1.20, the RSA based TLS key exchanges used the math/big library, which is not constant time. RSA blinding was applied to prevent timing attacks, but analysis shows this may not have been fully effective. In particular it appears as if the removal of PKCS#1 padding may leak timing information, which in turn could be used to recover session key bits. In Go 1.20, the crypto/tls library switched to a fully constant time RSA implementation, which we do not believe exhibits any timing side channels.
 id: DHI-ofcy-wnrs-xu2c-rne2
-modified: "2026-12-06T05:09:04Z"
+modified: "2026-12-09T17:17:27Z"
 published: "2026-12-04T18:26:21Z"
 references:
     - type: ADVISORY

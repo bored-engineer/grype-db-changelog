@@ -44,6 +44,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -92,6 +94,7 @@ affected:
         - 19.6.2-r6
         - 19.6.2-r7
         - 19.6.2-r8
+        - 19.6.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -136,6 +139,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -184,6 +189,7 @@ affected:
         - 19.6.2-r6
         - 19.6.2-r7
         - 19.6.2-r8
+        - 19.6.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -236,6 +242,8 @@ affected:
         - 18.11.14-9
         - 18.11.15-0
         - 18.11.15-1
+        - 18.11.15-10
+        - 18.11.15-11
         - 18.11.15-2
         - 18.11.15-3
         - 18.11.15-4
@@ -307,9 +315,11 @@ affected:
         - 19.6.2-7
         - 19.6.2-8
         - 19.6.2-9
+        - 19.6.3-0
+        - 19.6.3-1
 details: Devise is an authentication solution for Rails based on Warden. Prior to version 5.0.3, a race condition in Devise's Confirmable module allows an attacker to confirm an email address they do not own. This affects any Devise application using the `reconfirmable` option (the default when using Confirmable with email changes). By sending two concurrent email change requests, an attacker can desynchronize the `confirmation_token` and `unconfirmed_email` fields. The confirmation token is sent to an email the attacker controls, but the `unconfirmed_email` in the database points to a victim's email address. When the attacker uses the token, the victim's email is confirmed on the attacker's account. This is patched in Devise v5.0.3. Users should upgrade as soon as possible. As a workaround, applications can override a specific method from Devise models to force `unconfirmed_email` to be persisted when unchanged. Note that Mongoid does not seem to respect that `will_change!` should force the attribute to be persisted, even if it did not really change, so the user might have to implement a workaround similar to Devise by setting `changed_attributes["unconfirmed_email"] = nil` as well.
 id: DHI-ci52-4lag-trgg-nkap
-modified: "2026-12-08T23:29:23Z"
+modified: "2026-12-09T23:47:06Z"
 published: "2026-11-10T14:53:12Z"
 references:
     - type: ADVISORY

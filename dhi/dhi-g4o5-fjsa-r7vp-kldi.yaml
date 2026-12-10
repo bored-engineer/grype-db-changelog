@@ -18,6 +18,8 @@ affected:
         - 4.4.5-r4
         - 4.4.5-r5
         - 4.4.5-r6
+        - 4.4.5-r7
+        - 4.4.5-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -36,6 +38,8 @@ affected:
         - 4.4.5-r4
         - 4.4.5-r5
         - 4.4.5-r6
+        - 4.4.5-r7
+        - 4.4.5-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -54,6 +58,8 @@ affected:
         - 4.4.5-r4
         - 4.4.5-r5
         - 4.4.5-r6
+        - 4.4.5-r7
+        - 4.4.5-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -72,6 +78,8 @@ affected:
         - 4.4.5-r4
         - 4.4.5-r5
         - 4.4.5-r6
+        - 4.4.5-r7
+        - 4.4.5-r8
     - database_specific:
         owner_kind: HSP
       package:
@@ -90,6 +98,8 @@ affected:
         - 4.4.5-4
         - 4.4.5-5
         - 4.4.5-6
+        - 4.4.5-7
+        - 4.4.5-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -108,9 +118,11 @@ affected:
         - 4.4.5-4
         - 4.4.5-5
         - 4.4.5-6
+        - 4.4.5-7
+        - 4.4.5-8
 details: Underscore.js is a utility-belt library for JavaScript. Prior to 1.13.8, the _.flatten and _.isEqual functions use recursion without a depth limit. Under very specific conditions, detailed below, an attacker could exploit this in a Denial of Service (DoS) attack by triggering a stack overflow. Untrusted input must be used to create a recursive datastructure, for example using JSON.parse, with no enforced depth limit. The datastructure thus created must be passed to _.flatten or _.isEqual. In the case of _.flatten, the vulnerability can only be exploited if it is possible for a remote client to prepare a datastructure that consists of arrays at all levels AND if no finite depth limit is passed as the second argument to _.flatten. In the case of _.isEqual, the vulnerability can only be exploited if there exists a code path in which two distinct datastructures that were submitted by the same remote client are compared using _.isEqual. For example, if a client submits data that are stored in a database, and the same client can later submit another datastructure that is then compared to the data that were saved in the database previously, OR if a client submits a single request, but its data are parsed twice, creating two non-identical but equivalent datastructures that are then compared. Exceptions originating from the call to _.flatten or _.isEqual, as a result of a stack overflow, are not being caught. This vulnerability is fixed in 1.13.8.
 id: DHI-g4o5-fjsa-r7vp-kldi
-modified: "2026-12-08T02:42:35Z"
+modified: "2026-12-09T11:18:27Z"
 published: "2026-11-14T02:07:07Z"
 references:
     - type: ADVISORY

@@ -17,6 +17,7 @@ affected:
         - 0.21.0-r3
         - 0.21.0-r4
         - 0.21.0-r5
+        - 0.21.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -243,6 +244,7 @@ affected:
         - 0.21.0-r3
         - 0.21.0-r4
         - 0.21.0-r5
+        - 0.21.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -399,6 +401,7 @@ affected:
         - 3.4.0-19
         - 3.4.0-2
         - 3.4.0-20
+        - 3.4.0-21
         - 3.4.0-3
         - 3.4.0-4
         - 3.4.0-5
@@ -477,6 +480,7 @@ affected:
         - 1.7.0.1-32
         - 1.7.0.1-33
         - 1.7.0.1-34
+        - 1.7.0.1-35
         - 1.7.0.1-4
         - 1.7.0.1-5
         - 1.7.0.1-6
@@ -536,6 +540,7 @@ affected:
         - 1.9.0.3-15
         - 1.9.0.3-16
         - 1.9.0.4-16
+        - 1.9.0.4-17
     - database_specific:
         owner_kind: HSP
       package:
@@ -674,6 +679,7 @@ affected:
         - 1.112.1-1
         - 1.112.2-0
         - 1.112.3-0
+        - 1.112.3-1
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -940,6 +946,7 @@ affected:
         - 1.108.26-0
         - 1.108.26-1
         - 1.108.27-0
+        - 1.108.28-0
         - 1.108.3-0
         - 1.108.4-0
         - 1.108.5-0
@@ -1138,6 +1145,7 @@ affected:
         - 2.11.0-10
         - 2.11.0-11
         - 2.11.0-12
+        - 2.11.0-13
         - 2.11.0-2
         - 2.11.0-3
         - 2.11.0-4
@@ -1162,6 +1170,7 @@ affected:
         - 2.11.0-10
         - 2.11.0-11
         - 2.11.0-12
+        - 2.11.0-13
         - 2.11.0-2
         - 2.11.0-3
         - 2.11.0-4
@@ -1186,6 +1195,7 @@ affected:
         - 2.11.0-10
         - 2.11.0-11
         - 2.11.0-12
+        - 2.11.0-13
         - 2.11.0-2
         - 2.11.0-3
         - 2.11.0-4
@@ -1210,6 +1220,7 @@ affected:
         - 2.13.0-10
         - 2.13.0-11
         - 2.13.0-12
+        - 2.13.0-13
         - 2.13.0-2
         - 2.13.0-3
         - 2.13.0-4
@@ -1234,6 +1245,7 @@ affected:
         - 2.13.0-10
         - 2.13.0-11
         - 2.13.0-12
+        - 2.13.0-13
         - 2.13.0-2
         - 2.13.0-3
         - 2.13.0-4
@@ -1254,6 +1266,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 2.14.0-0
+        - 2.14.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1278,6 +1291,7 @@ affected:
         - 2.7.1-1
         - 2.7.1-2
         - 2.7.1-3
+        - 2.7.1-4
     - database_specific:
         owner_kind: HSP
       package:
@@ -1294,6 +1308,7 @@ affected:
         - 2.9.1-10
         - 2.9.1-11
         - 2.9.1-12
+        - 2.9.1-13
         - 2.9.1-2
         - 2.9.1-3
         - 2.9.1-4
@@ -1355,6 +1370,7 @@ affected:
         - 6.1.0-44
         - 6.1.0-45
         - 6.1.0-46
+        - 6.1.0-47
         - 6.1.0-5
         - 6.1.0-6
         - 6.1.0-7
@@ -1408,7 +1424,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. From 3.13.2 until 4.2.12, on Unix, FileLock locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as /tmp that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock. oss-security-shopify reported this through private vulnerability reporting as GHSA-386w-3w6q-9c53, received on 17 November 2026. The affected native Unix lock is UnixFileLock, which FileLock selects where fcntl is available. Two cooperating processes run the protected section at the same time, so whatever the application guards with the lock can be written twice or left inconsistent. The attacker gains no access to that resource and no code execution. What the overlap costs depends on the application and is not established here. This issue is fixed in version 4.2.12.
 id: DHI-kn4f-gh4r-i4p7-kogz
-modified: "2026-12-09T00:12:57Z"
+modified: "2026-12-10T00:17:40Z"
 published: "2026-12-05T20:10:55Z"
 references:
     - type: ADVISORY

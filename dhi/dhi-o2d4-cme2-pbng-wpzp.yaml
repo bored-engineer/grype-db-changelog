@@ -3,6 +3,19 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: dbus
+        purl: pkg:apk/dhi/dbus
+      ranges:
+        - events:
+            - introduced: 1.16.2-r2
+          type: ECOSYSTEM
+      versions:
+        - 1.16.2-r2
+        - 1.16.2-r3
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: dbus
         purl: pkg:deb/dhi/dbus
@@ -14,13 +27,15 @@ affected:
         - 1.16.2-2+deb13u0+dhi0
         - 1.16.2-2+deb13u0+dhi1
         - 1.16.2-2+dhi0
+        - 1.16.6-0+deb13u1
+        - 1.16.6-0+deb13u1+dhi0
 details: |-
     - dbus 1.16.6-1
     https://gitlab.freedesktop.org/dbus/dbus/-/work_items/596
     https://gitlab.freedesktop.org/dbus/dbus/-/commit/331584edc4cb808f1eb0322c0e1b212ff29aa66b (dbus-1.16.6)
     https://gitlab.freedesktop.org/dbus/dbus/-/commit/6cd3ad15a6974318df6e6456d6b245af1f97fd33 (dbus-1.16.6)
 id: DHI-o2d4-cme2-pbng-wpzp
-modified: "2026-12-08T22:33:44Z"
+modified: "2026-12-09T11:12:53Z"
 published: "2026-12-08T19:57:59Z"
 references:
     - type: ADVISORY
@@ -29,6 +44,8 @@ references:
       url: https://scout.docker.com/v/DHI-o2d4-cme2-pbng-wpzp
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-143952
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-143952
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-143952
 schema_version: 1.8.0

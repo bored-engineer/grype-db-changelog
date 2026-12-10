@@ -499,6 +499,7 @@ affected:
         - 0.65.8.2-r1
         - 0.65.8.3-r0
         - 0.65.9-r0
+        - 0.65.9.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -511,6 +512,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 26.0.0.11-r0
+        - 26.0.0.11-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1417,6 +1419,7 @@ affected:
         - 0.65.8.2-r1
         - 0.65.8.3-r0
         - 0.65.9-r0
+        - 0.65.9.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1429,6 +1432,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 26.0.0.11-r0
+        - 26.0.0.11-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2259,6 +2263,7 @@ affected:
         - 594.0.1-3
         - 594.0.1-4
         - 595.0.0-0
+        - 595.0.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2399,6 +2404,7 @@ affected:
         - 1.7.0.1-45
         - 1.7.0.1-46
         - 1.7.0.1-47
+        - 1.7.0.1-48
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -2464,6 +2470,7 @@ affected:
         - 1.7.0.1-45
         - 1.7.0.1-46
         - 1.7.0.1-47
+        - 1.7.0.1-48
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -3614,6 +3621,7 @@ affected:
         - 0.65.8.2-1
         - 0.65.8.3-0
         - 0.65.9-0
+        - 0.65.9.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -3644,6 +3652,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 26.0.0.11-0
+        - 26.0.0.11-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -3923,6 +3932,7 @@ affected:
         - 1.35.3-4
         - 1.35.3-40
         - 1.35.3-41
+        - 1.35.3-42
         - 1.35.3-5
         - 1.35.3-6
         - 1.35.3-7
@@ -4391,7 +4401,9 @@ affected:
         - 484-26
         - 484-27
         - 484-28
+        - 484-29
         - 484-3
+        - 484-30
         - 484-4
         - 484-5
         - 484-6
@@ -4472,7 +4484,9 @@ affected:
         - 484-26
         - 484-27
         - 484-28
+        - 484-29
         - 484-3
+        - 484-30
         - 484-4
         - 484-5
         - 484-6
@@ -4593,7 +4607,7 @@ database_specific:
         - legacy_package_image_owner
 details: Forward-reference completion for @JsonIdentityInfo object IDs in FasterXML jackson-databind performs a linear scan of the pending-reference accumulator for every resolved ID. The affected paths are CollectionDeserializer.CollectionReferringAccumulator.resolveForwardReference() and the equivalent implementation in MapDeserializer. When a document first creates N unresolved object-ID references in an identity-enabled collection or map and then defines those same IDs in reverse order, completion performs on the order of N * (N + 1) / 2 identity comparisons, so a shallow document whose size grows linearly causes quadratic CPU work during deserialization. The reporter instrumented equals() calls on the ID class and measured exactly 2,003,000 comparisons at N = 2,000, against zero comparisons in the pending-reference lookup path for an equally sized control in which every reference was already resolved. The input requires no deep nesting and no syntactically unusual JSON. Exploitation requires an application that deserializes attacker-influenced JSON into an identity-enabled collection or map. The fix replaces the repeated linear lookup with a keyed pending-reference structure.
 id: DHI-h347-senc-tccn-xrgf
-modified: "2026-12-08T22:29:18Z"
+modified: "2026-12-09T21:45:39Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

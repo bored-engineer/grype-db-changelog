@@ -44,6 +44,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -92,6 +94,7 @@ affected:
         - 19.6.2-r6
         - 19.6.2-r7
         - 19.6.2-r8
+        - 19.6.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -136,6 +139,8 @@ affected:
         - 18.11.15-r5
         - 18.11.15-r6
         - 18.11.15-r7
+        - 18.11.15-r8
+        - 18.11.15-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -184,6 +189,7 @@ affected:
         - 19.6.2-r6
         - 19.6.2-r7
         - 19.6.2-r8
+        - 19.6.3-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -236,6 +242,8 @@ affected:
         - 18.11.14-9
         - 18.11.15-0
         - 18.11.15-1
+        - 18.11.15-10
+        - 18.11.15-11
         - 18.11.15-2
         - 18.11.15-3
         - 18.11.15-4
@@ -307,9 +315,11 @@ affected:
         - 19.6.2-7
         - 19.6.2-8
         - 19.6.2-9
+        - 19.6.3-0
+        - 19.6.3-1
 details: Action View is a framework for handling view template lookup and rendering and provides view helpers for building HTML. Prior to 8.1.4.1 and 8.0.5.2, the fix for CVE-2026-33168 skips blank HTML attribute names in Action View tag helpers, but it tests the name before converting it to a string. A Symbol name made only of whitespace, such as :" ", is not blank, because Symbol#blank? is Symbol#empty?, so it reaches the attribute escaping, which emits an attribute with no name and produces malformed HTML. The asset tag helpers, such as image_tag, video_tag and audio_tag, symbolize their options, so a whitespace String name passed to them takes the same path. A carefully crafted attribute value could then be misinterpreted by the browser as a separate attribute name, possibly leading to XSS. Applications that allow users to specify custom HTML attribute names are affected. This issue is fixed in versions 8.1.4.1 and 8.0.5.2.
 id: DHI-3qwh-u6fa-4wnv-j6bs
-modified: "2026-12-08T23:28:49Z"
+modified: "2026-12-09T23:47:06Z"
 published: "2026-11-13T17:32:44Z"
 references:
     - type: ADVISORY

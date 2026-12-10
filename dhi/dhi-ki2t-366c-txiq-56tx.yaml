@@ -14,6 +14,7 @@ affected:
         - 4.8.5-r0
         - 4.9.3-r0
         - 4.9.3-r1
+        - 4.9.4-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -28,6 +29,7 @@ affected:
         - 4.8.5-r0
         - 4.9.3-r0
         - 4.9.3-r1
+        - 4.9.4-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -42,9 +44,10 @@ affected:
         - 4.8.5-0
         - 4.9.3-0
         - 4.9.3-1
+        - 4.9.4-0
 details: A malicious HTTP sender can use chunk extensions to cause a receiver reading from a request or response body to read many more bytes from the network than are in the body. A malicious HTTP client can further exploit this to cause a server to automatically read a large amount of data (up to about 1GiB) when a handler fails to read the entire body of a request. Chunk extensions are a little-used HTTP feature which permit including additional metadata in a request or response body sent using the chunked encoding. The net/http chunked encoding reader discards this metadata. A sender can exploit this by inserting a large metadata segment with each byte transferred. The chunk reader now produces an error if the ratio of real body to encoded bytes grows too small.
 id: DHI-ki2t-366c-txiq-56tx
-modified: "2026-12-06T05:08:16Z"
+modified: "2026-12-09T16:47:10Z"
 published: "2026-12-04T18:25:30Z"
 references:
     - type: ADVISORY
