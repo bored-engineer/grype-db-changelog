@@ -1,0 +1,35 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit because common table expressions are not counted against it. Attackers can supply a WITH clause chaining tens of thousands of CTEs, via plain SQL or a view in an untrusted database file, causing unbounded selectExpander() recursion that crashes the process. (CVE-2026-119371)SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process. (CVE-2026-119373)SQLite before 3.54.0 contains a stack exhaustion vulnerability in countOfViewOptimization() that allows attackers to crash the host process via count(*) over a large multi-row VALUES clause. Attackers supplying SQL or a database file with a crafted view can trigger deeply nested TK_PLUS expressions whose recursive freeing in sqlite3ExprDeleteNN() exhausts the C stack, causing denial of service. (CVE-2026-119591)An out-of-bounds write issue exists in padded block cipher decryption in AWS-LC. It affects applications that decrypt CBC or ECB ciphertext with PKCS7 padding over multiple calls into the minimum documented output buffer. A remote user who supplies crafted ciphertext might crash the application or corrupt adjacent memory. Affected are all versions of AWS-LC before 5.7.0, AWS-LC-FIPS 4.x before 4.2.0, AWS-LC-FIPS 3.x before 3.6.0, and AWS-LC-FIPS 2.x before 2.0.18.To remediate this issue, users should upgrade to AWS-LC 5.7.0, AWS-LC-FIPS 4.2.0, or AWS-LC-FIPS 3.6.0.AWS-LC-FIPS 2.0.18 is also fixed; AWS-LC-FIPS 2.x reaches end of support in April 2027. (CVE-2026-134056)
+    FixedIn:
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: mount-s3
+          NamespaceName: amzn:2023
+          Version: 1.25.0-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: mount-s3-debuginfo
+          NamespaceName: amzn:2023
+          Version: 1.25.0-1.amzn2023
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: mount-s3-debugsource
+          NamespaceName: amzn:2023
+          Version: 1.25.0-1.amzn2023
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3589.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-119371
+            - Name: CVE-2026-119373
+            - Name: CVE-2026-119591
+            - Name: CVE-2026-134056
+    Name: ALAS2023-2026-3589
+    NamespaceName: amzn:2023
+    Severity: High

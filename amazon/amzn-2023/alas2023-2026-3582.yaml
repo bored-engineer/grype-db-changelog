@@ -1,0 +1,74 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: When tarfile or zipfile command line interface (CLI) is used todecompress an archive, a Python script shadowing the stdlib can becreated. Then if an error occurs during decompressing the next file,the newly created Python script is executed. This is especially trueif the created Python is called traceback.py. The problem is thatPython adds the current directory to sys.path when python -m MODULE isrun, and the archive is also decompressed in the current directory.The fix removes sys.path[0] in gzip, tarfile and zipfile command lineinterface to prevent shadowing standard library modules from extractedfiles. (CVE-2026-115791)
+    FixedIn:
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-debug
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-debuginfo
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-debugsource
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-devel
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-idle
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-libs
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-test
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-09"
+            Kind: advisory
+          Name: python3.12-tkinter
+          NamespaceName: amzn:2023
+          Version: 3.12.16-2.amzn2023.0.2
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3582.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-115791
+    Name: ALAS2023-2026-3582
+    NamespaceName: amzn:2023
+    Severity: High
