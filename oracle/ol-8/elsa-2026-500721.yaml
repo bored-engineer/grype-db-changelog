@@ -1,0 +1,121 @@
+# schema: vulnerability/os/schema-1.1.1.json
+Vulnerability:
+    CVSS: []
+    Description: |-
+        ovirt-engine-wildfly
+        [24.0.1-5]
+        - Remove unused H2 and Avro modules and dependent examples/providers
+        - Update Undertow and SSHD, including embedded client and tool copies
+        - Update all nine Jackson artifacts to BOM 2.18.12; isolate its SnakeYAML dependency
+        - Disable remotely requested Artemis Core downstream federation
+        - Verify pinned component transformations during the RPM build
+        - Require Engine 4.5.5-1.81 or later for AJP secret setup
+        - Require the engine fix for the shared Apache/Keycloak AJP worker
+        - Remove unconfigured default AJP listeners from stock HA profiles
+        - Require engine setup with Apache-compatible AJP secret generation and migration
+        - Update Gson, Commons IO, Jettison, jose4j and BeanUtils
+        - Update embedded client BeanUtils classes and verify all affected copies
+        - Apply compatible security backports and library maintenance updates
+        - Package consolidated OpenVEX and verify the assessed Java artifact inventory
+        - Preserve the engine runtime APIs and require the production engine AJP fix
+        - Follow upstream oVirt SnakeYAML 2.5 loading with matching caller dependencies
+        - Backport Artemis CORE/discovery protections and complete Thrift message read limits
+        - Backport Elytron realm lockout for CVE-2025-23368 on WildFly 24
+        - Backport the HTTP Digest failure callback fix (ELY-3007) to the server module and bundled client
+
+        ovirt-engine-wildfly-overlay
+        [24.0.1-5]
+        - Require WildFly 24.0.1-5 update
+        - Match the WildFly release requiring Apache-compatible AJP secrets
+        - Pair with the WildFly Gson, Commons IO, Jettison, jose4j and BeanUtils security update
+        - Pair with the WildFly 24.0.1-5 security backports, maintenance updates and packaged VEX
+        - Pair the SnakeYAML 2.5 migration with the matching WildFly security update
+        - Pair with the WildFly management authentication security update
+
+        ovirt-engine-keycloak
+        [15.0.2-8]
+        - Migrate legacy bundled-client redirects during engine-setup while Engine is stopped
+        - Preserve custom redirects and save a private backup with transaction rollback
+        - Require migration-capable setup for new runtimes; verify migration packaging
+        - Register existing bundled Keycloak for runtime upgrade and lock reapplication
+        - Pair UA Parser 1.6.0 with host SnakeYAML 2.5 and adapt its constructor exception
+        - Enable existing failed-login protection for unprotected bundled realms during setup
+        - Preserve world-readable UA Parser module, JAR and provenance ZIP entries
+        - Reject unreadable runtime artifacts and nontraversable directories before packaging
+        - Pair the bundled realm login protection with the WildFly management authentication update
+        - Initialize Keycloak failed-login protection automatically and expose CLI tuning
+
+        java-client-kubevirt
+        [0.5.0-3]
+        - Embed SnakeYAML 2.5 and adapt the Kubernetes 6 YAML constructors without changing KubeVirt APIs
+    FixedIn:
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Module: null
+          Name: java-client-kubevirt
+          NamespaceName: ol:8
+          Version: 0:0.5.0-3.el8
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Module: null
+          Name: java-client-kubevirt-javadoc
+          NamespaceName: ol:8
+          Version: 0:0.5.0-3.el8
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Module: null
+          Name: ovirt-engine-keycloak
+          NamespaceName: ol:8
+          Version: 0:15.0.2-8.el8
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Module: null
+          Name: ovirt-engine-keycloak-setup
+          NamespaceName: ol:8
+          Version: 0:15.0.2-8.el8
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Module: null
+          Name: ovirt-engine-wildfly
+          NamespaceName: ol:8
+          Version: 0:24.0.1-5.el8
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-08"
+            Kind: advisory
+          Module: null
+          Name: ovirt-engine-wildfly-overlay
+          NamespaceName: ol:8
+          Version: 0:24.0.1-5.el8
+          VersionFormat: rpm
+    Link: https://linux.oracle.com/errata/ELSA-2026-500721.html
+    Metadata:
+        CVE:
+            - Link: https://linux.oracle.com/cve/CVE-2021-42392.html
+              Name: CVE-2021-42392
+            - Link: https://linux.oracle.com/cve/CVE-2022-23221.html
+              Name: CVE-2022-23221
+            - Link: https://linux.oracle.com/cve/CVE-2022-4492.html
+              Name: CVE-2022-4492
+            - Link: https://linux.oracle.com/cve/CVE-2022-45047.html
+              Name: CVE-2022-45047
+            - Link: https://linux.oracle.com/cve/CVE-2024-47561.html
+              Name: CVE-2024-47561
+            - Link: https://linux.oracle.com/cve/CVE-2025-12543.html
+              Name: CVE-2025-12543
+            - Link: https://linux.oracle.com/cve/CVE-2026-27446.html
+              Name: CVE-2026-27446
+        Issued: "2026-12-08"
+        RefId: ELSA-2026-500721
+    Name: ELSA-2026-500721
+    NamespaceName: ol:8
+    Severity: High
