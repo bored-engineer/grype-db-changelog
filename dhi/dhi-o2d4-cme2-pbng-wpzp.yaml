@@ -3,6 +3,19 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: dbus
+        purl: pkg:apk/dhi/dbus
+      ranges:
+        - events:
+            - introduced: 1.16.2-r1
+          type: ECOSYSTEM
+      versions:
+        - 1.16.2-r1
+        - 1.16.2-r2
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dbus
         purl: pkg:apk/dhi/dbus
@@ -29,17 +42,25 @@ affected:
         - 1.16.2-2+dhi0
         - 1.16.6-0+deb13u1
         - 1.16.6-0+deb13u1+dhi0
-details: |-
-    - dbus 1.16.6-1
-    https://gitlab.freedesktop.org/dbus/dbus/-/work_items/596
-    https://gitlab.freedesktop.org/dbus/dbus/-/commit/331584edc4cb808f1eb0322c0e1b212ff29aa66b (dbus-1.16.6)
-    https://gitlab.freedesktop.org/dbus/dbus/-/commit/6cd3ad15a6974318df6e6456d6b245af1f97fd33 (dbus-1.16.6)
+details: A flaw was found in dbus-daemon. When a system service makes a method call on a D-Bus system bus implemented by dbus-daemon, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. Even if the service correctly ignores the forged reply, dbus-daemon may treat the expected reply as already received and fail to deliver the legitimate reply. This can lead to a denial of service as the service waits for a reply that never arrives, often until a timeout.
 id: DHI-o2d4-cme2-pbng-wpzp
-modified: "2026-12-09T11:12:53Z"
+modified: "2026-12-10T20:01:15Z"
 published: "2026-12-08T19:57:59Z"
 references:
     - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-143951
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-143952
+    - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-143952
+    - type: ADVISORY
+      url: https://access.redhat.com/security/cve/CVE-2026-143952
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2/ALAS-2026-4213.html
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3598.html
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-143952
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-o2d4-cme2-pbng-wpzp
     - type: ADVISORY
@@ -49,6 +70,9 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-143952
 schema_version: 1.8.0
-summary: '- dbus 1.16.6-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A flaw was found in dbus-daemon. When a system service makes a method call on a D-Bus system bus implemented by…
 upstream:
     - CVE-2026-143952

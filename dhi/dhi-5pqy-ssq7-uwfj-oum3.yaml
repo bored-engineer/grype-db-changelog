@@ -88,6 +88,7 @@ affected:
         - 1.112.2-0
         - 1.112.3-0
         - 1.112.3-1
+        - 1.113.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -185,6 +186,7 @@ affected:
         - 4.7.6-1
         - 4.7.6-2
         - 4.7.7-0
+        - 4.7.7-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -402,7 +404,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. Prior to 13.0.0, Pillow can double free image memory when ImagingScaleAffine encounters a selective allocation failure. The affected fast path handles Transform.EXTENT or pure scale-and-translate Transform.AFFINE operations with the default NEAREST resampling. The output image allocation must succeed while the additional per-column lookup allocation fails, after which the error path deletes image storage that later cleanup releases again. An attacker who can drive such a large Image.transform() operation under memory pressure may trigger the failure. This can crash the process and may corrupt memory. This issue is fixed in version 13.0.0.
 id: DHI-5pqy-ssq7-uwfj-oum3
-modified: "2026-12-10T00:17:40Z"
+modified: "2026-12-10T18:10:06Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

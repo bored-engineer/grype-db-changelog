@@ -499,6 +499,7 @@ affected:
         - 0.65.8.3-r0
         - 0.65.9-r0
         - 0.65.9.1-r0
+        - 0.65.9.2-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1288,6 +1289,7 @@ affected:
         - 0.65.8.3-r0
         - 0.65.9-r0
         - 0.65.9.1-r0
+        - 0.65.9.2-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2929,6 +2931,7 @@ affected:
         - 2.580.2-6
         - 2.580.3-0
         - 2.580.3-1
+        - 2.580.3-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -3306,6 +3309,7 @@ affected:
         - 0.65.8.3-0
         - 0.65.9-0
         - 0.65.9.1-0
+        - 0.65.9.2-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -3579,6 +3583,7 @@ affected:
         - 1.35.3-40
         - 1.35.3-41
         - 1.35.3-42
+        - 1.35.3-43
         - 1.35.3-5
         - 1.35.3-6
         - 1.35.3-7
@@ -3612,6 +3617,7 @@ affected:
         - 6.3.0-7
         - 6.3.0-8
         - 6.3.0-9
+        - 6.4.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -3910,6 +3916,7 @@ affected:
         - 484-29
         - 484-3
         - 484-30
+        - 484-31
         - 484-4
         - 484-5
         - 484-6
@@ -3993,6 +4000,7 @@ affected:
         - 484-29
         - 484-3
         - 484-30
+        - 484-31
         - 484-4
         - 484-5
         - 484-6
@@ -4113,7 +4121,7 @@ database_specific:
         - legacy_package_image_owner
 details: jackson-databind binds a JSON string to a javax.xml.datatype.Duration or javax.xml.datatype.XMLGregorianCalendar field by passing the raw string verbatim to DatatypeFactory.newDuration(value) or newXMLGregorianCalendar(value) in CoreXMLDeserializers.Std._deserialize. These deserializers are registered by default with no opt-in, so a plain ObjectMapper or JsonMapper with no polymorphic typing and no special configuration reaches this path. The XML Schema lexical grammar permits numeric components of arbitrary length, which the JDK materializes through the native BigInteger(String) and BigDecimal(String) constructors, both quadratic in digit count. Because the digits sit inside a JSON string token rather than a JSON number token, jackson-core's StreamReadConstraints.maxNumberLength guard never applies; jackson's own NumberDeserializers call validateIntegerLength or validateFPLength before parsing a stringified number, but the XML datatype deserializer omits that pre-check. An unauthenticated attacker can therefore submit a single request of a few megabytes, such as a Duration value consisting of the letter P followed by several million digits and the letter Y, and force tens of seconds to several minutes of single-threaded CPU work; a handful of concurrent requests can saturate a server's worker threads. This affects com.fasterxml.jackson.core:jackson-databind from 2.0.0 before 2.18.10, from 2.19.0 before 2.21.6, and from 2.22.0 before 2.22.2, and tools.jackson.core:jackson-databind from 3.0.0 before 3.1.6 and from 3.2.0 before 3.2.2. Users should upgrade to 2.18.10, 2.21.6, 2.22.2, 3.1.6, or 3.2.2.
 id: DHI-y3w5-3bzy-uyfr-lmq6
-modified: "2026-12-09T23:15:50Z"
+modified: "2026-12-10T20:35:54Z"
 published: "2026-11-19T22:46:09Z"
 references:
     - type: ADVISORY

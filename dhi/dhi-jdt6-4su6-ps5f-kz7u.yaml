@@ -5414,6 +5414,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -5449,6 +5450,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -5484,6 +5486,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -5519,6 +5522,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -10905,6 +10909,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -10940,6 +10945,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -10975,6 +10981,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -11010,6 +11017,7 @@ affected:
         - 1.40.3-r3
         - 1.40.4-r0
         - 1.40.4-r1
+        - 1.40.4-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -17792,6 +17800,7 @@ affected:
         - 1.40.3-3
         - 1.40.4-0
         - 1.40.4-1
+        - 1.40.4-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -17827,6 +17836,7 @@ affected:
         - 1.40.3-3
         - 1.40.4-0
         - 1.40.4-1
+        - 1.40.4-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -17862,6 +17872,7 @@ affected:
         - 1.40.3-3
         - 1.40.4-0
         - 1.40.4-1
+        - 1.40.4-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -17897,13 +17908,14 @@ affected:
         - 1.40.3-3
         - 1.40.4-0
         - 1.40.4-1
+        - 1.40.4-2
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: gopacket provides packet processing capabilities for Go. Prior to 1.7.2, the SCTP chunk chain in layers/sctp.go passes attacker-controlled declared lengths and counts to decodeSCTPInit, decodeSCTPShutdown, decodeSCTPError, decodeSCTPSack, and decodeSCTPParameter without checking that each chunk contains the fixed fields, parameter TLVs, gap acknowledgements, or duplicate TSNs those sub-decoders read. A crafted SCTP segment can therefore cause out-of-bounds or inverted slice panics; the panic can terminate applications that use gopacket.DecodeOptions.SkipDecodeRecovery, direct registered decoders, or DecodingLayerParser with IgnorePanic enabled, while the default recovery-enabled APIs convert it to a per-packet decode error. This is the SCTP sub-decoder residual named but not remediated by CVE-2026-65819, whose version 1.7.1 changes bounded the generic dispatcher but left these per-type reads and loops unchecked. The impact is availability only, with no data disclosure, modification, or allocation amplification. This issue is fixed in version 1.7.2.
 id: DHI-jdt6-4su6-ps5f-kz7u
-modified: "2026-12-10T00:17:40Z"
+modified: "2026-12-10T09:12:30Z"
 published: "2026-11-20T00:34:46Z"
 references:
     - type: ADVISORY

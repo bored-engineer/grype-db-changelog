@@ -36,9 +36,11 @@ affected:
         - 1.26.2-0+deb13u1+dhi0
 details: In NLnet Labs Unbound, 1.5.0 up to and including version 1.26.2, when the dns64 module is enabled, PTR synthesis is decided by a case-sensitive comparison to lowercase 'ip6.arpa.'. A single PTR query for a 32-nibble ip6.arpa name with the suffix in any non-lowercase spelling bypasses synthesis and is resolved against the global ip6.arpa tree. The resulting correct NXDOMAIN is cached and every later query for that name is then answered from the global cache straight away. Legitimate DNS64 synthesis is suppressed for all clients until the negative TTL expires.
 id: DHI-wkjm-vahe-sr6h-szbj
-modified: "2026-12-09T20:47:49Z"
+modified: "2026-12-10T15:53:55Z"
 published: "2026-12-09T20:47:49Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-134912
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-134912
     - type: ADVISORY
@@ -47,6 +49,8 @@ references:
       url: https://security-tracker.debian.org/tracker/CVE-2026-134912
     - type: ADVISORY
       url: https://security.alpinelinux.org/vuln/CVE-2026-134912
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-134912
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N

@@ -3,6 +3,19 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: dbus
+        purl: pkg:apk/dhi/dbus
+      ranges:
+        - events:
+            - introduced: 1.16.2-r1
+          type: ECOSYSTEM
+      versions:
+        - 1.16.2-r1
+        - 1.16.2-r2
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dbus
         purl: pkg:apk/dhi/dbus
@@ -31,11 +44,19 @@ affected:
         - 1.16.6-0+deb13u1+dhi0
 details: A flaw was found in libdbus. When a system service uses libdbus as its D-Bus client library and makes a method call, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. libdbus may treat that forged message as a legitimate reply. Depending on the service, this can allow bypass of authorization checks such as polkit and lead to privilege escalation or loss of confidentiality and integrity.
 id: DHI-xvh2-2opv-ggdn-zt7y
-modified: "2026-12-09T20:18:26Z"
+modified: "2026-12-10T09:26:18Z"
 published: "2026-12-08T19:52:58Z"
 references:
     - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-143951
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-143952
+    - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-143951
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2/ALAS-2026-4213.html
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3598.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-143951
     - type: ADVISORY

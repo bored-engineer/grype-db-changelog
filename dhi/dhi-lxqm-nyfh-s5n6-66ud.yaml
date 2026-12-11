@@ -3,6 +3,19 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: dbus
+        purl: pkg:apk/dhi/dbus
+      ranges:
+        - events:
+            - introduced: 1.16.2-r1
+          type: ECOSYSTEM
+      versions:
+        - 1.16.2-r1
+        - 1.16.2-r2
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: dbus
         purl: pkg:deb/dhi/dbus
@@ -18,7 +31,7 @@ affected:
         - 1.16.6-0+deb13u1+dhi0
 details: A flaw was found in dbus. A local attacker can exploit this vulnerability by connecting to an affected service, requesting a response, and stopping socket reads while keeping the connection open. Because the socket transport handles broken pipe write errors as retryable, the application enters a continuous retry loop. This can lead to excessive CPU consumption, resulting in a denial of service (DoS) for the target process.
 id: DHI-lxqm-nyfh-s5n6-66ud
-modified: "2026-12-09T12:28:58Z"
+modified: "2026-12-10T09:26:18Z"
 published: "2026-11-30T23:10:28Z"
 references:
     - type: ADVISORY
@@ -41,6 +54,8 @@ references:
       url: https://scout.docker.com/v/DHI-lxqm-nyfh-s5n6-66ud
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-128987
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-128987
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-128987
 schema_version: 1.8.0

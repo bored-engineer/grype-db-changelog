@@ -16,6 +16,7 @@ affected:
         - 20260618-r2
         - 20260618-r3
         - 20260618-r4
+        - 20260618-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -32,6 +33,7 @@ affected:
         - 20260618-r2
         - 20260618-r3
         - 20260618-r4
+        - 20260618-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -48,6 +50,7 @@ affected:
         - 20260807-r2
         - 20260807-r3
         - 20260807-r4
+        - 20260807-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -64,6 +67,7 @@ affected:
         - 20260807-r2
         - 20260807-r3
         - 20260807-r4
+        - 20260807-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -80,6 +84,7 @@ affected:
         - 20260618-r2
         - 20260618-r3
         - 20260618-r4
+        - 20260618-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -96,6 +101,7 @@ affected:
         - 20260618-r2
         - 20260618-r3
         - 20260618-r4
+        - 20260618-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -112,6 +118,7 @@ affected:
         - 20260807-r2
         - 20260807-r3
         - 20260807-r4
+        - 20260807-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -128,6 +135,7 @@ affected:
         - 20260807-r2
         - 20260807-r3
         - 20260807-r4
+        - 20260807-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -176,6 +184,7 @@ affected:
         - 20260807-2
         - 20260807-3
         - 20260807-4
+        - 20260807-5
     - database_specific:
         owner_kind: HSP
       package:
@@ -192,13 +201,14 @@ affected:
         - 20260807-2
         - 20260807-3
         - 20260807-4
+        - 20260807-5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: jaraco.context, an open-source software package that provides some useful decorators and context managers, has a Zip Slip path traversal vulnerability in the `jaraco.context.tarball()` function starting in version 5.2.0 and prior to version 6.1.0. The vulnerability may allow attackers to extract files outside the intended extraction directory when malicious tar archives are processed. The strip_first_component filter splits the path on the first `/` and extracts the second component, while allowing `../` sequences. Paths like `dummy_dir/../../etc/passwd` become `../../etc/passwd`. Note that this suffers from a nested tarball attack as well with multi-level tar files such as `dummy_dir/inner.tar.gz`, where the inner.tar.gz includes a traversal `dummy_dir/../../config/.env` that also gets translated to `../../config/.env`. Version 6.1.0 contains a patch for the issue.
 id: DHI-6veb-pxfo-qg6j-56sb
-modified: "2026-12-09T04:08:09Z"
+modified: "2026-12-10T19:21:52Z"
 published: "2026-11-19T22:11:01Z"
 references:
     - type: ADVISORY

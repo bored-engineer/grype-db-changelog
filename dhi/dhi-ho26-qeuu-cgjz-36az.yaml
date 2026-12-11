@@ -60,6 +60,7 @@ affected:
         - 2.1.0-r4
         - 2.1.0-r5
         - 2.1.0-r6
+        - 2.1.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -120,6 +121,7 @@ affected:
         - 2.1.0-r4
         - 2.1.0-r5
         - 2.1.0-r6
+        - 2.1.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -277,6 +279,7 @@ affected:
         - 2.1.0-4
         - 2.1.0-5
         - 2.1.0-6
+        - 2.1.0-7
 details: |-
     ### Summary
     The `arrayLimit` option in qs does not enforce limits for comma-separated values when `comma: true` is enabled, allowing attackers to cause denial-of-service via memory exhaustion. This is a bypass of the array limit enforcement, similar to the bracket notation bypass addressed in GHSA-6rw7-vpxm-498p (CVE-2025-15284).
@@ -328,8 +331,18 @@ details: |-
 
     ### Impact
     Denial of Service (DoS) via memory exhaustion.
+
+    ### Affected versions
+
+    Fixed in f6a7abf on `main` and released as v6.14.2, and backported to v6.13.5, v6.12.7, v6.11.5, and v6.10.8.
+
+    `>=6.7.0 <6.10.8 || >=6.11.0 <6.11.5 || >=6.12.0 <6.12.7 || >=6.13.0 <6.13.5 || >=6.14.0 <6.14.2`, fixed in v6.10.8, v6.11.5, v6.12.7, v6.13.5, and v6.14.2. The 6.7, 6.8, and 6.9 lines have no fixed release.
+
+    v6.14.2 and later are not affected. Versions before v6.7.0 are not affected.
+
+    Users of the 6.7, 6.8, or 6.9 lines should upgrade to v6.10.8 or later.
 id: DHI-ho26-qeuu-cgjz-36az
-modified: "2026-12-10T00:21:03Z"
+modified: "2026-12-10T07:22:10Z"
 published: "2026-11-12T00:42:35Z"
 references:
     - type: ADVISORY

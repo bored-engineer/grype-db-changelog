@@ -20,18 +20,35 @@ affected:
         - 2.4.10-3+deb13u2+dhi7
         - 2.4.10-3+deb13u2+dhi8
         - 2.4.10-3+deb13u2dhi0
-details: |-
-    - cups 2.4.21-1
-    https://github.com/OpenPrinting/cups/security/advisories/GHSA-2m9q-gg3x-c4xv
-    https://github.com/OpenPrinting/cups/commit/19e71a058558980134555f3cfa49a44d1d46e78d (v2.4.21)
+details: A flaw was found in CUPS. The cupsd service does not properly handle stalled connections when processing chunked HTTP requests, which can lead to a denial of service (DoS). An attacker able to connect to the service—locally by default, or remotely if network access is enabled—can open multiple connections and deliberately withhold request data. This exhausts the available connection pool, preventing legitimate users from accessing the printing service.
 id: DHI-33pi-uae4-kjle-ygpt
-modified: "2026-12-09T01:02:25Z"
+modified: "2026-12-10T16:07:53Z"
 published: "2026-12-08T18:47:40Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-118978
     - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:111337
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:111339
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:111340
+    - type: ADVISORY
       url: https://github.com/OpenPrinting/cups/security/advisories/GHSA-2m9q-gg3x-c4xv
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-111337.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-111339.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-111340.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-111337.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-111339.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-111340.html
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-118978
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-33pi-uae4-kjle-ygpt
     - type: ADVISORY
@@ -39,6 +56,9 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-118978
 schema_version: 1.8.0
-summary: '- cups 2.4.21-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A flaw was found in CUPS. The cupsd service does not properly handle stalled connections when processing chunked HTTP…
 upstream:
     - CVE-2026-118978

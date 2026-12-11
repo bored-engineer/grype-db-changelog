@@ -60,6 +60,7 @@ affected:
         - 2.1.0-r4
         - 2.1.0-r5
         - 2.1.0-r6
+        - 2.1.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -120,6 +121,7 @@ affected:
         - 2.1.0-r4
         - 2.1.0-r5
         - 2.1.0-r6
+        - 2.1.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -292,10 +294,11 @@ affected:
         - 2.1.0-4
         - 2.1.0-5
         - 2.1.0-6
+        - 2.1.0-7
 details: |-
     Improper Input Validation vulnerability in qs (parse modules) allows HTTP DoS.
 
-    This issue affects qs: < 6.14.1.
+    This issue affects qs: < 6.10.8, >= 6.11.0 < 6.11.5, >= 6.12.0 < 6.12.7, >= 6.13.0 < 6.13.5, and >= 6.14.0 < 6.14.1.
 
 
     Summary
@@ -373,13 +376,25 @@ details: |-
 
     Note on parameterLimit interaction: The original advisory's "DoS demonstration" claimed a length of 10,000, but parameterLimit (default: 1000) caps parsing to 1,000 parameters. With default options, the actual output is 1,000, not 10,000.
 
+    Affected versions
+
+    The fix (3086902) was released as v6.14.1, and backported to v6.13.5, v6.12.7, v6.11.5, and v6.10.8.
+
+
+
+    `<6.10.8 || >=6.11.0 <6.11.5 || >=6.12.0 <6.12.7 || >=6.13.0 <6.13.5 || >=6.14.0 <6.14.1`, fixed in v6.10.8, v6.11.5, v6.12.7, v6.13.5, and v6.14.1. Release lines before 6.10 (including 6.0 through 6.9) have no fixed release, so users on them should upgrade to v6.10.8 or later.
+
+
+
+    v6.14.1 and later are not affected.
+
     Impact
 
 
 
     Consistency bug in arrayLimit enforcement. With default parameterLimit, the practical DoS risk is negligible since parameterLimit already caps the total number of parsed parameters (and thus array elements from bracket notation). The risk increases only when parameterLimit is explicitly set to a very high value.
 id: DHI-htnt-vtyy-os7d-tvfb
-modified: "2026-12-10T00:21:03Z"
+modified: "2026-12-10T07:22:10Z"
 published: "2026-11-12T00:42:35Z"
 references:
     - type: ADVISORY

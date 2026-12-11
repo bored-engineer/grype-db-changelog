@@ -1,0 +1,46 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: apache2
+        purl: pkg:apk/dhi/apache2
+      ranges:
+        - events:
+            - introduced: 2.4.67-r0
+          type: ECOSYSTEM
+      versions:
+        - 2.4.67-r0
+        - 2.4.68-r0
+        - 2.4.69-r0
+        - 2.4.69-r1
+        - 2.4.71-r1
+details: |-
+    Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt heap memory and crash a child process, possibly leading to remote code execution, via concurrent HTTP/2 requests to a resource that requires a reverse DNS lookup of the client address. Only servers with HTTP/2 enabled in a configuration which performs reverse DNS lookups of the client address (such as "Require host" or "HostnameLookups On") are affected. All releases of mod_http2 from GitHub are affected by this issue.
+    Users are recommended to upgrade to version 2.4.72, which fixes this issue.
+id: DHI-y7tf-sko7-dvyo-kytc
+modified: "2026-12-10T23:44:21Z"
+published: "2026-12-10T03:05:32Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-137827
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-137827
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-y7tf-sko7-dvyo-kytc
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-137827
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-137827
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-137827
+    - type: FIX
+      url: https://github.com/apache/httpd/pull/1188
+schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+      type: CVSS_V3
+summary: Missing synchronization in mod_http2 in Apache HTTP Server 2.4.17 through 2.4.71 allows a remote attacker to corrupt…
+upstream:
+    - CVE-2026-137827

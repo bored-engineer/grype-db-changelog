@@ -36,9 +36,11 @@ affected:
         - 1.26.2-0+deb13u1+dhi0
 details: In NLnet Labs Unbound, 1.23.0 up to and including version 1.26.2, when ``fast_reload`` is used with a logically malformed configuration (e.g., a disallowed value that is detected only while setting up Unbound, after successful configuration parsing) an error triggers halfway of reloading. At that point the ACL parts of the old online configuration are already replaced and don't revert back resulting in dangling pointers and puts Unbound in an exploitable position. A query from outside the access-control prefixes, that exercises the refusal (by default) from ACL per interface, causes the ACL interface pointer that is use-after-free to be used leading to a crash and denial of service.
 id: DHI-54y3-kzd4-vtnn-hqs2
-modified: "2026-12-09T20:47:49Z"
+modified: "2026-12-10T15:53:55Z"
 published: "2026-12-09T20:47:49Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-134918
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-134918
     - type: ADVISORY
@@ -47,6 +49,8 @@ references:
       url: https://security-tracker.debian.org/tracker/CVE-2026-134918
     - type: ADVISORY
       url: https://security.alpinelinux.org/vuln/CVE-2026-134918
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-134918
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H

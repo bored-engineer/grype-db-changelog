@@ -17,7 +17,7 @@ affected:
         - 4.20.1+dfsg-3+dhi2
 details: A heap-based buffer overflow flaw was found in rpm. Parsing a symlink entry in an untrusted RPM package whose declared RPMTAG_LONGFILESIZES value is 0xFFFFFFFFFFFFFFFF causes an integer overflow in iterReadArchiveNext() that shrinks a buffer allocation to one byte, after which the payload's independently-controlled cpio filesize field is used to write attacker-controlled data past the end of that allocation. This is reachable via rpm2cpio, rpm2archive, and rpm -qlvp on an  untrusted package.
 id: DHI-c2ss-rsm2-p3k5-hdms
-modified: "2026-12-06T07:02:05Z"
+modified: "2026-12-10T03:19:04Z"
 published: "2026-11-30T23:15:27Z"
 references:
     - type: ADVISORY
@@ -27,9 +27,17 @@ references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-95520
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:111400
+    - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-95520
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3430.html
+    - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-111400.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-111400.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-111400.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-95520
     - type: ADVISORY

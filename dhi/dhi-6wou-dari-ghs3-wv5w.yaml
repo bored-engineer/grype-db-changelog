@@ -87,6 +87,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -118,6 +119,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -149,6 +151,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -180,6 +183,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -267,6 +271,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -298,6 +303,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -329,6 +335,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -360,6 +367,7 @@ affected:
         - 1.121.4-r2
         - 1.121.5-r0
         - 1.121.5-r1
+        - 1.121.5-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -447,6 +455,7 @@ affected:
         - 1.121.4-2
         - 1.121.5-0
         - 1.121.5-1
+        - 1.121.5-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -478,6 +487,7 @@ affected:
         - 1.121.4-2
         - 1.121.5-0
         - 1.121.5-1
+        - 1.121.5-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -509,6 +519,7 @@ affected:
         - 1.121.4-2
         - 1.121.5-0
         - 1.121.5-1
+        - 1.121.5-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -540,9 +551,10 @@ affected:
         - 1.121.4-2
         - 1.121.5-0
         - 1.121.5-1
+        - 1.121.5-2
 details: golang-jwt is a Go implementation of JSON Web Tokens. Unclear documentation of the error behavior in `ParseWithClaims` can lead to situation where users are potentially not checking errors in the way they should be. Especially, if a token is both expired and invalid, the errors returned by `ParseWithClaims` return both error codes. If users only check for the `jwt.ErrTokenExpired ` using `error.Is`, they will ignore the embedded `jwt.ErrTokenSignatureInvalid` and thus potentially accept invalid tokens. A fix has been back-ported with the error handling logic from the `v5` branch to the `v4` branch. In this logic, the `ParseWithClaims` function will immediately return in "dangerous" situations (e.g., an invalid signature), limiting the combined errors only to situations where the signature is valid, but further validation failed (e.g., if the signature is valid, but is expired AND has the wrong audience). This fix is part of the 4.5.1 release. We are aware that this changes the behaviour of an established function and is not 100 % backwards compatible, so updating to 4.5.1 might break your code. In case you cannot update to 4.5.0, please make sure that you are properly checking for all errors ("dangerous" ones first), so that you are not running in the case detailed above.
 id: DHI-6wou-dari-ghs3-wv5w
-modified: "2026-12-05T00:58:47Z"
+modified: "2026-12-10T05:53:06Z"
 published: "2026-11-20T14:34:36Z"
 references:
     - type: ADVISORY

@@ -328,6 +328,7 @@ affected:
         - 0.45.0-r9
         - 0.46.0-r0
         - 0.46.0-r1
+        - 0.46.0-r10
         - 0.46.0-r2
         - 0.46.0-r3
         - 0.46.0-r4
@@ -362,6 +363,7 @@ affected:
         - 0.45.0-r9
         - 0.46.0-r0
         - 0.46.0-r1
+        - 0.46.0-r10
         - 0.46.0-r2
         - 0.46.0-r3
         - 0.46.0-r4
@@ -450,6 +452,7 @@ affected:
         - 2.1.0-r4
         - 2.1.0-r5
         - 2.1.0-r6
+        - 2.1.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -778,6 +781,7 @@ affected:
         - 0.45.0-r9
         - 0.46.0-r0
         - 0.46.0-r1
+        - 0.46.0-r10
         - 0.46.0-r2
         - 0.46.0-r3
         - 0.46.0-r4
@@ -812,6 +816,7 @@ affected:
         - 0.45.0-r9
         - 0.46.0-r0
         - 0.46.0-r1
+        - 0.46.0-r10
         - 0.46.0-r2
         - 0.46.0-r3
         - 0.46.0-r4
@@ -908,6 +913,7 @@ affected:
         - 2.1.0-r4
         - 2.1.0-r5
         - 2.1.0-r6
+        - 2.1.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1403,6 +1409,7 @@ affected:
         - 0.45.0-9
         - 0.46.0-0
         - 0.46.0-1
+        - 0.46.0-10
         - 0.46.0-2
         - 0.46.0-3
         - 0.46.0-4
@@ -1437,6 +1444,7 @@ affected:
         - 0.45.0-9
         - 0.46.0-0
         - 0.46.0-1
+        - 0.46.0-10
         - 0.46.0-2
         - 0.46.0-3
         - 0.46.0-4
@@ -1712,6 +1720,7 @@ affected:
         - 2.1.0-4
         - 2.1.0-5
         - 2.1.0-6
+        - 2.1.0-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1864,7 +1873,7 @@ details: |-
 
 
 
-    `lib/utils.js`, applied in e83d321 on `main` and released as v6.16.0:
+    `lib/utils.js`, applied in e83d321 on `main` and released as v6.16.0, and backported to v6.15.5, v6.14.4, v6.13.5, v6.12.7, v6.11.5, v6.10.8, v6.9.10, v6.8.6, v6.7.6, v6.6.4, v6.5.6, v6.4.4, v6.3.6, and v6.2.7:
 
 
 
@@ -1892,11 +1901,15 @@ details: |-
 
 
 
-    `>=2.2.5 <6.16.0`, fixed in v6.16.0.
+    `>=2.2.5 <6.2.7 || >=6.3.0 <6.3.6 || >=6.4.0 <6.4.4 || >=6.5.0 <6.5.6 || >=6.6.0 <6.6.4 || >=6.7.0 <6.7.6 || >=6.8.0 <6.8.6 || >=6.9.0 <6.9.10 || >=6.10.0 <6.10.8 || >=6.11.0 <6.11.5 || >=6.12.0 <6.12.7 || >=6.13.0 <6.13.5 || >=6.14.0 <6.14.4 || >=6.15.0 <6.15.5`, fixed in v6.2.7, v6.3.6, v6.4.4, v6.5.6, v6.6.4, v6.7.6, v6.8.6, v6.9.10, v6.10.8, v6.11.5, v6.12.7, v6.13.5, v6.14.4, and v6.15.5. Release lines before 6.2 (including the 6.0 and 6.1 lines) have no fixed release.
 
 
 
-    The unguarded duck-type was introduced in 3768a75 and first shipped in v2.2.5 (September 2014). v2.2.4 and earlier used `Buffer.isBuffer` and are not affected. Every release from v2.2.5 through v6.15.3 contains the unguarded call.
+    v6.16.0 and later are not affected.
+
+
+
+    The unguarded duck-type was introduced in 3768a75 and first shipped in v2.2.5 (September 2014). v2.2.4 and earlier used `Buffer.isBuffer` and are not affected. Every release from v2.2.5 through v6.15.4 contains the unguarded call, except the fixed releases listed above.
 
 
 
@@ -1906,7 +1919,7 @@ details: |-
 
     An unauthenticated request can make any code path that re-serializes attacker-influenced data with `qs.stringify` (for example, rebuilding a query string from `req.query` for a redirect or an upstream request, or serializing a parsed JSON body) throw synchronously. In a typical Node.js HTTP framework the throw is caught by the framework error boundary and the affected request returns a 500; the process survives and other requests are unaffected. Where the call runs outside an error boundary, such as an `async` Express 4 handler (where the throw becomes an unhandled promise rejection) or a background job, the process exits, so the impact in that case depends on the application error handling rather than on qs.
 id: DHI-6cuw-is5c-j5q5-kdx3
-modified: "2026-12-10T00:21:57Z"
+modified: "2026-12-10T19:23:59Z"
 published: "2026-11-12T00:42:35Z"
 references:
     - type: ADVISORY

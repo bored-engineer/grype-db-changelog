@@ -168,6 +168,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -204,6 +205,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -240,6 +242,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -276,6 +279,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -444,6 +448,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -480,6 +485,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -516,6 +522,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -552,6 +559,7 @@ affected:
         - 0.166.0-r0
         - 0.166.0-r1
         - 0.166.0-r2
+        - 0.166.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -720,6 +728,7 @@ affected:
         - 0.166.0-0
         - 0.166.0-1
         - 0.166.0-2
+        - 0.166.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -756,6 +765,7 @@ affected:
         - 0.166.0-0
         - 0.166.0-1
         - 0.166.0-2
+        - 0.166.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -792,6 +802,7 @@ affected:
         - 0.166.0-0
         - 0.166.0-1
         - 0.166.0-2
+        - 0.166.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -828,9 +839,10 @@ affected:
         - 0.166.0-0
         - 0.166.0-1
         - 0.166.0-2
+        - 0.166.0-3
 details: 'iskorotkov/avro is a fast Go Avro codec. Prior to 2.33.0, several Avro decoder paths read attacker-controlled 64-bit values from the wire format and either narrowed them to platform-sized int before bounds-checking, or summed them with overflow-prone signed-int arithmetic. On 32-bit targets (GOARCH=386, arm, mips, wasm, etc.), the truncation paths can silently bypass byte-slice limits, select the wrong union branch, or hit the OCF negative-make panic via wrap. Three sub-issues are not 32-bit-specific: cumulative-size arithmetic overflow in arrayDecoder.Decode / mapDecoder.Decode / mapDecoderUnmarshaler.Decode (wraps at math.MaxInt64 on amd64 / arm64 and bypasses MaxSliceAllocSize / MaxMapAllocSize), math.MinInt negation in block-header handling, and make([]byte, size) with a negative size in OCF block reads — all three panic or bypass caps on any platform, giving an attacker a denial-of-service primitive there. This vulnerability is fixed in 2.33.0.'
 id: DHI-wmx5-ah4h-fqfv-tbag
-modified: "2026-12-09T04:55:11Z"
+modified: "2026-12-10T06:16:52Z"
 published: "2026-11-13T17:03:58Z"
 references:
     - type: ADVISORY
