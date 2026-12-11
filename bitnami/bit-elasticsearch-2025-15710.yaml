@@ -1,0 +1,47 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: elasticsearch
+        purl: pkg:bitnami/elasticsearch
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 8.17.7
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 8.18.2
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 9.0.2
+          events:
+            - introduced: 8.17.0
+            - fixed: 8.17.7
+            - introduced: 8.18.0
+            - fixed: 8.18.2
+            - introduced: 9.0.0
+            - fixed: 9.0.2
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N
+          type: CVSS_V3
+aliases:
+    - CVE-2025-15710
+database_specific:
+    cpes:
+        - cpe:2.3:a:elastic:elasticsearch:*:*:*:*:*:maven:*:*
+    severity: Medium
+details: An issue was discovered in Elasticsearch where a specially crafted machine learning model could read files accessible to the machine learning native inference process. An authenticated attacker with the manage_ml privilege could upload and deploy a malicious trained model and invoke inference to read files outside their authorized model access, potentially exposing sensitive information within the operating-system permissions of the inference process.
+id: BIT-elasticsearch-2025-15710
+modified: "2026-12-10T06:18:28.960Z"
+published: "2026-12-10T05:40:43.353Z"
+references:
+    - type: WEB
+      url: https://discuss.elastic.co/t/392135
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2025-15710
+schema_version: 1.6.2
+summary: Elasticsearch Arbitrary File Read via Malicious Machine Learning Model

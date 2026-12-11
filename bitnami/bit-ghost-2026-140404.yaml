@@ -1,0 +1,39 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: ghost
+        purl: pkg:bitnami/ghost
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 6.77.0
+          events:
+            - introduced: "0"
+            - fixed: 6.77.0
+          type: SEMVER
+      severity:
+        - score: CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+          type: CVSS_V4
+aliases:
+    - CVE-2026-140404
+database_specific:
+    cpes:
+        - cpe:2.3:a:ghost:ghost:*:*:*:*:*:node.js:*:*
+    severity: Medium
+details: Ghost before 6.77.0 contains a brute-force protection bypass vulnerability that allows unauthenticated visitors to guess private site access codes using forged session cookies. Attackers can quickly recover Ghost-generated access codes without rate limiting to read the private site content and its member comments.
+id: BIT-ghost-2026-140404
+modified: "2026-12-10T06:18:28.960Z"
+published: "2026-12-10T05:44:55.237Z"
+references:
+    - type: WEB
+      url: https://github.com/TryGhost/Ghost/security/advisories/GHSA-q58f-57cg-xfw5
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-140404
+    - type: WEB
+      url: https://www.vulncheck.com/advisories/ghost-before-6.77.0-private-site-access-code-brute-force-via-forged-cookies
+schema_version: 1.6.2
+summary: Ghost before 6.77.0 Private Site Access Code Brute Force via Forged Cookies

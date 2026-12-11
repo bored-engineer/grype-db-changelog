@@ -1,0 +1,47 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: elasticsearch
+        purl: pkg:bitnami/elasticsearch
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 8.19.22
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 9.4.8
+                    - date: "2026-12-10"
+                      kind: advisory
+                      version: 9.5.5
+          events:
+            - introduced: 8.0.0
+            - fixed: 8.19.22
+            - introduced: 9.4.0
+            - fixed: 9.4.8
+            - introduced: 9.5.0
+            - fixed: 9.5.5
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-119150
+database_specific:
+    cpes:
+        - cpe:2.3:a:elastic:elasticsearch:*:*:*:*:*:maven:*:*
+    severity: Medium
+details: An issue was discovered in Elasticsearch where a specially crafted search query can drive uncontrolled recursion in a specific internal component. An authenticated user with read access can submit a query that exhausts the available thread stack memory. This results in a fatal error that abruptly terminates the node process, leading to a denial of service.
+id: BIT-elasticsearch-2026-119150
+modified: "2026-12-10T06:18:28.960Z"
+published: "2026-12-10T05:41:09.811Z"
+references:
+    - type: WEB
+      url: https://discuss.elastic.co/t/392158
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-119150
+schema_version: 1.6.2
+summary: Uncontrolled Recursion in Elasticsearch Leading to Denial of Service
