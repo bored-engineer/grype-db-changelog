@@ -6,10 +6,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: go
         purl: pkg:apk/dhi/go
-      ranges:
-        - events:
-            - introduced: 1.26.4-r0
-          type: ECOSYSTEM
       versions:
         - 1.26.4-r0
         - 1.26.5-r0
@@ -17,10 +13,9 @@ affected:
         - 1.27.1-r0
         - 1.27.2-r0
         - 1.27.3-r0
-        - 1.27.4-r0
 details: Building a malicious package containing "//go:cgo_*" compiler directives could inject arbitrary flags into the external linker invocation on ELF platforms. The compiler and linker did not reject commas in "//go:cgo_import_dynamic", "//go:cgo_export_dynamic", "//go:cgo_export_static", "//go:cgo_import_static", and "//go:cgo_dynamic_linker" directives, and the linker passed the dynamic linker path using "-Wl,--dynamic-linker,<path>". Furthermore, the two-argument form of "//go:cgo_import_dynamic" (which is permitted in non-cgo Go source files) could overwrite the external symbol name of a symbol already marked for cgo export. A symbol name or dynamic linker path containing a comma or leading "@" could split "-Wl,--export-dynamic-symbol=" or "-Wl,--dynamic-linker," into arbitrary host linker flags or response file arguments. The compiler and linker now reject commas in "//go:cgo_*" symbol and dynamic linker directives, the linker passes "-Wl,--dynamic-linker=<path>", and "cgo_import_dynamic" no longer overwrites symbols exported via "cgo_export_dynamic" or "cgo_export_static".
 id: DHI-7hbm-bayu-72gs-5r6m
-modified: "2026-11-30T19:19:09Z"
+modified: "2026-12-11T02:28:11Z"
 published: "2026-11-18T19:52:05Z"
 references:
     - type: ADVISORY

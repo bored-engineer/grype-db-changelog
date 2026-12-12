@@ -13,6 +13,7 @@ affected:
       versions:
         - 4.10.2-r1
         - 4.10.2-r2
+        - 4.10.2-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -26,6 +27,7 @@ affected:
       versions:
         - 4.11.0-r0
         - 4.11.0-r1
+        - 4.11.0-r2
 details: |-
     ### Impact
     The BER/CER/DER decoders process OBJECT IDENTIFIER and RELATIVE-OID values in quadratic time relative to the number of arcs. A small crafted payload (tens of kilobytes) containing an OID with many arcs consumes seconds of CPU per decode() call, allowing denial of service in any application that decodes untrusted ASN.1 data (certificates, LDAP, SNMP, Kerberos, etc.). The corresponding encoders have the same quadratic behavior, reachable when an application re-encodes previously decoded attacker-supplied values.
@@ -41,7 +43,7 @@ details: |-
     ### Workarounds
     Limit the size of untrusted ASN.1 input before decoding.
 id: DHI-75ck-oahj-kh7k-oexq
-modified: "2026-11-30T22:54:17Z"
+modified: "2026-12-11T04:34:33Z"
 published: "2026-11-30T22:54:17Z"
 references:
     - type: ADVISORY

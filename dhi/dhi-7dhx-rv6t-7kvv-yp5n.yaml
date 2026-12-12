@@ -3,6 +3,23 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: apache2
+        purl: pkg:apk/dhi/apache2
+      ranges:
+        - events:
+            - introduced: 2.4.66-r0
+          type: ECOSYSTEM
+      versions:
+        - 2.4.66-r0
+        - 2.4.67-r0
+        - 2.4.68-r0
+        - 2.4.69-r0
+        - 2.4.71-r0
+        - 2.4.72-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: apache2
         purl: pkg:apk/dhi/apache2
@@ -16,6 +33,7 @@ affected:
         - 2.4.69-r0
         - 2.4.69-r1
         - 2.4.71-r1
+        - 2.4.72-r1
 details: |-
     Incomplete cleanup in mod_http2 in Apache HTTP Server 2.4.58 through 2.4.71 leaves a stale reference to an HTTP/2 stream reset by the client before request processing starts.
 
@@ -23,13 +41,19 @@ details: |-
 
     This issue affects Apache HTTP Server: from 2.4.58 through 2.4.71. GitHub releases of mod_http2 from  v2.0.25 through v2.0.42 are affected.
 id: DHI-7dhx-rv6t-7kvv-yp5n
-modified: "2026-12-10T23:46:03Z"
+modified: "2026-12-11T09:53:52Z"
 published: "2026-12-10T03:05:32Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-58577
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:113232
+    - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-58577
+    - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-113232.html
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:112930
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-58577
     - type: ADVISORY

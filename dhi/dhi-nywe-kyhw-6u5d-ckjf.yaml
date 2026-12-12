@@ -6,10 +6,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: go
         purl: pkg:apk/dhi/go
-      ranges:
-        - events:
-            - introduced: 1.26.4-r0
-          type: ECOSYSTEM
       versions:
         - 1.26.4-r0
         - 1.26.5-r0
@@ -17,10 +13,9 @@ affected:
         - 1.27.1-r0
         - 1.27.2-r0
         - 1.27.3-r0
-        - 1.27.4-r0
 details: Building a malicious package that uses cgo could bypass "#cgo LDFLAGS" validation and cause unexpected code execution at build time, or cause the go command to panic, via crafted quoting in "//go:cgo_ldflag" directives. When "cmd/cgo" generates "_cgo_gotypes.go", it quotes each "#cgo LDFLAGS" argument with strconv.Quote in a "//go:cgo_ldflag" directive, but "cmd/compile" and "cmd/go" parsed those directives by splitting on raw quote characters without handling backslash escapes or unquoting the string. This mismatch allowed disallowed linker flags or unvalidated linker search paths to be smuggled past the go command's flag checks and passed to the external linker. In addition, deduplicating LDFLAGS in the go command could panic with an out-of-bounds slice index when a prefix of the flag list matched near the end of the slice. "cmd/compile" and "cmd/go" now properly handle backslash-escaped quotes and unquote "//go:cgo_*" pragma strings with strconv.Unquote, and the slice bounds check in processCgoOutputs has been fixed.
 id: DHI-nywe-kyhw-6u5d-ckjf
-modified: "2026-11-30T19:19:09Z"
+modified: "2026-12-11T02:34:40Z"
 published: "2026-11-18T19:52:05Z"
 references:
     - type: ADVISORY

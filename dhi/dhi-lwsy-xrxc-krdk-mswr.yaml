@@ -1826,7 +1826,7 @@ affected:
         - 1.22.1-4
 details: "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\r\n\r\n### Preconditions\r\n\r\nThis applies if all of the following are true:\r\n\r\n1. Your application uses Check, BatchCheck, or ListObjects/StreamedListObjects with `--listObjects-pipeline-enabled=false` to enforce access, and\r\n2. The authorization model contains a relation that (directly or through other relations) uses `and`, `or` or `but not`, and\r\n3. One of the following occurs:\r\n    - A request reaches its server-side deadline (`--request-timeout`, or `--listObjects-deadline` for ListObjects) before evaluation finishes. That request could return an incorrect result.\r\n    - Check query caching is enabled (`--check-query-cache-enabled`) and a Check is cancelled before it finishes due to a client cancellation, a deadline, or OpenFGA cancelling a branch once another branch has settled the result. The check could cache an incorrect result that later requests reuse.\r\n\r\n### Fix\r\n\r\nUpgrade to OpenFGA v1.23.0 or greater.\r\n\r\n### Acknowledgements\r\n\r\nOpenFGA would like to thank @andrewloux for the discovery, responsible disclosure, and remediation."
 id: DHI-lwsy-xrxc-krdk-mswr
-modified: "2026-12-09T23:46:30Z"
+modified: "2026-12-11T16:58:26Z"
 published: "2026-12-01T06:02:03Z"
 references:
     - type: ADVISORY
@@ -1837,6 +1837,8 @@ references:
       url: https://github.com/openfga/openfga/security/advisories/GHSA-637h-v79h-mvqf
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-137181
+    - type: ADVISORY
+      url: https://pkg.go.dev/vuln/GO-2026-7047
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-lwsy-xrxc-krdk-mswr
     - type: FIX

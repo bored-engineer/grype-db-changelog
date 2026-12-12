@@ -22,13 +22,35 @@ affected:
         - 3.51.2
         - 3.51.2-r0
         - 3.53.4-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: sqlite3
+        purl: pkg:deb/dhi/sqlite3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.46.1-7+deb13u1+dhi0
+        - 3.46.1-7+deb13u1+dhi1
+        - 3.46.1-7+deb13u1+dhi2
+        - 3.46.1-7+deb13u1dhi0
+        - 3.46.1-7+deb13u2+dhi0
+        - 3.46.1-7+deb13u2+dhi1
+        - 3.46.1-7+deb13u2+dhi2
+        - 3.46.1-7+deb13u2+dhi3
+        - 3.46.1-7+deb13u2+dhi4
+        - 3.46.1-7+deb13u2+dhi5
+        - 3.46.1-7+deb13u2+dhi6
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.
 id: DHI-mpq4-4eox-7s2v-jt52
-modified: "2026-12-10T03:21:50Z"
+modified: "2026-12-11T17:23:53Z"
 published: "2026-11-19T22:00:30Z"
 references:
     - type: ADVISORY

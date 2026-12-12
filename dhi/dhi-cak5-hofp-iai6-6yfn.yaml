@@ -6,10 +6,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: go
         purl: pkg:apk/dhi/go
-      ranges:
-        - events:
-            - introduced: 1.26.4-r0
-          type: ECOSYSTEM
       versions:
         - 1.26.4-r0
         - 1.26.5-r0
@@ -17,10 +13,9 @@ affected:
         - 1.27.1-r0
         - 1.27.2-r0
         - 1.27.3-r0
-        - 1.27.4-r0
 details: Building a malicious package containing ".syso" files or cgo linker inputs could inject arbitrary linker flags or execute arbitrary code at link time. Linker input files—including ".syso" files, direct object or library inputs in "#cgo LDFLAGS", and libraries in "-L" directories—were passed to the external linker without validating their format or checking for embedded linker options. Across platforms, this allowed executing GNU ld implicit linker scripts disguised as libraries or ".syso" files (or loaded via "-l:<filename>" or "-l" containing path separators), injecting unallowlisted linker flags via PE/COFF ".drectve" sections on Windows or Mach-O "LC_LINKER_OPTION" load commands on Darwin, or invoking LTO plugins via GCC or LLVM LTO intermediate representation sections in ELF, PE/COFF, or Mach-O objects. The go command now verifies that ".syso" files, direct linker inputs, and libraries in "-L" directories are valid binary objects or archives that do not contain unallowlisted ".drectve" directives, "LC_LINKER_OPTION" load commands, or LTO IR sections, and disallows "-l:<filename>" and ":", "=", or path separators in "-l" flags.
 id: DHI-cak5-hofp-iai6-6yfn
-modified: "2026-11-30T19:19:09Z"
+modified: "2026-12-11T02:29:43Z"
 published: "2026-11-18T19:52:05Z"
 references:
     - type: ADVISORY

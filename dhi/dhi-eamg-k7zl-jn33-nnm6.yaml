@@ -20,9 +20,14 @@ affected:
         purl: pkg:deb/dhi/ros-lyrical
       ranges:
         - events:
-            - introduced: 20260807-5
+            - introduced: 20260807-0
           type: ECOSYSTEM
       versions:
+        - 20260807-0
+        - 20260807-1
+        - 20260807-2
+        - 20260807-3
+        - 20260807-4
         - 20260807-5
     - database_specific:
         owner_kind: HSP
@@ -32,16 +37,21 @@ affected:
         purl: pkg:deb/dhi/ros-lyrical-dev
       ranges:
         - events:
-            - introduced: 20260807-5
+            - introduced: 20260807-0
           type: ECOSYSTEM
       versions:
+        - 20260807-0
+        - 20260807-1
+        - 20260807-2
+        - 20260807-3
+        - 20260807-4
         - 20260807-5
 details: |-
     `PyString::from_object` took `&str` arguments and forwarded them directly to the Python C API without checking for terminating nul bytes. This could lead the Python interpreter to read beyond the end of the `&str` data and potentially leak contents of the out-of-bounds read (by raising a Python exception containing a copy of the data including the overflow).
 
     In PyO3 0.24.1 this function will now allocate a `CString` to guarantee a terminating nul bytes. PyO3 0.25 will likely offer an alternative API which takes `&CStr` arguments.
 id: DHI-eamg-k7zl-jn33-nnm6
-modified: "2026-12-10T23:22:19Z"
+modified: "2026-12-11T06:59:51Z"
 published: "2026-12-07T15:41:30Z"
 references:
     - type: ADVISORY

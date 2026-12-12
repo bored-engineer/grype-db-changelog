@@ -7,12 +7,18 @@ affected:
         name: dbus
         purl: pkg:apk/dhi/dbus
       ranges:
-        - events:
-            - introduced: 1.16.2-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-08"
+                      kind: advisory
+                      version: 1.16.2-r2
+          events:
+            - introduced: "0"
+            - fixed: 1.16.2-r2
           type: ECOSYSTEM
       versions:
         - 1.16.2-r1
-        - 1.16.2-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -20,31 +26,21 @@ affected:
         name: dbus
         purl: pkg:apk/dhi/dbus
       ranges:
-        - events:
-            - introduced: 1.16.2-r2
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-08"
+                      kind: advisory
+                      version: 1.16.2-r3
+          events:
+            - introduced: "0"
+            - fixed: 1.16.2-r3
           type: ECOSYSTEM
       versions:
         - 1.16.2-r2
-        - 1.16.2-r3
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: dbus
-        purl: pkg:deb/dhi/dbus
-      ranges:
-        - events:
-            - introduced: 1.16.2-2+deb13u0+dhi0
-          type: ECOSYSTEM
-      versions:
-        - 1.16.2-2+deb13u0+dhi0
-        - 1.16.2-2+deb13u0+dhi1
-        - 1.16.2-2+dhi0
-        - 1.16.6-0+deb13u1
-        - 1.16.6-0+deb13u1+dhi0
 details: A flaw was found in dbus-daemon. When a system service makes a method call on a D-Bus system bus implemented by dbus-daemon, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. Even if the service correctly ignores the forged reply, dbus-daemon may treat the expected reply as already received and fail to deliver the legitimate reply. This can lead to a denial of service as the service waits for a reply that never arrives, often until a timeout.
 id: DHI-o2d4-cme2-pbng-wpzp
-modified: "2026-12-10T20:01:15Z"
+modified: "2026-12-11T17:22:10Z"
 published: "2026-12-08T19:57:59Z"
 references:
     - type: ADVISORY

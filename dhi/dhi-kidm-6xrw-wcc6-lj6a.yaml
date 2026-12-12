@@ -7,8 +7,15 @@ affected:
         name: unbound
         purl: pkg:apk/dhi/unbound
       ranges:
-        - events:
-            - introduced: 1.25.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-09"
+                      kind: advisory
+                      version: 1.25.2-r7
+          events:
+            - introduced: "0"
+            - fixed: 1.25.2-r7
           type: ECOSYSTEM
       versions:
         - 1.25.1-r0
@@ -27,22 +34,33 @@ affected:
         purl: pkg:deb/dhi/unbound
       ranges:
         - events:
-            - introduced: 1.22.0-2+deb13u3+dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.22.0-2+deb13u3+dhi0
         - 1.22.0-2+deb13u3+dhi1
         - 1.26.1-0+deb13u1+dhi0
         - 1.26.2-0+deb13u1+dhi0
+        - 1.26.2-0+deb13u1+dhi1
 details: In NLnet Labs Unbound, 1.13.0 up to and including version 1.26.2, its TCP outbound path reuses one connection to send and read at the same time controlled by a state flag. When an in-progress query is freed, the write state on its connection is cleared so no later event touches the freed query.  When a response is read it frees the matched internal TCP structure (with the appropriate DNS ID) without clearing the write state of the connection. A malicious actor who controls the upstream server could win a race and reply with the sme ID before Unbound finishes writing the query, so the read path frees the query while the write state still points at it. When the connection later errors out, already freed memory is accessed leading to a crash and denial of service.
 id: DHI-kidm-6xrw-wcc6-lj6a
-modified: "2026-12-10T18:51:52Z"
+modified: "2026-12-11T12:23:51Z"
 published: "2026-12-09T20:47:49Z"
 references:
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-129515
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-129554
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-134909
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-134912
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-134909
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-134909
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3605.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-134909
     - type: ADVISORY

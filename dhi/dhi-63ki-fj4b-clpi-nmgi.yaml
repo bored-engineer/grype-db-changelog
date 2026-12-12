@@ -50,6 +50,7 @@ affected:
         - 1.15.0-r4
         - 1.15.0-r5
         - 1.15.0-r6
+        - 1.15.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -100,6 +101,7 @@ affected:
         - 1.15.0-r4
         - 1.15.0-r5
         - 1.15.0-r6
+        - 1.15.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -150,6 +152,7 @@ affected:
         - 1.15.0-r4
         - 1.15.0-r5
         - 1.15.0-r6
+        - 1.15.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -200,6 +203,7 @@ affected:
         - 1.15.0-r4
         - 1.15.0-r5
         - 1.15.0-r6
+        - 1.15.0-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -243,6 +247,7 @@ affected:
         - 1.15.0-4
         - 1.15.0-5
         - 1.15.0-6
+        - 1.15.0-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -286,6 +291,7 @@ affected:
         - 1.15.0-4
         - 1.15.0-5
         - 1.15.0-6
+        - 1.15.0-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -329,6 +335,7 @@ affected:
         - 1.15.0-4
         - 1.15.0-5
         - 1.15.0-6
+        - 1.15.0-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -372,6 +379,7 @@ affected:
         - 1.15.0-4
         - 1.15.0-5
         - 1.15.0-6
+        - 1.15.0-7
 details: |-
     CoreDNS is a DNS server written in Go. In versions prior to 1.14.3, the gRPC, QUIC, DoH, and DoH3 transport implementations incorrectly handle TSIG authentication. For gRPC and QUIC, the server checks whether the TSIG key name exists in the configuration but never calls dns.TsigVerify() to validate the HMAC. If the key name matches a configured key, the tsigStatus field remains nil and the tsig plugin treats the request as successfully authenticated regardless of the MAC value. For DoH and DoH3, the issue is more severe: the DoHWriter.TsigStatus() method unconditionally returns nil, and the server never inspects the TSIG record at all. Any request containing a TSIG record is treated as authenticated over DoH and DoH3, even if the key name is invalid and the MAC is arbitrary.
 
@@ -379,7 +387,7 @@ details: |-
 
     This issue has been fixed in version 1.14.3. As a workaround, disable gRPC, QUIC, DoH, and DoH3 listeners where TSIG authentication is required, or restrict network-level access to affected transport ports to trusted sources only.
 id: DHI-63ki-fj4b-clpi-nmgi
-modified: "2026-12-09T22:18:54Z"
+modified: "2026-12-11T06:52:16Z"
 published: "2026-11-12T03:28:18Z"
 references:
     - type: ADVISORY

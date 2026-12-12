@@ -4,6 +4,25 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.23
+        name: nodejs
+        purl: pkg:apk/dhi/nodejs
+      ranges:
+        - events:
+            - introduced: 24.13.0-r1
+          type: ECOSYSTEM
+      versions:
+        - 24.13.0-r1
+        - 24.14.1-r0
+        - 24.17.0-r0
+        - 24.18.1-r0
+        - 24.22.1-r0
+        - 24.22.1-r1
+        - 24.22.3-r0
+        - 24.24.0-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
         name: nodejs-26
         purl: pkg:apk/dhi/nodejs-26
       ranges:
@@ -52,6 +71,7 @@ affected:
         - 24.22.1-r0
         - 24.22.1-r1
         - 24.22.3-r0
+        - 24.24.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -148,6 +168,7 @@ affected:
         - 1.112.3-0
         - 1.112.3-1
         - 1.113.1-0
+        - 1.113.2-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -194,10 +215,10 @@ details: |-
     An authorization bypass in Node.js net lets clients from blocked addresses reach a TCP server whose blockList stops being enforced after the server is transferred to a Worker. A net.Server created with the blockList option rejects listed peers in onconnection() before a socket is created or the connection event is emitted, but when a listening server is transferred with worker.postMessage(..., [server]), Server.prototype[kTransfer] copies the other construction-time options without the block list, and the server rebuilt in the receiving Worker has none. Every connection is then accepted, including from addresses the application explicitly blocked, and reaches the application's connection handler without any error or warning. An application that relies on blockList to restrict which network peers can connect therefore silently fails open once it moves its listening server to a Worker. This vulnerability affects Node.js 26.x and 24.x.
 
     ---
-    - nodejs <unfixed> (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156921)
+    - nodejs 24.24.0+dfsg+~cs24.19.4-1 (bug https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156921)
     https://nodejs.org/en/blog/vulnerability/december-2026-security-releases#netserver-blocklist-silently-dropped-on-worker-transfer-leads-to-inbound-authorization-bypass-cve-2026-143949---medium
 id: DHI-okat-iny3-lztg-tl27
-modified: "2026-12-10T20:00:08Z"
+modified: "2026-12-11T17:23:04Z"
 published: "2026-12-10T18:13:18Z"
 references:
     - type: ADVISORY

@@ -7,17 +7,21 @@ affected:
         name: unbound
         purl: pkg:apk/dhi/unbound
       ranges:
-        - events:
-            - introduced: 1.24.2-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.25.2-r3
+          events:
+            - introduced: "0"
+            - fixed: 1.25.2-r3
           type: ECOSYSTEM
       versions:
         - 1.24.2-r0
         - 1.25.2-r0
         - 1.25.2-r1
         - 1.25.2-r2
-        - 1.25.2-r3
-        - 1.25.2-r4
-        - 1.25.2-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -25,8 +29,15 @@ affected:
         name: unbound
         purl: pkg:apk/dhi/unbound
       ranges:
-        - events:
-            - introduced: 1.25.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.25.2-r4
+          events:
+            - introduced: "0"
+            - fixed: 1.25.2-r4
           type: ECOSYSTEM
       versions:
         - 1.25.1-r0
@@ -34,9 +45,6 @@ affected:
         - 1.25.2-r1
         - 1.25.2-r2
         - 1.25.2-r3
-        - 1.25.2-r4
-        - 1.25.2-r5
-        - 1.25.2-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -44,17 +52,22 @@ affected:
         name: unbound
         purl: pkg:deb/dhi/unbound
       ranges:
-        - events:
-            - introduced: 1.22.0-2+deb13u3+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.26.1-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.26.1-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 1.22.0-2+deb13u3+dhi0
         - 1.22.0-2+deb13u3+dhi1
-        - 1.26.1-0+deb13u1+dhi0
-        - 1.26.2-0+deb13u1+dhi0
 details: In NLnetLabs Unbound up to and including 1.26.0, a degradation of service vulnerability is present in the TCP/DoT reading procedure where there is no limit on consecutive reads. A malicious actor that can stream and sustain a rate of distinct uncached names over the TCP/DoT connection, monopolizes a single worker's entire event loop for as long as its writes stay ahead of the drain.
 id: DHI-yizq-psp3-dy3p-atlz
-modified: "2026-12-08T23:07:12Z"
+modified: "2026-12-11T11:59:46Z"
 published: "2026-11-11T15:55:45Z"
 references:
     - type: ADVISORY
