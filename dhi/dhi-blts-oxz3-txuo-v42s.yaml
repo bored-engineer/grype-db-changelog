@@ -289,6 +289,7 @@ affected:
         - 18.11.15-10
         - 18.11.15-11
         - 18.11.15-12
+        - 18.11.15-13
         - 18.11.15-2
         - 18.11.15-3
         - 18.11.15-4
@@ -363,6 +364,7 @@ affected:
         - 19.6.3-0
         - 19.6.3-1
         - 19.6.3-2
+        - 19.6.3-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -416,6 +418,7 @@ affected:
         - 1.20.2-9
         - 1.20.3-0
         - 1.20.3-1
+        - 1.20.3-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -430,6 +433,7 @@ affected:
         - 1.29.10-0
         - 1.29.10-1
         - 1.29.10-10
+        - 1.29.10-11
         - 1.29.10-2
         - 1.29.10-3
         - 1.29.10-4
@@ -457,6 +461,7 @@ affected:
         - 1.29.10-0
         - 1.29.10-1
         - 1.29.10-10
+        - 1.29.10-11
         - 1.29.10-2
         - 1.29.10-3
         - 1.29.10-4
@@ -499,6 +504,7 @@ affected:
         - 1.30.8-9
         - 1.30.9-0
         - 1.30.9-1
+        - 1.30.9-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -528,6 +534,7 @@ affected:
         - 1.30.8-9
         - 1.30.9-0
         - 1.30.9-1
+        - 1.30.9-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -556,6 +563,7 @@ affected:
         - 1.31.4-9
         - 1.31.5-0
         - 1.31.5-1
+        - 1.31.5-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -584,6 +592,7 @@ affected:
         - 1.31.4-9
         - 1.31.5-0
         - 1.31.5-1
+        - 1.31.5-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -606,6 +615,7 @@ affected:
         - 1.32.0-8
         - 1.32.1-0
         - 1.32.1-1
+        - 1.32.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -628,6 +638,7 @@ affected:
         - 1.32.0-8
         - 1.32.1-0
         - 1.32.1-1
+        - 1.32.1-2
 details: |-
     It has been reported (by @lopopolo) that the `rand` library is [unsound](https://rust-lang.github.io/unsafe-code-guidelines/glossary.html#soundness-of-code--of-a-library) (i.e. that safe code using the public API can cause Undefined Behaviour) when all the following conditions are met:
 
@@ -639,7 +650,7 @@ details: |-
 
     `TryRng` (previously `RngCore`) methods for `ThreadRng` use `unsafe` code to cast `*mut BlockRng<ReseedingCore>` to `&mut BlockRng<ReseedingCore>`. When all the above conditions are met this results in an aliased mutable reference, violating the Stacked Borrows rules. Miri is able to detect this violation in sample code. Since construction of [aliased mutable references is Undefined Behaviour](https://doc.rust-lang.org/stable/nomicon/references.html), the behaviour of optimized builds is hard to predict.
 id: DHI-blts-oxz3-txuo-v42s
-modified: "2026-12-11T08:23:42Z"
+modified: "2026-12-12T18:25:16Z"
 published: "2026-11-11T23:08:47Z"
 references:
     - type: ADVISORY

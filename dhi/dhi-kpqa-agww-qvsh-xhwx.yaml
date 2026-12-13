@@ -232,6 +232,7 @@ affected:
         - 1.106.0-r0
         - 1.106.5-r0
         - 1.109.1-r0
+        - 1.109.2-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -508,6 +509,7 @@ affected:
         - 1.106.0-r0
         - 1.106.5-r0
         - 1.109.1-r0
+        - 1.109.2-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -1090,6 +1092,7 @@ affected:
         - 4.94.0-0
         - 4.95.0-0
         - 4.97.0-0
+        - 4.98.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1143,6 +1146,7 @@ affected:
         - 1.20.2-9
         - 1.20.3-0
         - 1.20.3-1
+        - 1.20.3-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -1174,6 +1178,7 @@ affected:
         - 1.106.0-0
         - 1.106.5-0
         - 1.109.1-0
+        - 1.109.2-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -1256,6 +1261,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -1301,6 +1307,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -1346,6 +1353,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -1391,6 +1399,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -1433,7 +1442,7 @@ affected:
         - 2.5.9-1
 details: undici is an HTTP client library for Node.js. In versions 7.0.0 through 7.30.0 and 8.0.0 through 8.12.1, when an originless Agent composes the redirect and cache interceptors in that order with a shared cache store, the cache builds its key from the original request URL before the redirect handler changes the origin, so a response produced after a cross-origin redirect is stored under the original key. An attacker who controls the target of a redirect from a trusted URL can have their response cached under that trusted URL and served to later callers, allowing persistent cache poisoning, and the same key confusion lets a private, non-stored redirect response to a user-specific resource be stored under the original URL and served to a later unauthenticated caller, disclosing private data. Applications are affected only when an originless Agent, a shared cache store, and the redirect-then-cache composition are all used. The issue is fixed in undici 7.30.1 and 8.12.2, which verify the producing origin still matches the cache key and preserve each redirect hop's cache-control policy before storing, and users should upgrade to one of those versions or later. As a workaround, compose the cache interceptor before the redirect interceptor, use per-origin dispatchers and cache stores, or disable shared caching on redirect-capable requests.
 id: DHI-kpqa-agww-qvsh-xhwx
-modified: "2026-12-11T23:26:00Z"
+modified: "2026-12-12T11:02:56Z"
 published: "2026-11-13T17:02:28Z"
 references:
     - type: ADVISORY

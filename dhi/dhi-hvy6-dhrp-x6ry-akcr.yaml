@@ -7,14 +7,20 @@ affected:
         name: mbedtls
         purl: pkg:apk/dhi/mbedtls
       ranges:
-        - events:
-            - introduced: 3.6.5-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 3.6.8-r0
+          events:
+            - introduced: "0"
+            - fixed: 3.6.8-r0
           type: ECOSYSTEM
       versions:
         - 3.6.5-r0
         - 3.6.6-r0
         - 3.6.7-r0
-        - 3.6.8-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -22,16 +28,37 @@ affected:
         name: mbedtls
         purl: pkg:apk/dhi/mbedtls
       ranges:
-        - events:
-            - introduced: 4.1.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 4.1.1-r0
+          events:
+            - introduced: "0"
+            - fixed: 4.1.1-r0
           type: ECOSYSTEM
       versions:
         - 4.1.0-r0
-        - 4.1.1-r0
-        - 4.1.2-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: mbedtls
+        purl: pkg:deb/dhi/mbedtls
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.6.5-0.1~deb13u1+dhi0
+        - 3.6.5-0.1~deb13u1+dhi1
+        - 3.6.6-0.1~deb13u1+dhi0
+        - 3.6.6-0.1~deb13u1+dhi1
+        - 3.6.6-0.1~deb13u1+dhi2
 details: In Mbed TLS 3.6.x before 3.6.7 and 4.1.x before 4.1.2, the TLS 1.3 client accepts HelloRetryRequest selecting an unadvertised group.
 id: DHI-hvy6-dhrp-x6ry-akcr
-modified: "2026-12-11T08:10:34Z"
+modified: "2026-12-12T05:17:44Z"
 published: "2026-11-11T19:23:58Z"
 references:
     - type: ADVISORY

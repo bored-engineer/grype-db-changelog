@@ -14,9 +14,11 @@ affected:
         - 2.12-9+deb13u4+dhi0
 details: A heap out-of-bounds write flaw was found in GRUB2's DNS response parser. In recv_hook() (grub-core/net/dns.c), the address array is allocated from the DNS answer count (ancount), but A/AAAA appends across CNAME-triggered reparses do not check that capacity. The power-of-two CNAME cycle detector can lag for non-power-of-two cycle periods, allowing naddresses to exceed ancount and write past the allocated heap buffer when GRUB performs DNS resolution during boot.
 id: DHI-nx2d-gvcw-vcjl-rjac
-modified: "2026-12-06T09:19:56Z"
+modified: "2026-12-12T02:47:00Z"
 published: "2026-12-04T22:00:01Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-92728
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-92728
     - type: ADVISORY
@@ -25,6 +27,8 @@ references:
       url: https://scout.docker.com/v/DHI-nx2d-gvcw-vcjl-rjac
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-92728
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-92728
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H

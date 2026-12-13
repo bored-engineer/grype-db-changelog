@@ -7,16 +7,22 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
 details: FFmpeg before commit 1c10bcc contains a heap buffer overflow in the RIST protocol reader (libavformat/librist.c). librist_read() ignored its size argument and copied the full received payload length into the caller-provided destination buffer, overflowing it when the payload exceeds the destination size. This is reachable via the async:rist:// URL scheme, where the async wrapper supplies a smaller buffer than the received payload. A remote RIST sender can trigger the overflow by sending a packet whose payload exceeds the caller buffer size.
 id: DHI-4x3n-pqci-pl4b-6va2
-modified: "2026-12-08T17:24:15Z"
+modified: "2026-12-12T15:30:30Z"
 published: "2026-12-05T17:17:26Z"
 references:
     - type: ADVISORY

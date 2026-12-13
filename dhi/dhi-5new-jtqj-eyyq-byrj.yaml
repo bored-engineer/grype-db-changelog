@@ -88,9 +88,37 @@ database_specific:
         - legacy_package_image_owner
 details: libexpat before commit 13c5f63 contains a heap buffer over-read vulnerability in xmlparse.c. XML_ParseBuffer advances the parse buffer end with parser->m_bufferEnd += len using a caller-supplied length that is not validated against the allocated buffer size, so repeated XML_ParseBuffer calls move m_bufferEnd past the end of the heap allocation and subsequent parsing reads out of bounds. Reaching this path requires a parse buffer to already be present; otherwise XML_ParseBuffer returns XML_ERROR_NO_BUFFER. A buffer is present after a prior call to XML_GetBuffer, either directly (the common case) or indirectly through a prior XML_Parse call that allocates the buffer internally. The over-read discloses adjacent heap memory to the calling application, recovering heap pointers, libc function pointers, and code pointers sufficient to defeat ASLR and build further exploitation primitives.
 id: DHI-5new-jtqj-eyyq-byrj
-modified: "2026-11-30T08:02:01Z"
+modified: "2026-12-12T03:47:24Z"
 published: "2026-11-21T07:03:45Z"
 references:
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102633
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-113351
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-115506
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-117610
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-118370
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-124317
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-128241
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-137992
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-139881
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-141595
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76641
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-76956
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-77214
+    - type: ADVISORY
+      url: http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-93990
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-77214
     - type: ADVISORY
@@ -103,6 +131,10 @@ references:
       url: https://access.redhat.com/errata/RHSA-2026:98478
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-77214
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2/ALAS-2026-4220.html
+    - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3614.html
     - type: ADVISORY
       url: https://errata.almalinux.org/8/ALSA-2026-102193.html
     - type: ADVISORY

@@ -28,13 +28,9 @@ affected:
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-details: |-
-    - qemu 1:11.0.2+ds-1
-    [trixie] - qemu 1:10.0.11+ds-0+deb13u1
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/92d7bb038e011e76b631a6213807469c6b5edd51 (v11.0.2)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/cb326591b3da050fa676cf06a6d5346a976d3844 (v11.0.2)
+details: A stack buffer overflow was found in QEMU's libvhost-user and libvduse libraries. When an indirect descriptor table crosses a memory region boundary, pointer arithmetic uses a byte count on a struct pointer, causing writes beyond the stack buffer. A malicious guest can exploit this to crash the vhost-user backend process or potentially execute code.
 id: DHI-gncc-ygbb-vo2n-ovdd
-modified: "2026-12-11T07:43:39Z"
+modified: "2026-12-12T12:47:38Z"
 published: "2026-11-12T02:28:09Z"
 references:
     - type: ADVISORY
@@ -44,12 +40,17 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-500220.html
     - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-6425
+    - type: ADVISORY
       url: https://scout.docker.com/v/DHI-gncc-ygbb-vo2n-ovdd
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-6425
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-6425
 schema_version: 1.8.0
-summary: '- qemu 1:11.0.2+ds-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A stack buffer overflow was found in QEMU's libvhost-user and libvduse libraries. When an indirect descriptor table…
 upstream:
     - CVE-2026-6425

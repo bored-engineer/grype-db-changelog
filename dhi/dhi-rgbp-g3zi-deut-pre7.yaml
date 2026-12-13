@@ -158,8 +158,15 @@ affected:
         name: nginx-stable
         purl: pkg:apk/dhi/nginx-stable
       ranges:
-        - events:
-            - introduced: 1.28.3-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.30.6-r4
+          events:
+            - introduced: "0"
+            - fixed: 1.30.6-r4
           type: ECOSYSTEM
       versions:
         - 1.28.3-r0
@@ -171,12 +178,6 @@ affected:
         - 1.30.4-r5
         - 1.30.4-r6
         - 1.30.5-r4
-        - 1.30.6-r4
-        - 1.30.6-r5
-        - 1.30.7-r5
-        - 1.30.7-r6
-        - 1.30.8-r0
-        - 1.30.9-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -203,7 +204,7 @@ affected:
         - 1.26.3-3+deb13u9+dhi1
 details: "Description\nWhen NGINX Plus or NGINX Open Source is configured with ssl_session_cache \n\nshared:name:size\n\nwithout an explicit ssl_session_ticket_key file directives to automatically rotate SSL session ticket keys, a remote unauthenticated attacker is able to forge client SSL sessions \n\nin a non-deterministic manner that is beyond the attacker's control. An attacker could leverage this vulnerability to bypass verification of client certificates.\n\nImpact\n\n\nThis vulnerability can lead to the exposure of resources or functionality to unintended actors, possibly providing attackers with access to sensitive information. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated."
 id: DHI-rgbp-g3zi-deut-pre7
-modified: "2026-12-10T08:52:34Z"
+modified: "2026-12-12T15:22:53Z"
 published: "2026-11-11T18:21:55Z"
 references:
     - type: ADVISORY

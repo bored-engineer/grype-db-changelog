@@ -7,8 +7,15 @@ affected:
         name: expat
         purl: pkg:deb/dhi/expat
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-27"
+                      kind: advisory
+                      version: 2.9.0-1~deb13u1+dhi5
+          events:
             - introduced: "0"
+            - fixed: 2.9.0-1~deb13u1+dhi5
           type: ECOSYSTEM
       versions:
         - 2.7.1-2+dhi1
@@ -30,14 +37,13 @@ affected:
         - 2.9.0-1~deb13u1+dhi2
         - 2.9.0-1~deb13u1+dhi3
         - 2.9.0-1~deb13u1+dhi4
-        - 2.9.0-1~deb13u1+dhi5
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: 'libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declarations in an internal DTD subset to cause quadratic CPU consumption in storeAtts() during parsing.'
 id: DHI-ynin-dcbp-wo6z-uoou
-modified: "2026-12-10T23:04:15Z"
+modified: "2026-12-12T15:31:02Z"
 published: "2026-11-27T22:45:00Z"
 references:
     - type: ADVISORY

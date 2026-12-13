@@ -1,22 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: ffmpeg
-        purl: pkg:deb/dhi/ffmpeg
-      ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
-          type: ECOSYSTEM
-      versions:
-        - 7:7.1.5-0+deb13u1+dhi0
-        - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
 details: FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in the PSD decoder in libavcodec/psd.c that allows attackers to corrupt heap memory on 32-bit builds by supplying a crafted PSD image. Attackers can choose dimensions and channel counts whose product exceeds 4 GB, truncating the av_malloc allocation size so decode_rle() writes attacker-controlled data past the buffer, causing crashes or possible code execution.
 id: DHI-6ufj-u7c7-jtpy-q6t7
-modified: "2026-12-08T17:35:41Z"
+modified: "2026-12-12T13:26:11Z"
 published: "2026-12-05T16:56:52Z"
 references:
     - type: ADVISORY
@@ -48,3 +33,4 @@ severity:
 summary: FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in the PSD decoder in libavcodec/psd.c that allows…
 upstream:
     - CVE-2026-125213
+withdrawn: "2026-12-12T13:26:11Z"

@@ -3,6 +3,19 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: samba
+        purl: pkg:apk/dhi/samba
+      ranges:
+        - events:
+            - introduced: 4.23.8-r0
+          type: ECOSYSTEM
+      versions:
+        - 4.23.8-r0
+        - 4.23.8-r1
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: samba
         purl: pkg:deb/dhi/samba
@@ -14,18 +27,29 @@ affected:
         - 2:4.22.11+dfsg-0+deb13u1+dhi0
         - 2:4.22.11+dfsg-0+deb13u1+dhi1
         - 2:4.22.11+dfsg-0+deb13u2+dhi0
-details: |-
-    - samba 2:4.25.3+dfsg-1
-    https://www.samba.org/samba/security/CVE-2026-126983.html
+details: A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of SMB3 signing in the **Samba** package. AES-128-GMAC builds its signature nonce from the SMB message id. Those ids are unique on one connection and start again when the session is bound to another connection, while the binding exchange stays on the existing session's signing key. The server also signs the error reply to a session-setup request that carries an invalid signature, using the signing key of the session named in the request and the message id from that request. A network attacker or user who can intercept the traffic can collect two signatures under the same key and nonce, then forge signed requests and responses for that session. The attacker can read the files available to that user, which discloses those files, and can change them.
 id: DHI-ckao-hy6v-vlkx-mlky
-modified: "2026-12-11T04:36:28Z"
+modified: "2026-12-12T02:53:02Z"
 published: "2026-12-10T21:20:28Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-126983
+    - type: ADVISORY
+      url: https://access.redhat.com/security/cve/CVE-2026-126983
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-126983
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-ckao-hy6v-vlkx-mlky
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-126983
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-126983
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-126983
 schema_version: 1.8.0
-summary: '- samba 2:4.25.3+dfsg-1'
+severity:
+    - score: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N
+      type: CVSS_V3
+summary: A **nonce reuse** flaw has been found in the smb2_signing_calc_signature() function in libcli/smb/smb2_signing.c of…
 upstream:
     - CVE-2026-126983

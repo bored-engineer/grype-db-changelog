@@ -42,6 +42,7 @@ affected:
         - 17.7.34-12
         - 17.7.34-13
         - 17.7.34-14
+        - 17.7.34-15
         - 17.7.34-2
         - 17.7.34-3
         - 17.7.34-4
@@ -92,6 +93,7 @@ affected:
         - 17.7.34-12
         - 17.7.34-13
         - 17.7.34-14
+        - 17.7.34-15
         - 17.7.34-2
         - 17.7.34-3
         - 17.7.34-4
@@ -142,6 +144,7 @@ affected:
         - 17.7.34-12
         - 17.7.34-13
         - 17.7.34-14
+        - 17.7.34-15
         - 17.7.34-2
         - 17.7.34-3
         - 17.7.34-4
@@ -192,6 +195,7 @@ affected:
         - 17.7.34-12
         - 17.7.34-13
         - 17.7.34-14
+        - 17.7.34-15
         - 17.7.34-2
         - 17.7.34-3
         - 17.7.34-4
@@ -237,6 +241,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -282,6 +287,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -327,6 +333,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -372,6 +379,7 @@ affected:
         - 18.11.10-14
         - 18.11.10-15
         - 18.11.10-16
+        - 18.11.10-17
         - 18.11.10-2
         - 18.11.10-3
         - 18.11.10-4
@@ -382,7 +390,7 @@ affected:
         - 18.11.10-9
 details: gosaml2 is a Pure Go implementation of SAML 2.0. Prior to 0.12.0, ValidateEncodedResponse() calls decryptAssertions() on an EncryptedAssertion before signature or content validation completes, and EncryptedAssertion.DecryptBytes() in types/encrypted_assertion.go slices decoded ciphertext without first validating the required nonce or initialization-vector length. A CipherValue shorter than the 12-byte AES-GCM nonce causes a slice-bounds panic, and an empty AES-CBC CipherValue passes the modulo block-size check before causing a slice-bounds panic at the 16-byte initialization-vector split. An attacker needs only the service provider's public certificate to wrap a symmetric key, and no valid identity-provider signature or relationship is required. The unrecovered panic can terminate the request goroutine or the service process. This issue is fixed in version 0.12.0.
 id: DHI-cku3-r4fa-5alk-rsz2
-modified: "2026-12-10T09:55:09Z"
+modified: "2026-12-12T11:13:46Z"
 published: "2026-11-20T00:26:33Z"
 references:
     - type: ADVISORY
@@ -391,6 +399,8 @@ references:
       url: https://github.com/russellhaering/gosaml2/security/advisories/GHSA-5hj8-q7fv-qrj6
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-128073
+    - type: ADVISORY
+      url: https://pkg.go.dev/vuln/GO-2026-6818
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-cku3-r4fa-5alk-rsz2
     - type: FIX

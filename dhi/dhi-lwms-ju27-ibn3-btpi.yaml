@@ -745,6 +745,7 @@ affected:
         - 4.9.0-0
         - 4.90.0-0
         - 4.95.0-0
+        - 4.98.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -815,6 +816,7 @@ affected:
         - 4.94.0-0
         - 4.95.0-0
         - 4.97.0-0
+        - 4.98.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1068,7 +1070,7 @@ affected:
         - 1.0.0-7
 details: The Model Context Protocol TypeScript SDK provides TypeScript client and server implementations of the Model Context Protocol. Prior to 1.32.0 in @modelcontextprotocol/sdk and from 2.0.0 until 2.3.0 in @modelcontextprotocol/client, the HTTP client transports and OAuth client requests followed redirects to a different origin while retaining custom request headers and, for HTTP 307 or 308 responses, request bodies. The affected surfaces are StreamableHTTPClientTransport, SSEClientTransport, and OAuth client functions such as auth(). The trigger is an HTTP redirect to another origin. Custom headers and mcp-session-id can be re-sent to the redirected origin. HTTP 307 and 308 redirects can also re-send the request body. OAuth request bodies can contain refresh_token and client_secret values. Current runtimes already strip the Authorization header across origins. stdio clients do not use the affected HTTP path. A malicious or compromised MCP or authorization server could therefore receive API keys, session identifiers, OAuth refresh tokens, or OAuth client secrets. Restoring unrestricted redirect following after upgrading restores the exposure. This issue is fixed in @modelcontextprotocol/sdk 1.32.0 and @modelcontextprotocol/client 2.3.0.
 id: DHI-lwms-ju27-ibn3-btpi
-modified: "2026-12-11T20:33:32Z"
+modified: "2026-12-12T11:26:13Z"
 published: "2026-11-12T05:03:11Z"
 references:
     - type: ADVISORY

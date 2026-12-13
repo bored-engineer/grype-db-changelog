@@ -158,8 +158,15 @@ affected:
         name: nginx-stable
         purl: pkg:apk/dhi/nginx-stable
       ranges:
-        - events:
-            - introduced: 1.28.3-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.30.4-r2
+          events:
+            - introduced: "0"
+            - fixed: 1.30.4-r2
           type: ECOSYSTEM
       versions:
         - 1.28.3-r0
@@ -167,16 +174,6 @@ affected:
         - 1.30.3-r1
         - 1.30.3-r2
         - 1.30.3-r3
-        - 1.30.4-r2
-        - 1.30.4-r5
-        - 1.30.4-r6
-        - 1.30.5-r4
-        - 1.30.6-r4
-        - 1.30.6-r5
-        - 1.30.7-r5
-        - 1.30.7-r6
-        - 1.30.8-r0
-        - 1.30.9-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -209,7 +206,7 @@ details: |-
 
     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.
 id: DHI-wqwm-pb5y-3ral-nhce
-modified: "2026-12-10T08:53:38Z"
+modified: "2026-12-12T15:20:15Z"
 published: "2026-11-11T16:35:44Z"
 references:
     - type: ADVISORY
