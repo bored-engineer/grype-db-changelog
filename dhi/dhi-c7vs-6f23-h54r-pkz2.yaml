@@ -28,21 +28,15 @@ affected:
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-database_specific:
-    severity: LOW
-details: |-
-    - qemu 1:11.0.0+ds-2
-    [trixie] - qemu 1:10.0.10+ds-0+deb13u1
-    [bookworm] - qemu <not-affected> (Vulnerable code not present)
-    [bullseye] - qemu <not-affected> (Vulnerable code not present)
-    Introduced with: https://gitlab.com/qemu-project/qemu/-/commit/7c092f17cceef10258ed23006b40e19b14996471 (v9.2.0-rc0)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/30fad722ce68316d22b926ba0e6017f0440465df (v11.1.0-rc0)
+details: A use-after-free vulnerability was found in QEMU's virtio-gpu virgl device. When a guest submits a duplicate resource_id in a create blob command, the g_autofree mechanism frees an existing resource still linked in the resource list, leading to use-after-free on subsequent lookups.
 id: DHI-c7vs-6f23-h54r-pkz2
-modified: "2026-12-08T22:54:26Z"
+modified: "2026-12-13T05:22:56Z"
 published: "2026-11-12T02:28:09Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-6502
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-6502
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-c7vs-6f23-h54r-pkz2
     - type: ADVISORY
@@ -50,6 +44,9 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-6502
 schema_version: 1.8.0
-summary: '- qemu 1:11.0.0+ds-2'
+severity:
+    - score: CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A use-after-free vulnerability was found in QEMU's virtio-gpu virgl device. When a guest submits a duplicate…
 upstream:
     - CVE-2026-6502

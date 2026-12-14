@@ -1,0 +1,34 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: ffmpeg
+        purl: pkg:deb/dhi/ffmpeg
+      ranges:
+        - events:
+            - introduced: 7:7.1.5-0+deb13u1+dhi0
+          type: ECOSYSTEM
+      versions:
+        - 7:7.1.5-0+deb13u1+dhi0
+        - 7:7.1.5-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi0
+details: FFmpeg through 9.1 contains an access of uninitialized pointer vulnerability in load_mask() in libavfilter/vf_removelogo.c that frees gray_data[0] on the error path even when the conversion to gray failed before writing it. Attackers who can supply the mask image, for example a format the scaler rejects, can make the filter free an uninitialized stack pointer, crashing the process or possibly corrupting the heap.
+id: DHI-wcae-z4bv-og4n-7ods
+modified: "2026-12-13T22:34:20Z"
+published: "2026-12-13T22:34:20Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-151035
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-wcae-z4bv-og4n-7ods
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-151035
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: FFmpeg through 9.1 contains an access of uninitialized pointer vulnerability in load_mask() in…
+upstream:
+    - CVE-2026-151035

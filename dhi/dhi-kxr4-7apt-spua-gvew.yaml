@@ -1,0 +1,34 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: ffmpeg
+        purl: pkg:deb/dhi/ffmpeg
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 7:7.1.5-0+deb13u1+dhi0
+        - 7:7.1.5-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi0
+details: FFmpeg through 9.1 contains an out-of-bounds read vulnerability in config_input() in libavfilter/vf_vaguedenoiser.c that lets the number of transform steps become negative for planes 2 pixels or smaller. In builds configured with --enable-gpl, attackers can supply tiny video to the vaguedenoiser filter to make it run about 2^32 transform iterations per plane and read out of bounds, exhausting CPU or crashing the process.
+id: DHI-kxr4-7apt-spua-gvew
+modified: "2026-12-13T23:58:31Z"
+published: "2026-12-13T22:34:20Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-151028
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-kxr4-7apt-spua-gvew
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-151028
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: FFmpeg through 9.1 contains an out-of-bounds read vulnerability in config_input() in libavfilter/vf_vaguedenoiser.c…
+upstream:
+    - CVE-2026-151028

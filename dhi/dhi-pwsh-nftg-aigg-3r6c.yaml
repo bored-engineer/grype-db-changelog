@@ -7,12 +7,18 @@ affected:
         name: cjson
         purl: pkg:apk/dhi/cjson
       ranges:
-        - events:
-            - introduced: 1.7.19-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.7.19-r2
+          events:
+            - introduced: "0"
+            - fixed: 1.7.19-r2
           type: ECOSYSTEM
       versions:
         - 1.7.19-r1
-        - 1.7.19-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -20,15 +26,41 @@ affected:
         name: cjson
         purl: pkg:apk/dhi/cjson
       ranges:
-        - events:
-            - introduced: 1.7.19-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.7.19-r2
+          events:
+            - introduced: "0"
+            - fixed: 1.7.19-r2
           type: ECOSYSTEM
       versions:
         - 1.7.19-r1
-        - 1.7.19-r2
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: cjson
+        purl: pkg:deb/dhi/cjson
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.7.18-3.1+deb13u1+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 1.7.18-3.1+deb13u1+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 1.7.18-3.1+deb13u1+dhi0
+        - 1.7.18-3.1+deb13u1+dhi1
 details: cJSON through 1.7.19 contains an inefficient algorithmic complexity flaw in cJSON_Compare(). When comparing objects, the function recurses into each shared subtree twice, once in each direction, with no depth guard, making the running time exponential in nesting depth. A small, deeply nested document of a few hundred bytes (depth around 40) compared for equality consumes hours of CPU, and the cost roughly doubles with each additional level of nesting. An application that calls cJSON_Compare() on attacker-influenced JSON that is structurally equal to a reference document is exposed to a denial-of-service condition.
 id: DHI-pwsh-nftg-aigg-3r6c
-modified: "2026-12-11T08:10:34Z"
+modified: "2026-12-13T05:03:13Z"
 published: "2026-11-11T16:05:21Z"
 references:
     - type: ADVISORY

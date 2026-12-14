@@ -7,18 +7,21 @@ affected:
         name: cpio
         purl: pkg:deb/dhi/cpio
       ranges:
-        - events:
-            - introduced: 2.15+dfsg-2+deb13u0+dhi1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 2.15+dfsg-2+deb13u0+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 2.15+dfsg-2+deb13u0+dhi2
           type: ECOSYSTEM
       versions:
         - 2.15+dfsg-2+deb13u0+dhi1
-        - 2.15+dfsg-2+deb13u0+dhi2
-        - 2.15+dfsg-2+deb13u0+dhi3
-        - 2.15+dfsg-2+dhi0
-        - 2.15+dfsg-2+dhi1
 details: A flaw was found in cpio. A local user can cause a Denial of Service (DoS) by triggering a stack-based buffer overflow when creating archives in tar or ustar formats. When archiving files owned by users or groups with names exceeding 32 characters, cpio copies these names into fixed-size memory without verifying their length. This unbounded copy corrupts stack memory and causes the application to crash.
 id: DHI-34u3-kbve-2jil-2nd4
-modified: "2026-12-10T08:23:23Z"
+modified: "2026-12-13T05:11:14Z"
 published: "2026-11-18T20:42:12Z"
 references:
     - type: ADVISORY

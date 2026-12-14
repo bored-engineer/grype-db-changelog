@@ -2427,23 +2427,24 @@ affected:
         name: actions-runner
         purl: pkg:deb/dhi/actions-runner
       ranges:
-        - events:
-            - introduced: 2.336.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 2.336.0-0
+          events:
+            - introduced: "0"
+            - fixed: 2.336.0-0
+            - introduced: 2.338.2-2
           type: ECOSYSTEM
       versions:
-        - 2.336.0-0
-        - 2.336.0-1
-        - 2.337.0-0
-        - 2.337.0-1
-        - 2.338.0-0
-        - 2.338.1-0
-        - 2.338.2-0
-        - 2.338.2-1
         - 2.338.2-2
         - 2.338.2-3
         - 2.338.2-4
         - 2.338.2-5
         - 2.338.2-6
+        - 2.338.2-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -2451,8 +2452,15 @@ affected:
         name: apigee-microgateway
         purl: pkg:deb/dhi/apigee-microgateway
       ranges:
-        - events:
-            - introduced: 3.3.11-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 3.3.13-0
+          events:
+            - introduced: "0"
+            - fixed: 3.3.13-0
           type: ECOSYSTEM
       versions:
         - 3.3.11-0
@@ -2469,10 +2477,6 @@ affected:
         - 3.3.12-0
         - 3.3.12-1
         - 3.3.12-2
-        - 3.3.13-0
-        - 3.3.13-1
-        - 3.3.13-2
-        - 3.3.13-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -3204,6 +3208,7 @@ affected:
         - 1.113.1-0
         - 1.113.2-0
         - 1.113.3-0
+        - 1.113.4-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -4221,7 +4226,7 @@ database_specific:
         - legacy_package_image_owner
 details: Glob matches files using patterns the shell uses. Prior to 14.0.6, the glob ignore option composes absolute ignore patterns by inserting an escaped root/cwd path into a new glob string in src/ignore.ts, but the escape operation does not preserve braces as literal characters. When an affected application uses an absolute ignore rule and processes a brace-containing root/cwd path, the path is brace-expanded during re-parsing, the ignore matcher no longer matches the real literal path, and files intended to be excluded can be returned to the caller. This issue is fixed in version 14.0.6.
 id: DHI-kkti-776t-teda-nes3
-modified: "2026-12-12T15:59:39Z"
+modified: "2026-12-13T11:30:54Z"
 published: "2026-12-05T20:09:57Z"
 references:
     - type: ADVISORY

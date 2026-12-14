@@ -1,7 +1,28 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: cjson
+        purl: pkg:deb/dhi/cjson
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.7.18-3.1+deb13u1+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 1.7.18-3.1+deb13u1+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 1.7.18-3.1+deb13u1+dhi0
+        - 1.7.18-3.1+deb13u1+dhi1
 details: A vulnerability was found in DaveGamble cJSON up to 1.7.19. The affected element is the function cJSONUtils_MergePatch of the file cJSON_Utils.c. The manipulation results in use after free. The attack may be launched remotely. The exploit has been made public and could be used. The pull request to fix this issue awaits acceptance.
 id: DHI-anzv-cvvf-47as-wi3a
-modified: "2026-11-29T17:22:44Z"
+modified: "2026-12-13T05:03:17Z"
 published: "2026-11-11T16:05:21Z"
 references:
     - type: ADVISORY
@@ -41,4 +62,3 @@ severity:
 summary: A vulnerability was found in DaveGamble cJSON up to 1.7.19. The affected element is the function cJSONUtils_MergePatch…
 upstream:
     - CVE-2026-87933
-withdrawn: "2026-11-29T17:22:44Z"
