@@ -224,6 +224,7 @@ affected:
       versions:
         - 25.6.3-r0
         - 25.6.3-r1
+        - 25.6.3-r10
         - 25.6.3-r2
         - 25.6.3-r3
         - 25.6.3-r4
@@ -419,6 +420,7 @@ affected:
         - 3.4.0-7
         - 3.4.0-8
         - 3.4.0-9
+        - 3.4.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -437,6 +439,7 @@ affected:
         - 25.6.3-12
         - 25.6.3-13
         - 25.6.3-14
+        - 25.6.3-15
         - 25.6.3-2
         - 25.6.3-3
         - 25.6.3-4
@@ -555,6 +558,7 @@ affected:
         - 1.9.0.4-16
         - 1.9.0.4-17
         - 1.9.0.4-18
+        - 1.9.0.5-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -613,6 +617,7 @@ affected:
         - 0.32.0-0
         - 0.32.0-1
         - 0.32.0-2
+        - 0.32.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -845,6 +850,7 @@ affected:
         - 1.104.9-15
         - 1.104.9-16
         - 1.104.9-17
+        - 1.104.9-18
         - 1.104.9-2
         - 1.104.9-3
         - 1.104.9-4
@@ -979,6 +985,7 @@ affected:
         - 1.108.30-0
         - 1.108.30-1
         - 1.108.31-0
+        - 1.108.31-1
         - 1.108.4-0
         - 1.108.5-0
         - 1.108.5-1
@@ -1011,6 +1018,7 @@ affected:
         - 1.109.4-1
         - 1.109.5-0
         - 1.109.5-1
+        - 1.109.5-10
         - 1.109.5-2
         - 1.109.5-3
         - 1.109.5-4
@@ -1038,6 +1046,7 @@ affected:
         - 1.110.3-1
         - 1.110.4-0
         - 1.110.4-1
+        - 1.110.4-10
         - 1.110.4-2
         - 1.110.4-3
         - 1.110.4-4
@@ -1461,7 +1470,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. From 3.13.2 until 4.2.12, on Unix, FileLock locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as /tmp that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock. oss-security-shopify reported this through private vulnerability reporting as GHSA-386w-3w6q-9c53, received on 17 November 2026. The affected native Unix lock is UnixFileLock, which FileLock selects where fcntl is available. Two cooperating processes run the protected section at the same time, so whatever the application guards with the lock can be written twice or left inconsistent. The attacker gains no access to that resource and no code execution. What the overlap costs depends on the application and is not established here. This issue is fixed in version 4.2.12.
 id: DHI-kn4f-gh4r-i4p7-kogz
-modified: "2026-12-13T07:46:34Z"
+modified: "2026-12-15T00:13:11Z"
 published: "2026-12-05T20:10:55Z"
 references:
     - type: ADVISORY

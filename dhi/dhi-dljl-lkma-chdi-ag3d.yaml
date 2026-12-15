@@ -1,0 +1,47 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: perl-yaml-tiny
+        purl: pkg:apk/dhi/perl-yaml-tiny
+      ranges:
+        - events:
+            - introduced: 1.76-r0
+          type: ECOSYSTEM
+      versions:
+        - 1.76-r0
+details: |-
+    YAML::Tiny versions before 1.77 for Perl take quadratic time to load a value containing a long run of whitespace.
+
+    YAML::Tiny reads and writes YAML files with as little code as possible.
+
+    Trailing whitespace is stripped from each scalar value with s/\s*\z//. Because \s* can match the empty string, the match is attempted at every offset, and inside a run of whitespace followed by another character each attempt scans the rest of the run before failing. The time grows with the square of the run's length.
+
+    An attacker who can supply a YAML document can exhaust CPU with a single long line.
+id: DHI-dljl-lkma-chdi-ag3d
+modified: "2026-12-14T10:09:14Z"
+published: "2026-12-14T10:09:14Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-147192
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-147192
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-dljl-lkma-chdi-ag3d
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-147192
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-147192
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-147192
+    - type: FIX
+      url: https://github.com/Perl-Toolchain-Gang/YAML-Tiny/commit/625bd31b27159f9b56eaf4d106ec47f6ea76b128.patch
+schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
+summary: YAML::Tiny versions before 1.77 for Perl take quadratic time to load a value containing a long run of whitespace.
+upstream:
+    - CVE-2026-147192

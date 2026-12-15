@@ -1,0 +1,34 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: game-music-emu
+        purl: pkg:deb/dhi/game-music-emu
+      ranges:
+        - events:
+            - introduced: 0.6.3-7+deb13u0+dhi0
+          type: ECOSYSTEM
+      versions:
+        - 0.6.3-7+deb13u0+dhi0
+        - 0.6.3-7+deb13u0+dhi1
+        - 0.6.3-7+dhi0
+details: Game Music Emu (libgme) before 0.6.6 contains an out-of-bounds write vulnerability because Ay_Emu::apu_addr is never initialized before AY data port writes. Attackers can supply a crafted AY file that writes the data port first, making Ay_Apu::write_data_() corrupt heap memory and crash applications.
+id: DHI-tynp-z5qq-con3-53yu
+modified: "2026-12-14T22:38:28Z"
+published: "2026-12-14T22:38:28Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-151648
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-tynp-z5qq-con3-53yu
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-151648
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: Game Music Emu (libgme) before 0.6.6 contains an out-of-bounds write vulnerability because Ay_Emu::apu_addr is never…
+upstream:
+    - CVE-2026-151648

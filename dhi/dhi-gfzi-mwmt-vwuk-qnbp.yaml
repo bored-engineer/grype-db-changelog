@@ -44,6 +44,7 @@ affected:
         - 36.0.0-39
         - 36.0.0-4
         - 36.0.0-40
+        - 36.0.0-41
         - 36.0.0-5
         - 36.0.0-6
         - 36.0.0-7
@@ -92,6 +93,7 @@ affected:
         - 36.0.0-39
         - 36.0.0-4
         - 36.0.0-40
+        - 36.0.0-41
         - 36.0.0-5
         - 36.0.0-6
         - 36.0.0-7
@@ -140,6 +142,7 @@ affected:
         - 37.0.0-39
         - 37.0.0-4
         - 37.0.0-40
+        - 37.0.0-41
         - 37.0.0-5
         - 37.0.0-6
         - 37.0.0-7
@@ -187,6 +190,7 @@ affected:
         - 37.0.0-39
         - 37.0.0-4
         - 37.0.0-40
+        - 37.0.0-41
         - 37.0.0-5
         - 37.0.0-6
         - 37.0.0-7
@@ -219,6 +223,7 @@ affected:
         - 38.0.0-21
         - 38.0.0-22
         - 38.0.0-23
+        - 38.0.0-24
         - 38.0.0-3
         - 38.0.0-4
         - 38.0.0-5
@@ -253,6 +258,7 @@ affected:
         - 38.0.0-21
         - 38.0.0-22
         - 38.0.0-23
+        - 38.0.0-24
         - 38.0.0-3
         - 38.0.0-4
         - 38.0.0-5
@@ -276,6 +282,7 @@ affected:
         - 39.0.0-2
         - 39.0.0-3
         - 39.0.0-4
+        - 39.0.0-5
     - database_specific:
         owner_kind: HSP
       package:
@@ -292,9 +299,10 @@ affected:
         - 39.0.0-2
         - 39.0.0-3
         - 39.0.0-4
+        - 39.0.0-5
 details: Netty is an open-source, asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. In Netty before version 4.1.59.Final there is a vulnerability on Unix-like systems involving an insecure temp file. When netty's multipart decoders are used local information disclosure can occur via the local system temporary directory if temporary storing uploads on the disk is enabled. On unix-like systems, the temporary directory is shared between all user. As such, writing to this directory using APIs that do not explicitly set the file/directory permissions can lead to information disclosure. Of note, this does not impact modern MacOS Operating Systems. The method "File.createTempFile" on unix-like systems creates a random file, but, by default will create this file with the permissions "-rw-r--r--". Thus, if sensitive information is written to this file, other local users can read this information. This is the case in netty's "AbstractDiskHttpData" is vulnerable. This has been fixed in version 4.1.59.Final. As a workaround, one may specify your own "java.io.tmpdir" when you start the JVM or use "DefaultHttpDataFactory.setBaseDir(...)" to set the directory to something that is only readable by the current user.
 id: DHI-gfzi-mwmt-vwuk-qnbp
-modified: "2026-12-12T08:52:34Z"
+modified: "2026-12-14T23:24:37Z"
 published: "2026-11-10T08:44:57Z"
 references:
     - type: ADVISORY

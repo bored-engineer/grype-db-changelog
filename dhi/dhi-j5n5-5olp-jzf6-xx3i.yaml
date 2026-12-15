@@ -1,0 +1,53 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: perl
+        purl: pkg:deb/dhi/perl
+      ranges:
+        - events:
+            - introduced: 5.40.1-6+deb13u1+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 5.40.1-6+deb13u1+dhi2
+        - 5.40.1-6+deb13u1+dhi3
+        - 5.40.1-6+deb13u1+dhi4
+        - 5.40.1-6+deb13u1+dhi5
+        - 5.40.1-6+dhi+deb13u1+dhi1
+        - 5.40.1-6+dhi+deb13u1+dhi2
+        - 5.40.1-6+dhi0
+        - 5.40.1-6+dhi1
+        - 5.40.1-6+dhi2
+        - 5.40.1-6+dhi3
+        - 5.40.1-6+dhi4
+        - 5.40.1-6+dhi5
+        - 5.40.1-6+dhi6
+        - 5.40.1-6+dhi7
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: |-
+    Module::Load versions before 0.40 for Perl allow code injection through the package, module and import names passed to load_remote and autoload_remote.
+
+    Module::Load loads modules and files at runtime.
+
+    Both functions build a Perl statement from these values and run it with a string eval. Nothing checks them, so a semicolon in the package name, a single quote in the module name or a slash in an import name ends the surrounding syntax, and the rest of the value runs as code.
+
+    An attacker who can choose any of these values can run arbitrary Perl code in the process.
+id: DHI-j5n5-5olp-jzf6-xx3i
+modified: "2026-12-14T22:38:28Z"
+published: "2026-12-14T22:35:14Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-151128
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-j5n5-5olp-jzf6-xx3i
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-151128
+schema_version: 1.8.0
+summary: Module::Load versions before 0.40 for Perl allow code injection through the package, module and import names passed to…
+upstream:
+    - CVE-2026-151128

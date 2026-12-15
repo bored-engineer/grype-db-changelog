@@ -7,18 +7,23 @@ affected:
         name: libvirt
         purl: pkg:deb/dhi/libvirt
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 11.3.0-3+deb13u3+dhi1
+          events:
             - introduced: "0"
+            - fixed: 11.3.0-3+deb13u3+dhi1
           type: ECOSYSTEM
       versions:
         - 11.3.0-3+deb13u2+dhi1
         - 11.3.0-3+deb13u2+dhi2
         - 11.3.0-3+deb13u3+dhi0
-        - 11.3.0-3+deb13u3+dhi1
-        - 11.3.0-3+deb13u3+dhi2
 details: A flaw was found in libvirt. An unprivileged local user with access to a read-only socket can execute arbitrary commands by submitting a crafted nested Uniform Resource Identifier (URI). Because the privileged daemon executes external helper binaries during connection setup prior to applying read-only access restrictions, an attacker can exploit this issue to achieve local privilege escalation.
 id: DHI-3m5x-x5qc-c5qk-ouj6
-modified: "2026-12-10T07:52:47Z"
+modified: "2026-12-15T00:22:34Z"
 published: "2026-12-02T14:27:24Z"
 references:
     - type: ADVISORY

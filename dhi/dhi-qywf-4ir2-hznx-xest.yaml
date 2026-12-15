@@ -7,23 +7,19 @@ affected:
         name: perl
         purl: pkg:deb/dhi/perl
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 5.40.1-6+deb13u1+dhi4
+          events:
             - introduced: "0"
+            - fixed: 5.40.1-6+deb13u1+dhi4
           type: ECOSYSTEM
       versions:
         - 5.40.1-6+deb13u1+dhi2
         - 5.40.1-6+deb13u1+dhi3
-        - 5.40.1-6+deb13u1+dhi4
-        - 5.40.1-6+dhi+deb13u1+dhi1
-        - 5.40.1-6+dhi+deb13u1+dhi2
-        - 5.40.1-6+dhi0
-        - 5.40.1-6+dhi1
-        - 5.40.1-6+dhi2
-        - 5.40.1-6+dhi3
-        - 5.40.1-6+dhi4
-        - 5.40.1-6+dhi5
-        - 5.40.1-6+dhi6
-        - 5.40.1-6+dhi7
 details: |-
     Perl versions through 5.45.1 have out-of-bounds heap reads and writes during regular expression matching via an undersized superlinear cache in S_regmatch.
 
@@ -31,7 +27,7 @@ details: |-
 
     A caller that matches an attacker controlled subject of this size against a pattern of this shape can crash the process or corrupt heap memory.
 id: DHI-qywf-4ir2-hznx-xest
-modified: "2026-12-07T22:06:26Z"
+modified: "2026-12-15T00:22:27Z"
 published: "2026-12-01T15:08:23Z"
 references:
     - type: ADVISORY

@@ -16,6 +16,8 @@ affected:
         - 4.9.3-r1
         - 4.9.4-r0
         - 4.9.5-r0
+        - 4.9.7-r0
+        - 4.9.7-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -32,6 +34,8 @@ affected:
         - 4.9.3-r1
         - 4.9.4-r0
         - 4.9.5-r0
+        - 4.9.7-r0
+        - 4.9.7-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -48,9 +52,11 @@ affected:
         - 4.9.3-1
         - 4.9.4-0
         - 4.9.5-0
+        - 4.9.7-0
+        - 4.9.7-1
 details: Templates do not properly consider backticks (`) as Javascript string delimiters, and do not escape them as expected. Backticks are used, since ES6, for JS template literals. If a template contains a Go template action within a Javascript template literal, the contents of the action can be used to terminate the literal, injecting arbitrary Javascript code into the Go template. As ES6 template literals are rather complex, and themselves can do string interpolation, the decision was made to simply disallow Go template actions from being used inside of them (e.g. "var a = {{.}}"), since there is no obviously safe way to allow this behavior. This takes the same approach as github.com/google/safehtml. With fix, Template.Parse returns an Error when it encounters templates like this, with an ErrorCode of value 12. This ErrorCode is currently unexported, but will be exported in the release of Go 1.21. Users who rely on the previous behavior can re-enable it using the GODEBUG flag jstmpllitinterp=1, with the caveat that backticks will now be escaped. This should be used with caution.
 id: DHI-mgwf-nmty-g3np-bwnl
-modified: "2026-12-10T09:26:18Z"
+modified: "2026-12-14T23:48:09Z"
 published: "2026-12-04T18:26:21Z"
 references:
     - type: ADVISORY
@@ -157,6 +163,8 @@ references:
       url: https://errata.almalinux.org/9/ALSA-2023-6473.html
     - type: ADVISORY
       url: https://errata.almalinux.org/9/ALSA-2023-6474.html
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2023:3319
     - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2023:6938
     - type: ADVISORY

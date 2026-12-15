@@ -61,6 +61,8 @@ affected:
         - 26.11.16-r2
         - 26.11.16-r3
         - 26.11.16-r4
+        - 26.11.16-r5
+        - 26.11.16-r6
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -186,6 +188,7 @@ affected:
         - 4.4.5-r6
         - 4.4.5-r7
         - 4.4.5-r8
+        - 4.5.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -626,6 +629,8 @@ affected:
         - 26.11.16-r2
         - 26.11.16-r3
         - 26.11.16-r4
+        - 26.11.16-r5
+        - 26.11.16-r6
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -751,6 +756,7 @@ affected:
         - 4.4.5-r6
         - 4.4.5-r7
         - 4.4.5-r8
+        - 4.5.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1277,6 +1283,7 @@ affected:
         - 26.11.16-0
         - 26.11.16-1
         - 26.11.16-10
+        - 26.11.16-11
         - 26.11.16-2
         - 26.11.16-3
         - 26.11.16-4
@@ -1449,6 +1456,7 @@ affected:
         - 1.9.0.4-16
         - 1.9.0.4-17
         - 1.9.0.4-18
+        - 1.9.0.5-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1481,6 +1489,7 @@ affected:
         - 2026.07.28-25
         - 2026.07.28-26
         - 2026.07.28-27
+        - 2026.07.28-28
         - 2026.07.28-3
         - 2026.07.28-4
         - 2026.07.28-5
@@ -1548,6 +1557,7 @@ affected:
         - 3.10.0-50
         - 3.10.0-51
         - 3.10.0-52
+        - 3.10.0-53
         - 3.10.0-6
         - 3.10.0-7
         - 3.10.0-8
@@ -1706,6 +1716,7 @@ affected:
         - 4.4.5-5
         - 4.4.5-6
         - 4.4.5-7
+        - 4.5.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1792,6 +1803,7 @@ affected:
         - 0.32.0-0
         - 0.32.0-1
         - 0.32.0-2
+        - 0.32.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -2180,6 +2192,7 @@ affected:
         - 0.2.2-34
         - 0.2.2-35
         - 0.2.2-36
+        - 0.2.2-37
         - 0.2.2-4
         - 0.2.2-5
         - 0.2.2-6
@@ -2230,6 +2243,7 @@ affected:
         - 3.18.0-8
         - 3.18.0-9
         - 3.18.1-0
+        - 3.18.1-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2255,6 +2269,7 @@ affected:
         - 8.4.9-2.1.11-19
         - 8.4.9-2.1.11-2
         - 8.4.9-2.1.11-20
+        - 8.4.9-2.1.11-21
         - 8.4.9-2.1.11-3
         - 8.4.9-2.1.11-4
         - 8.4.9-2.1.11-5
@@ -2287,6 +2302,7 @@ affected:
         - 9.7.0-2.2.8-19
         - 9.7.0-2.2.8-2
         - 9.7.0-2.2.8-20
+        - 9.7.0-2.2.8-21
         - 9.7.0-2.2.8-3
         - 9.7.0-2.2.8-4
         - 9.7.0-2.2.8-5
@@ -2427,6 +2443,7 @@ affected:
         - 4.1.5-7
         - 4.1.5-8
         - 4.1.5-9
+        - 4.1.6-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2816,7 +2833,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'urllib3 is an HTTP client library for Python. From 2.6.2 until 2.8.0, HTTPResponse.stream and HTTPResponse.read_chunked can enter an infinite loop because the Deflate decoder retains trailing bytes as unconsumed input after reaching end-of-stream and repeatedly decodes them without progress. The issue occurs when an untrusted server sends a chunked Deflate response whose decoded body exceeds a positive finite chunk size and whose encoded body has trailing bytes, specifically a response with Transfer-Encoding: chunked and Content-Encoding: deflate, content decoding enabled, and the positive finite amt=N streaming chunk size. The attack mechanism is that a malicious server returns a compressed chunked response with trailing bytes after the Deflate stream. The impact is excessive CPU usage and a request that does not complete, and network read timeouts do not interrupt the loop because no further socket read occurs. This issue is fixed in version 2.8.0.'
 id: DHI-sio7-nl6f-2hkg-xz72
-modified: "2026-12-13T08:32:18Z"
+modified: "2026-12-15T00:23:21Z"
 published: "2026-11-19T21:18:15Z"
 references:
     - type: ADVISORY
