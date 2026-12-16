@@ -1,0 +1,69 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: A flaw was found in GStreamer's MXF demuxer plugin (gst-plugins-bad). When processing a specially crafted MXF media file, the demuxer indexes its internal delta-entry and slice-offset tables using values from the file without validating that they are within the bounds of the allocated arrays. A local attacker who tricks a user into opening a malicious MXF file can cause the application to crash (denial of service) and may be able to read limited amounts of heap memory adjacent to the affected arrays. (CVE-2026-121601)A flaw was found in GStreamer's gst-plugins-bad package. A use of uninitialized memory vulnerability exists in the H.265 (HEVC) bitstream parser when processing Video Parameter Sets that declare more than one HRD (Hypothetical Reference Decoder) parameter set. A remote attacker could exploit this by providing a crafted H.265 media file or stream that, when processed by an application using GStreamer, causes unpredictable parser behavior and may crash the application. This can lead to a denial of service for any application using GStreamer to play back H.265 content. (CVE-2026-121611)A flaw was found in GStreamer gst-plugins-bad mxfdemux handling of MXF Index Table Segment data. Crafted index metadata can lead to an out-of-range lookup during a seek and terminate the media process. A Fedora 43 test reproduced an assertion-triggered abort. The upstream advisory also notes possible information disclosure, but an attacker-visible leak has not been demonstrated. (CVE-2026-125734)
+    FixedIn:
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugin-openh264
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugin-openh264-debuginfo
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugins-bad-free
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugins-bad-free-debuginfo
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugins-bad-free-debugsource
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugins-bad-free-devel
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugins-bad-free-libs
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: gstreamer1-plugins-bad-free-libs-debuginfo
+          NamespaceName: amzn:2023
+          Version: 1.24.10-1.amzn2023.0.13
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3621.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-121601
+            - Name: CVE-2026-121611
+            - Name: CVE-2026-125734
+    Name: ALAS2023-2026-3621
+    NamespaceName: amzn:2023
+    Severity: Medium

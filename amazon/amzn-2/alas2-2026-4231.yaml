@@ -1,0 +1,109 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: Use after free in PostgreSQL plperl allows an object creator to execute arbitrary code as the operating system user running the database, via re-entering plperl and freeing a prepared query while an outer invocation is executing it.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116307)Type confusion in PostgreSQL plperl may allow an object creator to execute arbitrary code, via blessing a non-hash reference into PostgreSQL::InServer::ARRAY.  We have not confirmed or ruled out a way to control the pointer sufficiently to achieve security impact, but we are proceeding as though that is possible.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116309)Improper protection of alternate path in PostgreSQL security-restricted operations allows an object creator to execute arbitrary SQL as the operation's caller, via a domain, enum, or range type created in pg_temp.  The victim session must later run a query containing an unqualified type name, e.g. "SELECT '1'::bigint"; autovacuum and other common security-restricted operation users do not do so, so they are unaffected.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116316)Use after free in PostgreSQL pltcl allows an object creator to execute arbitrary code as the operating system user running the database, via a domain CHECK that re-enters the Tcl interpreter and frees or changes a string still used by the outer result conversion.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116323)Untrusted data inclusion in PostgreSQL pg_dump tar-format restore.sql allows a compromised origin server to execute arbitrary code as the client operating system account running psql, via the predictable restriction key in restore.sql.  This is a gap in the fix for CVE-2025-8714.  restore.sql is undocumented.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116330)Type confusion in PostgreSQL min/max aggregate optimization allows an object creator to execute arbitrary code as the operating system user running the database, via a user-defined aggregate whose SORTOP option causes the planner to treat the aggregate's input and result as the same type when they differ.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116331)Use after free in PostgreSQL portal setup allows an object creator to execute arbitrary code as the operating system user running the database, via running user-defined code during planning or executor startup that closes the portal currently being prepared.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-116332)Type confusion in PostgreSQL SQL-language functions allows an object creator to execute arbitrary code as the operating system user running the database, via an output parameter of type "any".  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected. (CVE-2026-18447)
+    FixedIn:
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-contrib
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-debuginfo
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-devel
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-docs
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-libs
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-plperl
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-plpython
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-pltcl
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-server
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-static
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-test
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-15"
+            Kind: advisory
+          Name: postgresql-upgrade
+          NamespaceName: amzn:2
+          Version: 9.2.24-8.amzn2.0.12
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4231.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-116307
+            - Name: CVE-2026-116309
+            - Name: CVE-2026-116316
+            - Name: CVE-2026-116323
+            - Name: CVE-2026-116330
+            - Name: CVE-2026-116331
+            - Name: CVE-2026-116332
+            - Name: CVE-2026-18447
+    Name: ALAS2-2026-4231
+    NamespaceName: amzn:2
+    Severity: High
