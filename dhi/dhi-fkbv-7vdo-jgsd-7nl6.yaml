@@ -57,6 +57,8 @@ affected:
         - 12.6.1-r6
         - 12.7.0-r0
         - 12.7.0-r1
+        - 12.7.0-r10
+        - 12.7.0-r11
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
@@ -88,6 +90,9 @@ affected:
         - 0.9.0-r0
         - 0.9.0-r1
         - 0.9.0-r10
+        - 0.9.0-r11
+        - 0.9.0-r12
+        - 0.9.0-r13
         - 0.9.0-r2
         - 0.9.0-r3
         - 0.9.0-r4
@@ -130,6 +135,7 @@ affected:
         - 0.18.1-r3
         - 0.19.0-r0
         - 0.19.0-r1
+        - 0.20.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -187,6 +193,7 @@ affected:
         - 0.65.9-r0
         - 0.65.9.1-r0
         - 0.65.9.2-r0
+        - 0.65.9.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -270,6 +277,8 @@ affected:
         - 12.6.1-r6
         - 12.7.0-r0
         - 12.7.0-r1
+        - 12.7.0-r10
+        - 12.7.0-r11
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
@@ -301,6 +310,9 @@ affected:
         - 0.9.0-r0
         - 0.9.0-r1
         - 0.9.0-r10
+        - 0.9.0-r11
+        - 0.9.0-r12
+        - 0.9.0-r13
         - 0.9.0-r2
         - 0.9.0-r3
         - 0.9.0-r4
@@ -343,6 +355,7 @@ affected:
         - 0.18.1-r3
         - 0.19.0-r0
         - 0.19.0-r1
+        - 0.20.0-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -400,6 +413,7 @@ affected:
         - 0.65.9-r0
         - 0.65.9.1-r0
         - 0.65.9.2-r0
+        - 0.65.9.2-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -507,6 +521,7 @@ affected:
         - 12.6.1-5
         - 12.7.0-0
         - 12.7.0-1
+        - 12.7.0-10
         - 12.7.0-2
         - 12.7.0-3
         - 12.7.0-4
@@ -514,6 +529,7 @@ affected:
         - 12.7.0-6
         - 12.7.0-7
         - 12.7.0-8
+        - 12.7.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -585,6 +601,7 @@ affected:
         - 9.4.10-1
         - 9.4.10-2
         - 9.4.10-3
+        - 9.4.10-5
         - 9.4.5-1
         - 9.4.7-0
         - 9.4.8-0
@@ -637,6 +654,7 @@ affected:
         - 9.5.7-1
         - 9.5.7-2
         - 9.5.7-3
+        - 9.5.7-5
     - database_specific:
         owner_kind: HSP
       package:
@@ -678,6 +696,8 @@ affected:
         - 3.227.1-2
         - 3.227.1-3
         - 3.227.1-4
+        - 3.227.1-5
+        - 3.227.1-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -741,6 +761,9 @@ affected:
         - 4.90.0-0
         - 4.95.0-0
         - 4.98.0-0
+        - 4.98.0-1
+        - 4.98.0-2
+        - 4.99.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -813,6 +836,8 @@ affected:
         - 4.97.0-0
         - 4.98.0-0
         - 4.98.0-1
+        - 4.98.0-2
+        - 4.99.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -838,6 +863,10 @@ affected:
         - 0.9.0-0
         - 0.9.0-1
         - 0.9.0-10
+        - 0.9.0-11
+        - 0.9.0-12
+        - 0.9.0-13
+        - 0.9.0-14
         - 0.9.0-2
         - 0.9.0-3
         - 0.9.0-4
@@ -903,6 +932,7 @@ affected:
         - 0.65.9-0
         - 0.65.9.1-0
         - 0.65.9.2-0
+        - 0.65.9.2-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -983,6 +1013,8 @@ affected:
         - 2026.11.23-0
         - 2026.11.30-0
         - 2026.11.30-1
+        - 2026.11.30-2
+        - 2026.11.30-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -1011,7 +1043,7 @@ affected:
         - 1.0.0-7
 details: The Model Context Protocol TypeScript SDK provides TypeScript client and server implementations of the Model Context Protocol. From 1.6.0 until 1.32.0 in @modelcontextprotocol/sdk, from 2.0.0 until 2.3.0 in @modelcontextprotocol/server, from 2.0.0 until 2.0.2 in @modelcontextprotocol/express, and from 2.0.0 until 2.3.1 in @modelcontextprotocol/server-legacy, server-side bearer authentication could accept a valid access token issued for a different service because the SDK did not enforce the token audience. The affected surface is server-side HTTP bearer authentication. The trigger is a valid token whose audience names another service. The authorization server must issue tokens for multiple services, and the application's verifyAccessToken() must not independently validate aud. Applications already validating aud inside verifyAccessToken() are not affected. An attacker with a token for another service could authenticate to the MCP server and obtain the confidentiality and integrity capabilities granted to an authenticated caller. Upgrading alone leaves the new audience validation disabled. Operators must enable audience validation and provide the token audience together. Enabling only the expected audience check causes every request to receive HTTP 401. This issue is fixed in @modelcontextprotocol/sdk 1.32.0, @modelcontextprotocol/server 2.3.0, @modelcontextprotocol/express 2.0.2, and @modelcontextprotocol/server-legacy 2.3.1.
 id: DHI-fkbv-7vdo-jgsd-7nl6
-modified: "2026-12-14T19:04:30Z"
+modified: "2026-12-15T18:40:40Z"
 published: "2026-11-13T17:09:32Z"
 references:
     - type: ADVISORY

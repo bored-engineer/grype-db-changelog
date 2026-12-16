@@ -1,0 +1,59 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: perl
+        purl: pkg:deb/dhi/perl
+      ranges:
+        - events:
+            - introduced: 5.40.1-6+deb13u1+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 5.40.1-6+deb13u1+dhi2
+        - 5.40.1-6+deb13u1+dhi3
+        - 5.40.1-6+deb13u1+dhi4
+        - 5.40.1-6+deb13u1+dhi5
+        - 5.40.1-6+dhi+deb13u1+dhi1
+        - 5.40.1-6+dhi+deb13u1+dhi2
+        - 5.40.1-6+dhi0
+        - 5.40.1-6+dhi1
+        - 5.40.1-6+dhi2
+        - 5.40.1-6+dhi3
+        - 5.40.1-6+dhi4
+        - 5.40.1-6+dhi5
+        - 5.40.1-6+dhi6
+        - 5.40.1-6+dhi7
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: |-
+    File::Path versions before 2.21 for Perl change the mode or owner of arbitrary files when a directory just created by make_path is replaced with a symlink.
+
+    File::Path creates and removes directory trees.
+
+    When given the chmod, owner or group options, make_path and mkpath create each directory and then apply chown and chmod to its pathname, with no check that it still names that directory.
+
+    A local user who can write to the parent directory can swap in a symlink between the two steps, so a privileged caller changes the mode or owner of the symlink's target.
+id: DHI-yrq7-qihg-uqlc-xxgf
+modified: "2026-12-15T17:58:35Z"
+published: "2026-12-15T08:29:00Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-139841
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-139841
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-yrq7-qihg-uqlc-xxgf
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-139841
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-139841
+    - type: FIX
+      url: https://github.com/jkeenan/File-Path/commit/8c962f3b6c8f977c5909c5a27081723192f016ad
+schema_version: 1.8.0
+summary: File::Path versions before 2.21 for Perl change the mode or owner of arbitrary files when a directory just created by…
+upstream:
+    - CVE-2026-139841

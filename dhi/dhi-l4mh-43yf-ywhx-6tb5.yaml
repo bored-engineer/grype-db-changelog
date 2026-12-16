@@ -7,8 +7,15 @@ affected:
         name: sqlite3
         purl: pkg:deb/dhi/sqlite3
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-06"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi6
+          events:
             - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi6
           type: ECOSYSTEM
       versions:
         - 3.46.1-7+deb13u1+dhi0
@@ -21,14 +28,13 @@ affected:
         - 3.46.1-7+deb13u2+dhi3
         - 3.46.1-7+deb13u2+dhi4
         - 3.46.1-7+deb13u2+dhi5
-        - 3.46.1-7+deb13u2+dhi6
 database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 contains an authorizer bypass vulnerability in xferOptimization() that allows attackers to read protected tables by skipping SQLITE_SELECT and SQLITE_READ authorizer checks. Attackers submitting untrusted SQL can run INSERT INTO dst SELECT * FROM src into a schema-compatible table to copy rows the authorizer denies and read them.
 id: DHI-l4mh-43yf-ywhx-6tb5
-modified: "2026-12-09T17:42:19Z"
+modified: "2026-12-15T01:19:18Z"
 published: "2026-12-06T14:44:48Z"
 references:
     - type: ADVISORY

@@ -44,6 +44,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -88,6 +89,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -278,6 +280,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -317,6 +320,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -356,6 +360,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -395,6 +400,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -928,6 +934,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -962,6 +969,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1152,6 +1160,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1191,6 +1200,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1230,6 +1240,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1269,6 +1280,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1490,6 +1502,7 @@ affected:
         - 0.9.1-4
         - 0.9.1-5
         - 0.9.1-6
+        - 0.9.1-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1528,6 +1541,7 @@ affected:
         - 0.9.1-4
         - 0.9.1-5
         - 0.9.1-6
+        - 0.9.1-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1768,6 +1782,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -1807,6 +1822,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -1846,6 +1862,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -1885,6 +1902,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -2338,7 +2356,7 @@ affected:
         - 0.42.5-8
 details: "### Impact\r\n\r\nUsers who use Azure AD remote write with OAuth authentication are impacted.\r\n\r\nThe `client_secret` field in the Azure AD remote write OAuth configuration (`storage/remote/azuread`) was typed as `string` instead of `Secret`. Prometheus redacts fields of type `Secret` when serving the configuration via the `/-/config` HTTP API endpoint. Because the field was a plain string, the Azure OAuth client secret was exposed in plaintext to any user or process with access to that endpoint.\r\n\r\n### Patches\r\n\r\nThe problem has been patched by changing `ClientSecret` in `OAuthConfig` to `Secret`. Users should upgrade to 3.11.3 or 3.5.3 LTS.\r\n\r\n### Workarounds\r\n\r\nUsers  who can not upgrade can switch to Managed Identity or Workload Identity authentication for Azure AD remote write, which do not involve a client secret."
 id: DHI-fplo-e2et-d2e2-2ibt
-modified: "2026-12-14T22:55:30Z"
+modified: "2026-12-15T22:57:46Z"
 published: "2026-11-11T15:57:18Z"
 references:
     - type: ADVISORY

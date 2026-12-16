@@ -105,6 +105,7 @@ affected:
         - 0.7.2-r23
         - 0.7.2-r24
         - 0.7.2-r25
+        - 0.7.2-r26
         - 0.7.2-r3
         - 0.7.2-r4
         - 0.7.2-r5
@@ -217,6 +218,7 @@ affected:
         - 0.7.2-r23
         - 0.7.2-r24
         - 0.7.2-r25
+        - 0.7.2-r26
         - 0.7.2-r3
         - 0.7.2-r4
         - 0.7.2-r5
@@ -291,6 +293,7 @@ affected:
         - 595.0.0-1
         - 595.0.0-2
         - 595.0.0-3
+        - 596.0.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -405,6 +408,7 @@ affected:
         - 0.7.2-23
         - 0.7.2-24
         - 0.7.2-25
+        - 0.7.2-26
         - 0.7.2-3
         - 0.7.2-4
         - 0.7.2-5
@@ -433,7 +437,7 @@ details: |-
     ### Impact
     A remote unauthenticated peer that can speak SPDY to a Netty pipeline containing SpdyFrameCodec can send a small compressed HEADERS block that expands into much larger raw header data after the configured maxHeaderSize limit has already been exceeded. The attack requires a reachable SPDY codec, ordinary transport setup such as TCP and optional TLS, and no independent compressed-frame-size or connection-rate limit ahead of SpdyFrameCodec. The satisfied protocol guards are straightforward: the HEADERS frame uses a nonzero stream id and length >= 4, the decoder factory selects the zlib decoder, the payload uses the SPDY dictionary, and the raw block appends a zero-length value so the already-truncated frame reaches END_HEADER_BLOCK. The user-visible effect is denial of service through compression-amplified CPU and allocation churn.
 id: DHI-h2ur-w3p4-i32u-yxjm
-modified: "2026-12-14T23:38:33Z"
+modified: "2026-12-15T18:40:40Z"
 published: "2026-11-10T07:34:33Z"
 references:
     - type: ADVISORY

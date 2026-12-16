@@ -741,8 +741,15 @@ affected:
         name: zscaler-mcp
         purl: pkg:apk/dhi/zscaler-mcp
       ranges:
-        - events:
-            - introduced: 0.13.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-03"
+                      kind: advisory
+                      version: 0.15.4-r18
+          events:
+            - introduced: "0"
+            - fixed: 0.15.4-r18
           type: ECOSYSTEM
       versions:
         - 0.13.1-r0
@@ -766,8 +773,6 @@ affected:
         - 0.15.4-r15
         - 0.15.4-r16
         - 0.15.4-r17
-        - 0.15.4-r18
-        - 0.15.4-r19
         - 0.15.4-r2
         - 0.15.4-r3
         - 0.15.4-r4
@@ -1517,8 +1522,15 @@ affected:
         name: zscaler-mcp
         purl: pkg:apk/dhi/zscaler-mcp
       ranges:
-        - events:
-            - introduced: 0.13.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-03"
+                      kind: advisory
+                      version: 0.15.4-r18
+          events:
+            - introduced: "0"
+            - fixed: 0.15.4-r18
           type: ECOSYSTEM
       versions:
         - 0.13.1-r0
@@ -1542,8 +1554,6 @@ affected:
         - 0.15.4-r15
         - 0.15.4-r16
         - 0.15.4-r17
-        - 0.15.4-r18
-        - 0.15.4-r19
         - 0.15.4-r2
         - 0.15.4-r3
         - 0.15.4-r4
@@ -1627,6 +1637,7 @@ affected:
         - 3.4.0-8
         - 3.4.0-9
         - 3.4.1-0
+        - 3.4.1-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1749,6 +1760,7 @@ affected:
         - 26.11.16-1
         - 26.11.16-10
         - 26.11.16-11
+        - 26.11.16-12
         - 26.11.16-2
         - 26.11.16-3
         - 26.11.16-4
@@ -1970,6 +1982,7 @@ affected:
         - 1.9.0.4-17
         - 1.9.0.4-18
         - 1.9.0.5-0
+        - 1.9.0.5-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -2104,6 +2117,7 @@ affected:
         - 3.10.0-51
         - 3.10.0-52
         - 3.10.0-53
+        - 3.10.0-54
         - 3.10.0-6
         - 3.10.0-7
         - 3.10.0-8
@@ -2493,6 +2507,10 @@ affected:
         - 1.113.2-0
         - 1.113.3-0
         - 1.113.4-0
+        - 1.113.4-1
+        - 1.113.4-2
+        - 1.113.5-0
+        - 1.113.5-1
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -2638,7 +2656,9 @@ affected:
         - 1.104.9-16
         - 1.104.9-17
         - 1.104.9-18
+        - 1.104.9-19
         - 1.104.9-2
+        - 1.104.9-20
         - 1.104.9-3
         - 1.104.9-4
         - 1.104.9-5
@@ -2678,6 +2698,9 @@ affected:
         - 1.105.7-2
         - 1.105.7-20
         - 1.105.7-21
+        - 1.105.7-22
+        - 1.105.7-23
+        - 1.105.7-24
         - 1.105.7-3
         - 1.105.7-4
         - 1.105.7-5
@@ -2706,6 +2729,7 @@ affected:
         - 1.106.12-1
         - 1.106.12-10
         - 1.106.12-11
+        - 1.106.12-12
         - 1.106.12-2
         - 1.106.12-3
         - 1.106.12-4
@@ -3409,7 +3433,9 @@ affected:
         - 6.1.0-46
         - 6.1.0-47
         - 6.1.0-48
+        - 6.1.0-49
         - 6.1.0-5
+        - 6.1.0-50
         - 6.1.0-6
         - 6.1.0-7
         - 6.1.0-8
@@ -3524,8 +3550,15 @@ affected:
         name: zscaler-mcp
         purl: pkg:deb/dhi/zscaler-mcp
       ranges:
-        - events:
-            - introduced: 0.13.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-03"
+                      kind: advisory
+                      version: 0.15.4-18
+          events:
+            - introduced: "0"
+            - fixed: 0.15.4-18
           type: ECOSYSTEM
       versions:
         - 0.13.1-0
@@ -3549,10 +3582,7 @@ affected:
         - 0.15.4-15
         - 0.15.4-16
         - 0.15.4-17
-        - 0.15.4-18
-        - 0.15.4-19
         - 0.15.4-2
-        - 0.15.4-20
         - 0.15.4-3
         - 0.15.4-4
         - 0.15.4-5
@@ -3566,7 +3596,7 @@ database_specific:
         - legacy_package_image_owner
 details: Certifi is a curated collection of Root Certificates for validating the trustworthiness of SSL certificates while verifying the identity of TLS hosts. From 2019.03.09 until 2026.10.18, the certifi root certificate store included emSign root certificates with intermediates revoked after key compromise. An attacker able to intercept network traffic and present a certificate chaining through the compromised hierarchy could impersonate a trusted TLS host, exposing or altering protected communications. This issue is fixed in version 2026.10.18.
 id: DHI-zzst-r2qm-oe4l-bqme
-modified: "2026-12-15T00:06:12Z"
+modified: "2026-12-15T23:50:33Z"
 published: "2026-12-03T22:21:30Z"
 references:
     - type: ADVISORY

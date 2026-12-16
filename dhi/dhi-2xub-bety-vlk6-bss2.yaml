@@ -44,6 +44,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -88,6 +89,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -278,6 +280,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -317,6 +320,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -356,6 +360,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -395,6 +400,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -928,6 +934,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -962,6 +969,7 @@ affected:
         - 0.9.1-r4
         - 0.9.1-r5
         - 0.9.1-r6
+        - 0.9.1-r7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1152,6 +1160,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1191,6 +1200,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1230,6 +1240,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1269,6 +1280,7 @@ affected:
         - 3.5.5-r3
         - 3.5.5-r30
         - 3.5.5-r31
+        - 3.5.5-r32
         - 3.5.5-r4
         - 3.5.5-r5
         - 3.5.5-r9
@@ -1490,6 +1502,7 @@ affected:
         - 0.9.1-4
         - 0.9.1-5
         - 0.9.1-6
+        - 0.9.1-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1528,6 +1541,7 @@ affected:
         - 0.9.1-4
         - 0.9.1-5
         - 0.9.1-6
+        - 0.9.1-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -1768,6 +1782,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -1807,6 +1822,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -1846,6 +1862,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -1885,6 +1902,7 @@ affected:
         - 3.5.5-3
         - 3.5.5-30
         - 3.5.5-31
+        - 3.5.5-32
         - 3.5.5-4
         - 3.5.5-5
         - 3.5.5-9
@@ -2338,7 +2356,7 @@ affected:
         - 0.42.5-8
 details: "### Impact\r\n\r\nStored cross-site scripting (XSS) via crafted metric names in the Prometheus web UI:\r\n\r\n* **Old React UI + New Mantine UI:** When a user hovers over a chart tooltip on the Graph page, metric names containing HTML/JavaScript are injected into `innerHTML` without escaping, causing arbitrary script execution in the user's browser.\r\n* **Old React UI only:** When a user opens the Metric Explorer (globe icon next to the PromQL expression input field), and a metric name containing HTML/JavaScript is rendered in the fuzzy search results, it is injected into `innerHTML` without escaping, causing arbitrary script execution in the user's browser.\r\n* **Old React UI only:** When a user views a heatmap chart and hovers over a cell, the `le` label values of the underlying histogram buckets are interpolated into `innerHTML` without escaping. While `le` is conventionally a numeric bucket boundary, Prometheus does not enforce this — arbitrary UTF-8 strings are accepted as label values, allowing script injection via a crafted scrape target or remote write.\r\n\r\nWith Prometheus v3.x defaulting to UTF-8 metric and label name validation, characters like `<`, `>`, and `\"` are now valid in metric names and labels, making this exploitable.\r\n\r\nAn attacker who can inject metrics (via a compromised scrape target, remote write, or OTLP receiver endpoint) can execute JavaScript in the browser of any Prometheus user who views the metric in the Graph UI. From the XSS context, an attacker could for example:\r\n\r\n- Read `/api/v1/status/config` to extract sensitive configuration (although credentials / secrets are redacted by the server)\r\n- Call `/-/quit` to shut down Prometheus (only if `--web.enable-lifecycle` is set)\r\n- Call `/api/v1/admin/tsdb/delete_series` to delete data (only if `--web.enable-admin-api` is set)\r\n- Exfiltrate metric data to an external server\r\n\r\nBoth the new Mantine UI and the old React UI are affected. The vulnerable code paths are:\r\n\r\n- `web/ui/mantine-ui/src/pages/query/uPlotChartHelpers.ts` — tooltip `innerHTML` with unescaped `labels.__name__`\r\n- `web/ui/react-app/src/pages/graph/GraphHelpers.ts` — tooltip content with unescaped `labels.__name__`\r\n- `web/ui/react-app/src/pages/graph/MetricsExplorer.tsx` — fuzzy search results rendered via `dangerouslySetInnerHTML` without sanitization\r\n- `web/ui/react-app/src/vendor/flot/jquery.flot.heatmap.js` — heatmap tooltip with unescaped label values\r\n\r\n### Patches\r\n\r\nA patch has been published in Prometheus 3.5.2 LTS and Prometheus 3.11.2. The fix applies `escapeHTML()` to all user-controlled values (metric names and label values) before inserting them into `innerHTML`. This advisory will be updated with the patched version once released.\r\n\r\n### Workarounds\r\n\r\n- If using the remote write receiver (`--web.enable-remote-write-receiver`), ensure it is not exposed to untrusted sources.\r\n- If using the OTLP receiver (`--web.enable-otlp-receiver`), ensure it is not exposed to untrusted sources.\r\n- Ensure scrape targets are trusted and not under attacker control.\r\n- Do not enable admin / mutating API endpoints (e.g. `--web.enable-admin-api` or `web.enable-lifecycle`) in cases where you cannot prevent untrusted data from being ingested.\r\n- Users should avoid clicking untrusted links, especially those containing functions such as label_replace, as they may generate poisoned label names and values.\r\n\r\n### References\r\n\r\n- CVE-2019-10215 — prior stored DOM XSS vulnerability in Prometheus query history, fixed in v2.7.2\r\n\r\n### Acknowledgements\r\n\r\nThanks to @gladiator9797 (Duc Anh Nguyen from TinyxLab) for reporting this."
 id: DHI-2xub-bety-vlk6-bss2
-modified: "2026-12-14T22:53:36Z"
+modified: "2026-12-15T22:57:46Z"
 published: "2026-11-11T15:57:18Z"
 references:
     - type: ADVISORY

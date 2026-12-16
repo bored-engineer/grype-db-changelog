@@ -18,6 +18,8 @@ affected:
         - 4.9.5-r0
         - 4.9.7-r0
         - 4.9.7-r1
+        - 4.9.7-r2
+        - 4.9.8-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -36,6 +38,8 @@ affected:
         - 4.9.5-r0
         - 4.9.7-r0
         - 4.9.7-r1
+        - 4.9.7-r2
+        - 4.9.8-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -54,9 +58,10 @@ affected:
         - 4.9.5-0
         - 4.9.7-0
         - 4.9.7-1
+        - 4.9.7-2
 details: On Windows, restricted files can be accessed via os.DirFS and http.Dir. The os.DirFS function and http.Dir type provide access to a tree of files rooted at a given directory. These functions permit access to Windows device files under that root. For example, os.DirFS("C:/tmp").Open("COM1") opens the COM1 device. Both os.DirFS and http.Dir only provide read-only filesystem access. In addition, on Windows, an os.DirFS for the directory (the root of the current drive) can permit a maliciously crafted path to escape from the drive and access any path on the system. With fix applied, the behavior of os.DirFS("") has changed. Previously, an empty root was treated equivalently to "/", so os.DirFS("").Open("tmp") would open the path "/tmp". This now returns an error.
 id: DHI-6v45-aohl-esea-r6vl
-modified: "2026-12-14T23:46:23Z"
+modified: "2026-12-15T21:53:42Z"
 published: "2026-12-04T18:25:30Z"
 references:
     - type: ADVISORY

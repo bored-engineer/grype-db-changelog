@@ -301,21 +301,23 @@ affected:
         name: flyway-12
         purl: pkg:deb/dhi/flyway-12
       ranges:
-        - events:
-            - introduced: 12.11.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 12.11.0-6
+          events:
+            - introduced: "0"
+            - fixed: 12.11.0-6
           type: ECOSYSTEM
       versions:
         - 12.11.0-0
         - 12.11.0-1
-        - 12.11.0-10
         - 12.11.0-2
         - 12.11.0-3
         - 12.11.0-4
         - 12.11.0-5
-        - 12.11.0-6
-        - 12.11.0-7
-        - 12.11.0-8
-        - 12.11.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -323,8 +325,15 @@ affected:
         name: flyway-13
         purl: pkg:deb/dhi/flyway-13
       ranges:
-        - events:
-            - introduced: 13.11.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 13.12.1-2
+          events:
+            - introduced: "0"
+            - fixed: 13.12.1-2
           type: ECOSYSTEM
       versions:
         - 13.11.1-0
@@ -333,12 +342,6 @@ affected:
         - 13.12.0-1
         - 13.12.1-0
         - 13.12.1-1
-        - 13.12.1-2
-        - 13.12.2-0
-        - 13.12.2-1
-        - 13.13.0-0
-        - 13.13.0-1
-        - 13.13.0-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -425,7 +428,7 @@ affected:
         - 1.2.0-9
 details: yawkat LZ4 Java provides LZ4 compression for Java. Prior to 1.11.1, JNI-backed XXHash implementations fail to validate the byte array object and the off and len arguments in XXHashFactory.nativeInstance().hash32().hash(), XXHashFactory.nativeInstance().hash64().hash(), XXHashFactory.nativeInstance().newStreamingHash32().update(), and XXHashFactory.nativeInstance().newStreamingHash64().update(), allowing null arrays or oversized ranges to reach native code, read outside the Java array, and fatally terminate the JVM. This issue is fixed in version 1.11.1.
 id: DHI-hmno-jxgd-lvru-4pvt
-modified: "2026-12-14T22:06:23Z"
+modified: "2026-12-15T16:41:14Z"
 published: "2026-11-11T17:16:16Z"
 references:
     - type: ADVISORY

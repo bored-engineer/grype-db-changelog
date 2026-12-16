@@ -178,6 +178,7 @@ affected:
         - 38.0.0-22
         - 38.0.0-23
         - 38.0.0-24
+        - 38.0.0-25
         - 38.0.0-3
         - 38.0.0-4
         - 38.0.0-5
@@ -213,6 +214,7 @@ affected:
         - 38.0.0-22
         - 38.0.0-23
         - 38.0.0-24
+        - 38.0.0-25
         - 38.0.0-3
         - 38.0.0-4
         - 38.0.0-5
@@ -227,21 +229,23 @@ affected:
         name: flyway-11
         purl: pkg:deb/dhi/flyway-11
       ranges:
-        - events:
-            - introduced: 11.20.3-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 11.20.3-6
+          events:
+            - introduced: "0"
+            - fixed: 11.20.3-6
           type: ECOSYSTEM
       versions:
         - 11.20.3-0
         - 11.20.3-1
-        - 11.20.3-10
         - 11.20.3-2
         - 11.20.3-3
         - 11.20.3-4
         - 11.20.3-5
-        - 11.20.3-6
-        - 11.20.3-7
-        - 11.20.3-8
-        - 11.20.3-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -357,7 +361,7 @@ details: |-
 
     Versions prior to 2.15.0 are not affected, because StreamReadConstraints -- which defines the maxNumberLength setting -- was first introduced in jackson-core 2.15.0, so no such constraint exists to be bypassed in earlier releases. Note that GHSA-72hv-8253-57qq records the lower bound of the affected 2.x range as 2.0.0.
 id: DHI-3gb6-lsxh-qdui-rlyf
-modified: "2026-12-14T23:35:34Z"
+modified: "2026-12-15T17:05:42Z"
 published: "2026-11-20T04:19:37Z"
 references:
     - type: ADVISORY

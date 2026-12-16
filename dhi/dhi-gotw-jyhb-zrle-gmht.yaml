@@ -7,30 +7,18 @@ affected:
         name: git-mcp
         purl: pkg:apk/dhi/git-mcp
       ranges:
-        - events:
-            - introduced: 2026.7.10-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2026.7.10-r2
+          events:
+            - introduced: "0"
+            - fixed: 2026.7.10-r2
           type: ECOSYSTEM
       versions:
         - 2026.7.10-r0
-        - 2026.7.10-r2
-        - 2026.7.10-r3
-        - 2026.8.18-r0
-        - 2026.8.31-r0
-        - 2026.8.31-r1
-        - 2026.8.31-r10
-        - 2026.8.31-r11
-        - 2026.8.31-r12
-        - 2026.8.31-r13
-        - 2026.8.31-r14
-        - 2026.8.31-r15
-        - 2026.8.31-r2
-        - 2026.8.31-r3
-        - 2026.8.31-r4
-        - 2026.8.31-r5
-        - 2026.8.31-r6
-        - 2026.8.31-r7
-        - 2026.8.31-r8
-        - 2026.8.31-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -38,30 +26,18 @@ affected:
         name: git-mcp
         purl: pkg:apk/dhi/git-mcp
       ranges:
-        - events:
-            - introduced: 2026.7.10-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2026.7.10-r2
+          events:
+            - introduced: "0"
+            - fixed: 2026.7.10-r2
           type: ECOSYSTEM
       versions:
         - 2026.7.10-r0
-        - 2026.7.10-r2
-        - 2026.7.10-r3
-        - 2026.8.18-r0
-        - 2026.8.31-r0
-        - 2026.8.31-r1
-        - 2026.8.31-r10
-        - 2026.8.31-r11
-        - 2026.8.31-r12
-        - 2026.8.31-r13
-        - 2026.8.31-r14
-        - 2026.8.31-r15
-        - 2026.8.31-r2
-        - 2026.8.31-r3
-        - 2026.8.31-r4
-        - 2026.8.31-r5
-        - 2026.8.31-r6
-        - 2026.8.31-r7
-        - 2026.8.31-r8
-        - 2026.8.31-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -69,52 +45,18 @@ affected:
         name: git-mcp
         purl: pkg:deb/dhi/git-mcp
       ranges:
-        - events:
-            - introduced: 2026.7.10-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2026.7.10-1
+          events:
+            - introduced: "0"
+            - fixed: 2026.7.10-1
           type: ECOSYSTEM
       versions:
         - 2026.7.10-0
-        - 2026.7.10-1
-        - 2026.7.10-2
-        - 2026.7.10-3
-        - 2026.7.10-4
-        - 2026.7.10-5
-        - 2026.8.18-0
-        - 2026.8.18-1
-        - 2026.8.18-2
-        - 2026.8.31-0
-        - 2026.8.31-1
-        - 2026.8.31-10
-        - 2026.8.31-11
-        - 2026.8.31-12
-        - 2026.8.31-13
-        - 2026.8.31-14
-        - 2026.8.31-15
-        - 2026.8.31-16
-        - 2026.8.31-17
-        - 2026.8.31-18
-        - 2026.8.31-19
-        - 2026.8.31-2
-        - 2026.8.31-20
-        - 2026.8.31-21
-        - 2026.8.31-22
-        - 2026.8.31-23
-        - 2026.8.31-24
-        - 2026.8.31-25
-        - 2026.8.31-26
-        - 2026.8.31-27
-        - 2026.8.31-28
-        - 2026.8.31-29
-        - 2026.8.31-3
-        - 2026.8.31-30
-        - 2026.8.31-31
-        - 2026.8.31-32
-        - 2026.8.31-4
-        - 2026.8.31-5
-        - 2026.8.31-6
-        - 2026.8.31-7
-        - 2026.8.31-8
-        - 2026.8.31-9
 details: |-
     ## Summary
     GitPython's config-name validator only neutralizes CR/LF/NUL for the `"option"` label; it does not reject `=`, `#`, `;`, `[`, `]`, or whitespace in an **option name**. `write_section` writes the option name verbatim into the config file, so an option name such as `sshCommand = touch <cmd> #` is written as `\tsshCommand = touch <cmd> # = <value>`, which git parses as `core.sshCommand = touch <cmd>` (the trailing `#` comments out the intended value). This forges arbitrary config directives (`core.sshCommand`, `core.hooksPath`, `alias.*`) → RCE on the next git operation. This is a distinct field (option name, not section name) and distinct character class (`=`/`#`/space, not newline/bracket) from GHSA-3rp5-jjmw-4wv2 (section-name bracket injection) and GHSA-mv93-w799-cj2w / GHSA-v87r-6q3f-2j67 (newline injection).
@@ -150,7 +92,7 @@ details: |-
     ---
     Reported by **zx (Jace)** — GitHub: @manus-use
 id: DHI-gotw-jyhb-zrle-gmht
-modified: "2026-12-12T19:12:53Z"
+modified: "2026-12-15T17:42:55Z"
 published: "2026-11-13T20:18:06Z"
 references:
     - type: ADVISORY
