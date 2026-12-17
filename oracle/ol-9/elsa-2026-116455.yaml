@@ -1,0 +1,353 @@
+# schema: vulnerability/os/schema-1.1.1.json
+Vulnerability:
+    CVSS: []
+    Description: |-
+        [5.14.0-741.36.1]
+        - Disable UKI signing [Orabug: 36571828]
+        - Update Oracle Linux certificates (Kevin Lyons)
+        - Disable signing for aarch64 (Ilya Okomin)
+        - Oracle Linux RHCK Module Signing Key was added to the kernel trusted keys list (olkmod_signing_key.pem) [Orabug: 29539237]
+        - Update x509.genkey [Orabug: 24817676]
+        - Conflict with shim-ia32 and shim-x64 <= 15.3-1.0.5]
+        - Remove upstream reference during boot (Kevin Lyons) [Orabug: 34729535]
+        - Add Oracle Linux IMA certificates
+        - Add new Oracle Linux Driver Signing (key 1) certificate [Orabug: 37985764]
+
+        [5.14.0-741.36.1]
+        - mm/page_reporting: use system_freezable_wq to fix UAF during suspend (Rafael Aquini) [RHEL-327651] {CVE-2026-74481}
+        - mm: remove '!root_reclaim' checking in should_abort_scan() (CKI Backport Bot) [RHEL-327963]
+        - mm: vmscan: reset sc->priority on retry (CKI Backport Bot) [RHEL-327963]
+        - mm: vmscan: restore incremental cgroup iteration (CKI Backport Bot) [RHEL-327963]
+        - nvmet-tcp: advertise a 4 MiB MDTS limit (Chris Leech) [RHEL-294825]
+        - nvmet-tcp: fix stale comment on NVMET_TCP_MAXH2CDATA (Chris Leech) [RHEL-294825]
+        - nvmet-tcp: bound SGL data length before allocating command buffers (CKI Backport Bot) [RHEL-294825] {CVE-2026-80789}
+        - cpu: hotplug: Bound hotplug states sysfs output (Rafael Aquini) [RHEL-326739] {CVE-2026-72066}
+        - cpu: hotplug: Preserve per instance callback errors (Rafael Aquini) [RHEL-326739] {CVE-2026-72067}
+        - tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket (CKI Backport Bot) [RHEL-326856] {CVE-2026-143532}
+        - KVM: arm64: vgic: Linearise AP list pruning process (Alexander Lougovski) [RHEL-324979]
+        - KVM: arm64: vgic-its: Add signal checks in scan_its_table() (Alexander Lougovski) [RHEL-324979]
+        - irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries (Alexander Lougovski) [RHEL-324979]
+        - KVM: arm64: vgic-its: Bound PINTID during ITE table restore (Alexander Lougovski) [RHEL-324979]
+        - KVM: arm64: vgic-its: Stop the VM when handling MOVALL (Alexander Lougovski) [RHEL-324979]
+        - crypto: rsassa-pkcs1 - reject undersized keys when verifying (Denis Aleksandrov) [RHEL-319046] {CVE-2026-142928}
+        - crypto: rsassa-pkcs1 - reject undersized keys when signing (Denis Aleksandrov) [RHEL-319046] {CVE-2026-139706}
+        - scsi: target: iscsi: Check for existing sessions only after authentication (CKI Backport Bot) [RHEL-325477] {CVE-2026-143507}
+        - nvmet-tcp: limit the connections accepted per work run (CKI Backport Bot) [RHEL-323087] {CVE-2026-143284}
+        - wifi: mac80211: drain link readers before stopping removed links (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-143068}
+        - wifi: mac80211: mesh: don't linearize SKBs unnecessarily (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-143216}
+        - wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers (Jose Ignacio Tornos Martinez) [RHEL-321604 RHEL-321823] {CVE-2026-143070}
+        - wifi: mt76: fix out-of-bounds access in mmio copy helpers (Jose Ignacio Tornos Martinez) [RHEL-293107 RHEL-321604] {CVE-2026-90369}
+        - wifi: mac80211: fix use-after-free on TTLM disconnect (Jose Ignacio Tornos Martinez) [RHEL-321604 RHEL-321703] {CVE-2026-143063}
+        - wifi: mac80211: fix use-after-free when MLO link setup is rolled back (Jose Ignacio Tornos Martinez) [RHEL-321604 RHEL-321792] {CVE-2026-143069}
+        - wifi: ath12k: validate MAC/PHY capability count before saving (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-138852}
+        - wifi: mt76: take rcu_read_lock in the USB/SDIO tx completion path (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-138885}
+        - wifi: mt76: mt76x02: validate TX-status rate index before mac80211 handoff (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-142844}
+        - wifi: ath9k: delete channel-context timers on deinit (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-99452}
+        - wifi: rtw88: sdio: zero the padding added to a TX transfer (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139688}
+        - wifi: ath12k: fix DMA unwind for ext MSDU descriptor retry (Jose Ignacio Tornos Martinez) [RHEL-321203 RHEL-321604] {CVE-2026-139738}
+        - wifi: ath12k: fix stale skb pointers after aligned TX payload shift (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-142930}
+        - wifi: ath11k: fix locking problem in ath11k_dp_rx_tid_del_func() (Jose Ignacio Tornos Martinez) [RHEL-318816 RHEL-321604] {CVE-2026-139739}
+        - wifi: ath11k: fix unbalanced IRQ enable/disable during suspend/resume (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139761}
+        - wifi: ath11k: unregister PM notifier on QMI init failure path (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139761}
+        - wifi: ath11k: disable interrupts during firmware crash recovery (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139763}
+        - wifi: ath11k: implement CE interrupt enable/disable for AHB (Jose Ignacio Tornos Martinez) [RHEL-321604] {CVE-2026-139763}
+        - dm snapshot: split discards on chunk boundaries (CKI Backport Bot) [RHEL-321674] {CVE-2026-143020}
+        - mm/vma: avoid spurious write locks when mm->mm_lock_seq overflows (Rafael Aquini) [RHEL-319674] {CVE-2026-139786}
+        - nvmet: prevent double-free after metadata SGL allocation failure (CKI Backport Bot) [RHEL-319562] {CVE-2026-139159}
+        - nvmet: don't clear sq->ctrl for a Connect with sqsize 0 (CKI Backport Bot) [RHEL-319523] {CVE-2026-139149}
+        - ceph: clamp the inline data length in ceph_fill_inline_data() (Ilya Dryomov) [RHEL-312392] {CVE-2026-99590}
+        - ceph: only d_add() negative dentries when they are unhashed (Ilya Dryomov) [RHEL-227163] {CVE-2026-46052}
+        - ceph: fix UAF in check_new_map() on session freed during unlock (CKI Backport Bot) [RHEL-294201] {CVE-2026-89654}
+        - ceph: fix integer overflow in the snap trace bounds check (CKI Backport Bot) [RHEL-309430] {CVE-2026-99304}
+        - futex: Use correct exit on failure from futex_hash_allocate_default() (CKI Backport Bot) [RHEL-309181] {CVE-2025-39976}
+        - perf/x86/amd/brs: Fix kernel address leakage (Anubhav Shelat) [RHEL-301378] {CVE-2026-72237}
+        - perf/x86/amd/lbr: Fix kernel address leakage (Anubhav Shelat) [RHEL-301378] {CVE-2026-72237}
+        - libceph: Avoid using invalid osd indices from primary_temp (CKI Backport Bot) [RHEL-295152] {CVE-2026-80558}
+        - xdp: reject clones that overrun skb_shared_info tailroom (CKI Backport Bot) [RHEL-301719] {CVE-2026-74616}
+    FixedIn:
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-abi-stablelists
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-core
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-cross-headers
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-core
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-devel
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-devel-matched
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-modules
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-modules-core
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-modules-extra
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-uki-virt
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-devel
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-devel-matched
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-doc
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-headers
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules-core
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules-extra
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-tools
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-tools-libs
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-tools-libs-devel
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-uki-virt
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: kernel-uki-virt-addons
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: libperf
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: perf
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: python3-perf
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: rtla
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-16"
+            Kind: advisory
+          Module: null
+          Name: rv
+          NamespaceName: ol:9
+          Version: 0:5.14.0-741.36.1.el9_9
+          VersionFormat: rpm
+    Link: https://linux.oracle.com/errata/ELSA-2026-116455.html
+    Metadata:
+        CVE:
+            - Link: https://linux.oracle.com/cve/CVE-2026-139149.html
+              Name: CVE-2026-139149
+            - Link: https://linux.oracle.com/cve/CVE-2026-139159.html
+              Name: CVE-2026-139159
+            - Link: https://linux.oracle.com/cve/CVE-2026-139706.html
+              Name: CVE-2026-139706
+            - Link: https://linux.oracle.com/cve/CVE-2026-139738.html
+              Name: CVE-2026-139738
+            - Link: https://linux.oracle.com/cve/CVE-2026-139739.html
+              Name: CVE-2026-139739
+            - Link: https://linux.oracle.com/cve/CVE-2026-139786.html
+              Name: CVE-2026-139786
+            - Link: https://linux.oracle.com/cve/CVE-2026-143020.html
+              Name: CVE-2026-143020
+            - Link: https://linux.oracle.com/cve/CVE-2026-143063.html
+              Name: CVE-2026-143063
+            - Link: https://linux.oracle.com/cve/CVE-2026-143069.html
+              Name: CVE-2026-143069
+            - Link: https://linux.oracle.com/cve/CVE-2026-143070.html
+              Name: CVE-2026-143070
+            - Link: https://linux.oracle.com/cve/CVE-2026-143284.html
+              Name: CVE-2026-143284
+            - Link: https://linux.oracle.com/cve/CVE-2026-143507.html
+              Name: CVE-2026-143507
+            - Link: https://linux.oracle.com/cve/CVE-2026-143532.html
+              Name: CVE-2026-143532
+            - Link: https://linux.oracle.com/cve/CVE-2026-46052.html
+              Name: CVE-2026-46052
+            - Link: https://linux.oracle.com/cve/CVE-2026-72066.html
+              Name: CVE-2026-72066
+            - Link: https://linux.oracle.com/cve/CVE-2026-74481.html
+              Name: CVE-2026-74481
+            - Link: https://linux.oracle.com/cve/CVE-2026-74616.html
+              Name: CVE-2026-74616
+            - Link: https://linux.oracle.com/cve/CVE-2026-80558.html
+              Name: CVE-2026-80558
+            - Link: https://linux.oracle.com/cve/CVE-2026-80789.html
+              Name: CVE-2026-80789
+            - Link: https://linux.oracle.com/cve/CVE-2026-89654.html
+              Name: CVE-2026-89654
+            - Link: https://linux.oracle.com/cve/CVE-2026-90369.html
+              Name: CVE-2026-90369
+            - Link: https://linux.oracle.com/cve/CVE-2026-99304.html
+              Name: CVE-2026-99304
+            - Link: https://linux.oracle.com/cve/CVE-2026-99590.html
+              Name: CVE-2026-99590
+        Issued: "2026-12-16"
+        RefId: ELSA-2026-116455
+    Name: ELSA-2026-116455
+    NamespaceName: ol:9
+    Severity: High
