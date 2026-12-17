@@ -1328,6 +1328,7 @@ affected:
         - 6.1.0-49
         - 6.1.0-5
         - 6.1.0-50
+        - 6.1.0-51
         - 6.1.0-6
         - 6.1.0-7
         - 6.1.0-8
@@ -1472,7 +1473,7 @@ details: |-
 
     An unauthenticated request can make any code path that re-serializes attacker-influenced data with `qs.stringify` (for example, rebuilding a query string from `req.query` for a redirect or an upstream request, or serializing a parsed JSON body) throw synchronously. In a typical Node.js HTTP framework the throw is caught by the framework error boundary and the affected request returns a 500; the process survives and other requests are unaffected. Where the call runs outside an error boundary, such as an `async` Express 4 handler (where the throw becomes an unhandled promise rejection) or a background job, the process exits, so the impact in that case depends on the application error handling rather than on qs.
 id: DHI-6cuw-is5c-j5q5-kdx3
-modified: "2026-12-15T23:11:14Z"
+modified: "2026-12-16T05:51:22Z"
 published: "2026-11-12T00:42:35Z"
 references:
     - type: ADVISORY

@@ -15,9 +15,10 @@ affected:
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in config_input() in libavfilter/af_vibrato.c that stores the wave table size computed from the sample rate and the f option in an int without a range check. Attackers who supply audio with a very high sample rate to a vibrato filter with a low frequency can make the size truncate to a tiny allocation, so filter_frame() reads past the wave table and crashes the process or leaks heap memory into the output.
 id: DHI-vnof-apxd-rkgz-j2qm
-modified: "2026-12-14T19:29:16Z"
+modified: "2026-12-16T16:35:05Z"
 published: "2026-12-13T22:34:58Z"
 references:
     - type: ADVISORY

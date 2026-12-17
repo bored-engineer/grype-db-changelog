@@ -25,6 +25,24 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: sqlite
+        purl: pkg:apk/dhi/sqlite
+      ranges:
+        - events:
+            - introduced: 3.53.2-r0
+          type: ECOSYSTEM
+      versions:
+        - 3.53.2-r0
+        - 3.53.4-r0
+        - 3.53.4-r1
+        - 3.54.1-r0
+        - 3.54.1-r1
+        - 3.54.1-r2
+        - 3.54.1-r3
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: sqlite3
         purl: pkg:deb/dhi/sqlite3
@@ -52,7 +70,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.
 id: DHI-w2to-hiel-kouj-beld
-modified: "2026-12-07T14:54:36Z"
+modified: "2026-12-16T22:08:24Z"
 published: "2026-11-19T22:00:30Z"
 references:
     - type: ADVISORY

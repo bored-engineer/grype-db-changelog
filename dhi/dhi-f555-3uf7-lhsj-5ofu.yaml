@@ -1,0 +1,59 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: sqlite3
+        purl: pkg:deb/dhi/sqlite3
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.46.1-7+deb13u1+dhi0
+        - 3.46.1-7+deb13u1+dhi1
+        - 3.46.1-7+deb13u1+dhi2
+        - 3.46.1-7+deb13u1dhi0
+        - 3.46.1-7+deb13u2+dhi0
+        - 3.46.1-7+deb13u2+dhi1
+        - 3.46.1-7+deb13u2+dhi2
+        - 3.46.1-7+deb13u2+dhi3
+        - 3.46.1-7+deb13u2+dhi4
+        - 3.46.1-7+deb13u2+dhi5
+        - 3.46.1-7+deb13u2+dhi6
+        - 3.46.1-7+deb13u2+dhi7
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: |-
+    SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension that allows attackers able to execute SQL statements to read freed heap memory via exhausted ORDER BY rank cursors. Attackers can call an auxiliary function such as highlight() with a column value equal to the exhausted cursor's ID, walking a stale position list to disclose heap contents or crash the process.
+
+    ---
+    - sqlite3 <unfixed>
+    https://sqlite.org/bugs/forumpost/85a5ac063a
+    https://sqlite.org/src/info/c4b3ee0d69
+    https://github.com/sqlite/sqlite/commit/3504ed01978e059f6cdc1610d91e6ce77b59cd2b
+id: DHI-f555-3uf7-lhsj-5ofu
+modified: "2026-12-16T21:28:58Z"
+published: "2026-12-16T14:18:34Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-152923
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-f555-3uf7-lhsj-5ofu
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-152923
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-152923
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L2983-L3005
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L898-L906
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/commit/3504ed01978e059f6cdc1610d91e6ce77b59cd2b
+schema_version: 1.8.0
+summary: SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension that allows attackers able to…
+upstream:
+    - CVE-2026-152923

@@ -15,9 +15,10 @@ affected:
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in the hflip filter in libavfilter/vf_hflip.c that halves the width of Bayer frames, so a 1-pixel-wide frame gets a width of 0 and the source row pointer points before the frame buffer. On x86 builds, where an SIMD routine processes the row without a width check, attackers can supply 1-pixel-wide Bayer video to make the filter read before the input buffer, crashing the process or leaking adjacent heap memory into the output image.
 id: DHI-tj7l-qr73-6e5t-anex
-modified: "2026-12-14T19:29:16Z"
+modified: "2026-12-16T16:35:05Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

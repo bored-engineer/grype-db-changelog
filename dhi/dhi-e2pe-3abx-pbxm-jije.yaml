@@ -25,6 +25,24 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: sqlite
+        purl: pkg:apk/dhi/sqlite
+      ranges:
+        - events:
+            - introduced: 3.53.2-r0
+          type: ECOSYSTEM
+      versions:
+        - 3.53.2-r0
+        - 3.53.4-r0
+        - 3.53.4-r1
+        - 3.54.1-r0
+        - 3.54.1-r1
+        - 3.54.1-r2
+        - 3.54.1-r3
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: sqlite3
         purl: pkg:deb/dhi/sqlite3
@@ -52,7 +70,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite before 3.54.0 contains an authorization bypass vulnerability in lookupName() that invokes the authorizer only for the first joined table's USING column. Attackers able to submit SQL can query a shared USING column in a RIGHT or FULL JOIN to read columns denied via sqlite3_set_authorizer() SQLITE_READ restrictions.
 id: DHI-e2pe-3abx-pbxm-jije
-modified: "2026-12-01T16:58:09Z"
+modified: "2026-12-16T22:08:24Z"
 published: "2026-11-19T22:00:30Z"
 references:
     - type: ADVISORY

@@ -7,8 +7,15 @@ affected:
         name: shadow
         purl: pkg:deb/dhi/shadow
       ranges:
-        - events:
-            - introduced: 1:4.17.4-2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-15"
+                      kind: advisory
+                      version: 1:4.17.5-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1:4.17.5-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 1:4.17.4-2+deb13u0+dhi1
@@ -18,17 +25,24 @@ affected:
         - 1:4.17.4-2dhi0
         - 1:4.17.5-0+deb13u1
 details: |-
-    - shadow 1:4.20.5-1
-    https://github.com/shadow-maint/shadow/pull/1841
-    https://github.com/Hexxit6/lpe-prefix-symlink/blob/main/exploit.py
-    https://gitlab.freedesktop.org/accountsservice/accountsservice/-/work_items/157
-    https://lists.sr.ht/~hallyn/shadow/%3CayEjuFdYT7j0_IQ_@devuan%3E
+    A flaw was found in shadow-utils. The prefix option processing in the account
+    management utilities scans the full command line for the "--prefix" option before
+    parsing their normal options, and confuses an attacker-controlled argument that
+    begins with "--prefix=" as the filesystem prefix for account databases. A local
+    attacker able to control a string that a privileged process passes as an argument
+    to usermod, such as a user's real name stored by AccountsService, could use this
+    flaw, along with a symbolic link race, to overwrite the system password file and
+    gain root privileges.
 id: DHI-tfrm-zubl-abip-hvzk
-modified: "2026-12-15T23:22:57Z"
+modified: "2026-12-16T22:06:06Z"
 published: "2026-12-15T16:12:18Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-150246
+    - type: ADVISORY
+      url: https://access.redhat.com/security/cve/CVE-2026-150246
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-150246
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-tfrm-zubl-abip-hvzk
     - type: ADVISORY
@@ -36,6 +50,9 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-150246
 schema_version: 1.8.0
-summary: '- shadow 1:4.20.5-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+      type: CVSS_V3
+summary: A flaw was found in shadow-utils. The prefix option processing in the account
 upstream:
     - CVE-2026-150246

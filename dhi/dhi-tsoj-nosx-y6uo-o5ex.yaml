@@ -1,17 +1,4 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: libclone-perl
-        purl: pkg:deb/dhi/libclone-perl
-      ranges:
-        - events:
-            - introduced: 0.47-1+deb13u0+dhi0
-          type: ECOSYSTEM
-      versions:
-        - 0.47-1+deb13u0+dhi0
 details: |-
     Clone versions from 0.48_07 before 0.52 for Perl corrupt hash keys containing non-ASCII bytes when cloning a threads::shared hash.
 
@@ -21,7 +8,7 @@ details: |-
 
     In the copy, a byte-string key with non-ASCII bytes becomes a different key if those bytes are valid UTF-8, and malformed UTF-8 if not. Lookups by the original keys miss, distinct keys can merge, and a malformed key may be read past its end.
 id: DHI-tsoj-nosx-y6uo-o5ex
-modified: "2026-12-15T19:44:41Z"
+modified: "2026-12-16T15:49:29Z"
 published: "2026-12-15T19:44:41Z"
 references:
     - type: ADVISORY
@@ -34,3 +21,4 @@ schema_version: 1.8.0
 summary: Clone versions from 0.48_07 before 0.52 for Perl corrupt hash keys containing non-ASCII bytes when cloning a…
 upstream:
     - CVE-2026-151076
+withdrawn: "2026-12-16T15:49:29Z"

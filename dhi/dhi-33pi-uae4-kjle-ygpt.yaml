@@ -1,7 +1,39 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: cups
+        purl: pkg:apk/dhi/cups
+      ranges:
+        - events:
+            - introduced: 2.4.13-r0
+          type: ECOSYSTEM
+      versions:
+        - 2.4.13-r0
+        - 2.4.16-r0
+        - 2.4.18-r0
+        - 2.4.18-r1
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: cups
+        purl: pkg:apk/dhi/cups
+      ranges:
+        - events:
+            - introduced: 2.4.18-r0
+          type: ECOSYSTEM
+      versions:
+        - 2.4.18-r0
+        - 2.4.19-r0
+        - 2.4.20-r0
+        - 2.4.20-r1
+        - 2.4.20-r2
 details: A flaw was found in CUPS. The cupsd service does not properly handle stalled connections when processing chunked HTTP requests, which can lead to a denial of service (DoS). An attacker able to connect to the service—locally by default, or remotely if network access is enabled—can open multiple connections and deliberately withhold request data. This exhausts the available connection pool, preventing legitimate users from accessing the printing service.
 id: DHI-33pi-uae4-kjle-ygpt
-modified: "2026-12-14T06:49:10Z"
+modified: "2026-12-16T20:48:34Z"
 published: "2026-12-08T18:47:40Z"
 references:
     - type: ADVISORY
@@ -41,6 +73,8 @@ references:
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-118978
     - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-118978
+    - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-118978
 schema_version: 1.8.0
 severity:
@@ -49,4 +83,3 @@ severity:
 summary: A flaw was found in CUPS. The cupsd service does not properly handle stalled connections when processing chunked HTTP…
 upstream:
     - CVE-2026-118978
-withdrawn: "2026-12-14T06:49:10Z"

@@ -3,6 +3,21 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: cups
+        purl: pkg:apk/dhi/cups
+      ranges:
+        - events:
+            - introduced: 2.4.13-r0
+          type: ECOSYSTEM
+      versions:
+        - 2.4.13-r0
+        - 2.4.16-r0
+        - 2.4.18-r0
+        - 2.4.18-r1
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: cups
         purl: pkg:apk/dhi/cups
@@ -45,7 +60,7 @@ affected:
         - 2.4.10-3+deb13u2dhi0
 details: An argument injection flaw was found in CUPS. When email notification is configured, the CUPS scheduler accepts printer subscription requests that supply a mailto notify-recipient-uri. The mailto notifier passes the recipient address to the configured sendmail program without ensuring it cannot be interpreted as command-line options. A remote attacker who can reach the CUPS service could supply a crafted recipient value starting with "-" to influence sendmail behavior. Successful exploitation depends on the installed mail transfer agent and CUPS network exposure, and may lead to execution of attacker-controlled commands with the privileges of the CUPS service user.
 id: DHI-mjqu-hiez-6k7s-533b
-modified: "2026-11-20T04:17:41Z"
+modified: "2026-12-16T20:49:32Z"
 published: "2026-11-11T16:04:58Z"
 references:
     - type: ADVISORY

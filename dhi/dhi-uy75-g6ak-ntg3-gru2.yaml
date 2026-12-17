@@ -1,21 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Alpine:3.24
-        name: libxslt
-        purl: pkg:apk/dhi/libxslt
-      ranges:
-        - events:
-            - introduced: 1.1.43-r3
-          type: ECOSYSTEM
-      versions:
-        - 1.1.43-r3
-        - 1.1.43-r4
 details: Uncontrolled recursion in XPath evaluation in libxml2 up to and including version 2.9.14 allows a local attacker to cause a stack overflow via crafted expressions. XPath processing functions `xmlXPathRunEval`, `xmlXPathCtxtCompile`, and `xmlXPathEvalExpr` were resetting recursion depth to zero before making potentially recursive calls. When such functions were called recursively this could allow for uncontrolled recursion and lead to a stack overflow. These functions now preserve recursion depth across recursive calls, allowing recursion depth to be controlled.
 id: DHI-uy75-g6ak-ntg3-gru2
-modified: "2026-12-14T21:39:22Z"
+modified: "2026-12-16T05:06:09Z"
 published: "2026-12-14T21:39:22Z"
 references:
     - type: ADVISORY
@@ -65,3 +51,4 @@ severity:
 summary: Uncontrolled recursion in XPath evaluation in libxml2 up to and including version 2.9.14 allows a local attacker to…
 upstream:
     - CVE-2025-9714
+withdrawn: "2026-12-16T05:06:09Z"

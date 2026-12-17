@@ -1543,15 +1543,21 @@ affected:
         name: data-prepper
         purl: pkg:deb/dhi/data-prepper
       ranges:
-        - events:
-            - introduced: 2.16.0-1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2.16.0-13
+          events:
+            - introduced: "0"
+            - fixed: 2.16.0-13
           type: ECOSYSTEM
       versions:
         - 2.16.0-1
         - 2.16.0-10
         - 2.16.0-11
         - 2.16.0-12
-        - 2.16.0-13
         - 2.16.0-3
         - 2.16.0-4
         - 2.16.0-5
@@ -1559,13 +1565,6 @@ affected:
         - 2.16.0-7
         - 2.16.0-8
         - 2.16.0-9
-        - 2.17.0-0
-        - 2.17.0-1
-        - 2.17.0-2
-        - 2.17.0-3
-        - 2.17.0-4
-        - 2.17.1-0
-        - 2.17.1-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -3195,7 +3194,7 @@ affected:
         - 3.9.7-4
 details: snappy-java through 1.1.10.8 contains a buffer overflow vulnerability in typed Snappy.uncompress*Array methods that allocate output arrays by dividing uncompressed length by element size but pass the undivided length to native code. Attackers controlling compressed input can cause misaligned length values to write past array bounds with attacker-controlled bytes, corrupting heap memory.
 id: DHI-mpg5-wjer-caw2-htuy
-modified: "2026-12-15T23:55:08Z"
+modified: "2026-12-16T13:55:15Z"
 published: "2026-11-13T17:02:28Z"
 references:
     - type: ADVISORY

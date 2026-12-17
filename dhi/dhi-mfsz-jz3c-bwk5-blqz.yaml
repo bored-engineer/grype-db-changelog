@@ -8,7 +8,7 @@ affected:
         purl: pkg:apk/dhi/curl
       ranges:
         - events:
-            - introduced: 8.20.0-r1
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 8.20.0-r1
@@ -16,6 +16,7 @@ affected:
         - 8.22.0-r0
         - 8.22.0-r1
         - 8.23.0-r0
+        - 8.23.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -23,8 +24,15 @@ affected:
         name: curl
         purl: pkg:deb/dhi/curl
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-09"
+                      kind: advisory
+                      version: 8.14.1-2+deb13u7+dhi3
+          events:
             - introduced: "0"
+            - fixed: 8.14.1-2+deb13u7+dhi3
           type: ECOSYSTEM
       versions:
         - 8.14.1-2+deb13u2dhi2
@@ -41,9 +49,6 @@ affected:
         - 8.14.1-2+deb13u7+dhi0
         - 8.14.1-2+deb13u7+dhi1
         - 8.14.1-2+deb13u7+dhi2
-        - 8.14.1-2+deb13u7+dhi3
-        - 8.14.1-2+deb13u7+dhi4
-        - 8.19.0-dhi1
 details: |-
     - curl 8.24.0~rc1-1
     [trixie] - curl <no-dsa> (Minor issue; will be fixed via point release)
@@ -52,7 +57,7 @@ details: |-
     Introduced with: https://github.com/curl/curl/commit/14bcea074a78227248b00bb6fb22462e0c1b65aa (curl-8_7_0)
     Fixed by: https://github.com/curl/curl/commit/acf8a65be79d0757f592f33662aea0d272b744f0 (rc-8_24_0-1)
 id: DHI-mfsz-jz3c-bwk5-blqz
-modified: "2026-12-15T13:44:52Z"
+modified: "2026-12-16T10:20:55Z"
 published: "2026-12-09T14:02:03Z"
 references:
     - type: ADVISORY
