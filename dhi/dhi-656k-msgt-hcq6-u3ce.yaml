@@ -3,6 +3,49 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: busybox
+        purl: pkg:apk/dhi/busybox
+      ranges:
+        - events:
+            - introduced: 1.37.0
+          type: ECOSYSTEM
+      versions:
+        - 1.37.0
+        - 1.37.0-r30
+        - 1.37.0-r31
+        - 1.37.0-r32
+        - 1.37.0_git20260210-r30
+        - 1.37.0_git20260210-r31
+        - 1.37.0_git20260212-r31
+        - 1.37.0_git20260817-r32
+        - 1.37.0_git20261126-r33
+        - 1.37.0_git20261201-r34
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: busybox
+        purl: pkg:apk/dhi/busybox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 1.37.0_git20260817-r33
+          events:
+            - introduced: "0"
+            - fixed: 1.37.0_git20260817-r33
+          type: ECOSYSTEM
+      versions:
+        - 1.37.0-r32
+        - 1.37.0-r33
+        - 1.37.0_git20260605-r32
+        - 1.37.0_git20260813-r32
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: busybox
         purl: pkg:deb/dhi/busybox
@@ -20,6 +63,10 @@ affected:
       versions:
         - 1:1.37.0-6+b7dhi0
         - 1:1.37.0-6dhi0
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
 details: |-
     A heap overflow in the evalcommand() function (shell/ash.c) of Busybox v1.38.0 allows attackers to cause a Denial of Service (DoS) via supplying a crafted input.
 
@@ -28,7 +75,7 @@ details: |-
     [trixie] - busybox <no-dsa> (Minor issue)
     https://lists.busybox.net/pipermail/busybox/2026-June/092354.html
 id: DHI-656k-msgt-hcq6-u3ce
-modified: "2026-12-02T11:45:19Z"
+modified: "2026-12-17T19:43:21Z"
 published: "2026-12-02T11:51:34Z"
 references:
     - type: ADVISORY

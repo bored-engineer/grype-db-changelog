@@ -25,13 +25,9 @@ affected:
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-details: |-
-    - qemu 1:11.1.2+ds-1
-    [trixie] - qemu <no-dsa> (Minor issue)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/f39ebe53c3f319132cfb60030de12c8547426ace (v11.1.2)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/e6d0120e039a961392eea2c566a4b110884a1b60 (v10.0.14)
+details: A flaw was found in QEMU's QXL display device. The CREATE_PRIMARY surface creation path does not validate that the guest-controlled stride is at least width * bytes_per_pixel. A stride smaller than expected causes the display refresh to read past the allocated QXL RAM region.
 id: DHI-4pmj-zko6-ncju-kfxc
-modified: "2026-12-08T21:54:03Z"
+modified: "2026-12-17T02:29:41Z"
 published: "2026-11-30T23:16:26Z"
 references:
     - type: ADVISORY
@@ -49,12 +45,17 @@ references:
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2/ALAS-2026-4027.html
     - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-16271
+    - type: ADVISORY
       url: https://scout.docker.com/v/DHI-4pmj-zko6-ncju-kfxc
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-16271
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-16271
 schema_version: 1.8.0
-summary: '- qemu 1:11.1.2+ds-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:H
+      type: CVSS_V3
+summary: A flaw was found in QEMU's QXL display device. The CREATE_PRIMARY surface creation path does not validate that the…
 upstream:
     - CVE-2026-16271

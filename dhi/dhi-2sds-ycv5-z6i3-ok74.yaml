@@ -6,13 +6,29 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: nginx
         purl: pkg:apk/dhi/nginx
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.28.2-r0
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.29.5-r0
+          events:
+            - introduced: "0"
+            - fixed: 1.28.2-r0
+            - introduced: 1.29.4-r0
+            - fixed: 1.29.5-r0
+          type: ECOSYSTEM
       versions:
         - 1.28.0-r8
         - 1.28.1-r0
         - 1.29.4-r0
 details: 'A vulnerability exists in NGINX OSS and NGINX Plus when configured to proxy to upstream Transport Layer Security (TLS) servers. An attacker with a man-in-the-middle (MITM) position on the upstream server side—along with conditions beyond the attacker''s control—may be able to inject plain text data into the response from an upstream proxied server.  Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.'
 id: DHI-2sds-ycv5-z6i3-ok74
-modified: "2026-12-11T00:13:08Z"
+modified: "2026-12-17T19:44:07Z"
 published: "2026-11-11T16:35:22Z"
 references:
     - type: ADVISORY

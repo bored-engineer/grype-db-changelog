@@ -28,14 +28,9 @@ affected:
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-details: |-
-    - qemu 1:11.1.0+ds-1
-    [trixie] - qemu 1:10.0.13+ds-0+deb13u1
-    https://gitlab.com/qemu-project/qemu/-/work_items/3938
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/5cc182ba39a3ca8ec9ba0576de9696be76dc087d (v11.1.0-rc2)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/a7f027cff81c8047707d574f0e4ec57e66c63452 (v11.0.4)
+details: A use-after-free vulnerability was found in QEMU's virtio-pmem device. A guest can submit a flush request and then trigger an ACPI PCI hot-unplug of the same device, causing the pending thread-pool flush completion to access a freed virtqueue.
 id: DHI-einw-kmz3-sbvj-czzr
-modified: "2026-12-12T18:20:56Z"
+modified: "2026-12-17T02:32:47Z"
 published: "2026-11-12T02:28:09Z"
 references:
     - type: ADVISORY
@@ -57,12 +52,17 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-500647.html
     - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-63323
+    - type: ADVISORY
       url: https://scout.docker.com/v/DHI-einw-kmz3-sbvj-czzr
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-63323
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-63323
 schema_version: 1.8.0
-summary: '- qemu 1:11.1.0+ds-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A use-after-free vulnerability was found in QEMU's virtio-pmem device. A guest can submit a flush request and then…
 upstream:
     - CVE-2026-63323

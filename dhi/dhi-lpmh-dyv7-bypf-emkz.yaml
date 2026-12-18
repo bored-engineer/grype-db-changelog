@@ -6,6 +6,22 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: nginx
         purl: pkg:apk/dhi/nginx
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.28.3-r11
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.29.8-r9
+          events:
+            - introduced: "0"
+            - fixed: 1.28.3-r11
+            - introduced: 1.29.4-r0
+            - fixed: 1.29.8-r9
+          type: ECOSYSTEM
       versions:
         - 1.28.0-r8
         - 1.28.1-r0
@@ -19,16 +35,51 @@ affected:
         - 1.28.3-r5
         - 1.28.3-r6
         - 1.28.3-r7
+        - 1.28.3-r9
         - 1.29.4-r0
+        - 1.29.5-r0
+        - 1.29.5-r1
+        - 1.29.6-r1
+        - 1.29.7-r0
+        - 1.29.7-r1
+        - 1.29.8-r0
+        - 1.29.8-r1
+        - 1.29.8-r2
+        - 1.29.8-r3
+        - 1.29.8-r4
+        - 1.29.8-r5
+        - 1.29.8-r6
+        - 1.29.8-r7
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: nginx-mainline
         purl: pkg:apk/dhi/nginx-mainline
+      ranges:
+        - events:
+            - introduced: 1.28.2-r0
+          type: ECOSYSTEM
       versions:
         - 1.28.2-r0
         - 1.29.4-r0
+        - 1.29.5-r0
+        - 1.29.5-r1
+        - 1.29.6-r1
+        - 1.29.7-r0
+        - 1.29.7-r1
+        - 1.29.8-r0
+        - 1.29.8-r1
+        - 1.29.8-r2
+        - 1.29.8-r3
+        - 1.29.8-r4
+        - 1.29.8-r5
+        - 1.29.8-r6
+        - 1.29.8-r7
+        - 1.29.8-r9
+        - 1.31.10-r0
+        - 1.31.11-r0
+        - 1.31.11-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -67,7 +118,7 @@ affected:
         purl: pkg:apk/dhi/nginx
       ranges:
         - events:
-            - introduced: 1.31.3-r2
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.28.3-r0
@@ -80,6 +131,8 @@ affected:
         - 1.30.4-r5
         - 1.30.4-r6
         - 1.30.5-r4
+        - 1.31.2-r0
+        - 1.31.2-r1
         - 1.31.3-r2
         - 1.31.3-r3
         - 1.31.4-r4
@@ -91,9 +144,29 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: nginx-mainline
         purl: pkg:apk/dhi/nginx-mainline
+      ranges:
+        - events:
+            - introduced: 1.29.8-r0
+          type: ECOSYSTEM
       versions:
         - 1.29.8-r0
         - 1.29.8-r1
+        - 1.31.10-r0
+        - 1.31.11-r0
+        - 1.31.11-r1
+        - 1.31.2-r0
+        - 1.31.2-r1
+        - 1.31.2-r2
+        - 1.31.3-r2
+        - 1.31.3-r3
+        - 1.31.4-r4
+        - 1.31.5-r4
+        - 1.31.6-r4
+        - 1.31.7-r4
+        - 1.31.8-r4
+        - 1.31.8-r5
+        - 1.31.9-r5
+        - 1.31.9-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -127,6 +200,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: nginx
         purl: pkg:deb/dhi/nginx
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.26.3-3+deb13u9+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 1.26.3-3+deb13u9+dhi1
+          type: ECOSYSTEM
       versions:
         - 1.26.3-3+deb13u2dhi0
         - 1.26.3-3+deb13u5+dhi0
@@ -137,7 +221,6 @@ affected:
         - 1.26.3-3+deb13u7+dhi1
         - 1.26.3-3+deb13u7+dhi2
         - 1.26.3-3+deb13u9+dhi0
-        - 1.26.3-3+deb13u9+dhi1
 details: |-
     A vulnerability exists in NGINX Plus and NGINX Open Source when a location is configured that uses the alias directive together with rewrite and a set or return directive referencing the $request_filename variable. Alternatively, the same result could be achieved when the $request_filename variable is used in an access log format directive. An unauthenticated attacker along with conditions beyond their control can exploit this vulnerability by sending crafted HTTP requests. This may cause a heap buffer overflow in the NGINX worker process leading to a restart. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.
 
@@ -149,7 +232,7 @@ details: |-
 
     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.
 id: DHI-lpmh-dyv7-bypf-emkz
-modified: "2026-12-11T03:17:36Z"
+modified: "2026-12-17T20:10:19Z"
 published: "2026-11-11T18:21:55Z"
 references:
     - type: ADVISORY

@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a heap out-of-bounds write vulnerability in the remap slice functions in libavfilter/vf_v360.c that round the second view's chroma offset and the per-view chroma size up separately for side-by-side and top-bottom stereo output. Attackers who can set out_stereo and an odd per-eye output size on a chroma-subsampled format can make the second view write one chroma row or column past the plane, corrupting heap memory and causing crashes or possibly code execution.
 id: DHI-x3eo-vvg6-k7fr-bz5o
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-17T22:13:12Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

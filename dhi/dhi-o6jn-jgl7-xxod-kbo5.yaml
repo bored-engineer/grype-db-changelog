@@ -28,14 +28,9 @@ affected:
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-details: |-
-    - qemu 1:11.0.3+ds-1
-    [trixie] - qemu 1:10.0.12+ds-0+deb13u1
-    https://gitlab.com/qemu-project/qemu/-/work_items/3995
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/1e54185745ba896af2beb5259b61ba6473e9881e (v11.0.3)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/6970b91d905f72ba952c4d224ab8d6192ef9b39d (v10.0.12)
+details: A flaw was found in QEMU's USB redirection subsystem. A malicious usbredir peer can send an ep_info message resetting max_packet_size to 0 after bulk receiving has started. The splitting loop in usbredir_buffered_bulk_packet() increments by max_packet_size, causing an infinite loop. For FTDI-quirk devices, actual_length % maxp causes a divide-by-zero.
 id: DHI-o6jn-jgl7-xxod-kbo5
-modified: "2026-12-05T17:07:50Z"
+modified: "2026-12-17T22:44:44Z"
 published: "2026-11-12T02:28:09Z"
 references:
     - type: ADVISORY
@@ -59,12 +54,17 @@ references:
     - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2/ALAS-2026-3866.html
     - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-63319
+    - type: ADVISORY
       url: https://scout.docker.com/v/DHI-o6jn-jgl7-xxod-kbo5
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-63319
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-63319
 schema_version: 1.8.0
-summary: '- qemu 1:11.0.3+ds-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:C/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A flaw was found in QEMU's USB redirection subsystem. A malicious usbredir peer can send an ep_info message resetting…
 upstream:
     - CVE-2026-63319

@@ -25,6 +25,26 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: busybox
+        purl: pkg:apk/dhi/busybox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.37.0_git20260605-r32
+          events:
+            - introduced: "0"
+            - fixed: 1.37.0_git20260605-r32
+          type: ECOSYSTEM
+      versions:
+        - 1.37.0-r32
+        - 1.37.0-r33
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: busybox
         purl: pkg:deb/dhi/busybox
@@ -48,7 +68,7 @@ database_specific:
         - legacy_package_image_owner
 details: BusyBox wget thru 1.3.7 accepted raw CR (0x0D)/LF (0x0A) and other C0 control bytes in the HTTP request-target (path/query), allowing the request line to be split and attacker-controlled headers to be injected. To preserve the HTTP/1.1 request-line shape METHOD SP request-target SP HTTP/1.1, a raw space (0x20) in the request-target must also be rejected (clients should use %20).
 id: DHI-3du3-isxv-qrki-ffnu
-modified: "2026-12-01T11:23:10Z"
+modified: "2026-12-17T21:38:38Z"
 published: "2026-11-19T01:11:55Z"
 references:
     - type: ADVISORY

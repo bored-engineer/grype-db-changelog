@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a heap out-of-bounds write vulnerability in config_input() in libavfilter/vf_dctdnoiz.c that computes the processing width without checking that the video is at least one block wide. Attackers who can set an overlap that gives a step greater than 1 and supply video narrower than the block size can make the processing width exceed the frame width, leading to a negative-size border copy and out-of-bounds writes that crash the process or possibly allow code execution.
 id: DHI-7t5y-jznn-v4l3-wzxd
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-17T21:42:44Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

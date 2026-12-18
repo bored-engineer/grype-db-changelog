@@ -27,9 +27,11 @@ affected:
         - 1:10.0.8+ds-0+deb13u1dhi0
 details: A flaw was found in QEMU's QXL display device emulation. The qxl_blit() function in hw/display/qxl-render.c uses the guest-provided abs_stride to advance the destination pointer into the host DisplaySurface buffer. A privileged guest user can craft a QXL primary surface with a large stride value that passes validation but causes qxl_blit() to write past the end of the DisplaySurface allocation, corrupting the QEMU host process heap with attacker-controlled data.
 id: DHI-bjig-73wx-bi5g-cflz
-modified: "2026-12-16T15:25:17Z"
+modified: "2026-12-17T02:29:41Z"
 published: "2026-12-15T23:56:35Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-15251
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-15251
     - type: ADVISORY
@@ -38,6 +40,8 @@ references:
       url: https://scout.docker.com/v/DHI-bjig-73wx-bi5g-cflz
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-15251
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-15251
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:C/C:N/I:L/A:H

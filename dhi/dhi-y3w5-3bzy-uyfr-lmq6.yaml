@@ -2114,8 +2114,15 @@ affected:
         name: datahub-gms
         purl: pkg:deb/dhi/datahub-gms
       ranges:
-        - events:
-            - introduced: 1.6.0.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.6.0.1-6
+          events:
+            - introduced: "0"
+            - fixed: 1.6.0.1-6
           type: ECOSYSTEM
       versions:
         - 1.6.0.1-0
@@ -2124,58 +2131,6 @@ affected:
         - 1.6.0.1-3
         - 1.6.0.1-4
         - 1.6.0.1-5
-        - 1.6.0.1-6
-        - 1.6.0.2-0
-        - 1.6.0.2-1
-        - 1.6.0.2-2
-        - 1.7.0.1-1
-        - 1.7.0.1-10
-        - 1.7.0.1-12
-        - 1.7.0.1-13
-        - 1.7.0.1-14
-        - 1.7.0.1-15
-        - 1.7.0.1-16
-        - 1.7.0.1-17
-        - 1.7.0.1-18
-        - 1.7.0.1-19
-        - 1.7.0.1-2
-        - 1.7.0.1-20
-        - 1.7.0.1-21
-        - 1.7.0.1-22
-        - 1.7.0.1-23
-        - 1.7.0.1-24
-        - 1.7.0.1-25
-        - 1.7.0.1-26
-        - 1.7.0.1-27
-        - 1.7.0.1-28
-        - 1.7.0.1-29
-        - 1.7.0.1-3
-        - 1.7.0.1-30
-        - 1.7.0.1-31
-        - 1.7.0.1-32
-        - 1.7.0.1-33
-        - 1.7.0.1-34
-        - 1.7.0.1-35
-        - 1.7.0.1-36
-        - 1.7.0.1-37
-        - 1.7.0.1-38
-        - 1.7.0.1-39
-        - 1.7.0.1-4
-        - 1.7.0.1-40
-        - 1.7.0.1-41
-        - 1.7.0.1-42
-        - 1.7.0.1-43
-        - 1.7.0.1-44
-        - 1.7.0.1-45
-        - 1.7.0.1-46
-        - 1.7.0.1-47
-        - 1.7.0.1-48
-        - 1.7.0.1-49
-        - 1.7.0.1-5
-        - 1.7.0.1-6
-        - 1.7.0.1-7
-        - 1.7.0.1-8
-        - 1.7.0.1-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -2205,11 +2160,17 @@ affected:
         name: datahub-mce-consumer
         purl: pkg:deb/dhi/datahub-mce-consumer
       ranges:
-        - events:
-            - introduced: 1.7.0-1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.8.0-2
+          events:
+            - introduced: "0"
+            - fixed: 1.8.0-2
           type: ECOSYSTEM
       versions:
-        - 1.10.0-0
         - 1.7.0-1
         - 1.7.0-2
         - 1.7.0-3
@@ -2224,21 +2185,6 @@ affected:
         - 1.7.0.1-7
         - 1.8.0-0
         - 1.8.0-1
-        - 1.8.0-2
-        - 1.8.0-3
-        - 1.8.0-4
-        - 1.8.0-5
-        - 1.8.0-6
-        - 1.8.0-7
-        - 1.8.0-8
-        - 1.9.0-0
-        - 1.9.0-1
-        - 1.9.0-2
-        - 1.9.1-0
-        - 1.9.1-1
-        - 1.9.1-2
-        - 1.9.1-3
-        - 1.9.1-4
     - database_specific:
         owner_kind: HSP
       package:
@@ -2246,11 +2192,17 @@ affected:
         name: datahub-mce-consumer-fips
         purl: pkg:deb/dhi/datahub-mce-consumer-fips
       ranges:
-        - events:
-            - introduced: 1.7.0-1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.8.0-2
+          events:
+            - introduced: "0"
+            - fixed: 1.8.0-2
           type: ECOSYSTEM
       versions:
-        - 1.10.0-0
         - 1.7.0-1
         - 1.7.0-2
         - 1.7.0-3
@@ -2265,21 +2217,6 @@ affected:
         - 1.7.0.1-7
         - 1.8.0-0
         - 1.8.0-1
-        - 1.8.0-2
-        - 1.8.0-3
-        - 1.8.0-4
-        - 1.8.0-5
-        - 1.8.0-6
-        - 1.8.0-7
-        - 1.8.0-8
-        - 1.9.0-0
-        - 1.9.0-1
-        - 1.9.0-2
-        - 1.9.1-0
-        - 1.9.1-1
-        - 1.9.1-2
-        - 1.9.1-3
-        - 1.9.1-4
     - database_specific:
         owner_kind: HSP
       package:
@@ -4178,7 +4115,7 @@ database_specific:
         - legacy_package_image_owner
 details: jackson-databind binds a JSON string to a javax.xml.datatype.Duration or javax.xml.datatype.XMLGregorianCalendar field by passing the raw string verbatim to DatatypeFactory.newDuration(value) or newXMLGregorianCalendar(value) in CoreXMLDeserializers.Std._deserialize. These deserializers are registered by default with no opt-in, so a plain ObjectMapper or JsonMapper with no polymorphic typing and no special configuration reaches this path. The XML Schema lexical grammar permits numeric components of arbitrary length, which the JDK materializes through the native BigInteger(String) and BigDecimal(String) constructors, both quadratic in digit count. Because the digits sit inside a JSON string token rather than a JSON number token, jackson-core's StreamReadConstraints.maxNumberLength guard never applies; jackson's own NumberDeserializers call validateIntegerLength or validateFPLength before parsing a stringified number, but the XML datatype deserializer omits that pre-check. An unauthenticated attacker can therefore submit a single request of a few megabytes, such as a Duration value consisting of the letter P followed by several million digits and the letter Y, and force tens of seconds to several minutes of single-threaded CPU work; a handful of concurrent requests can saturate a server's worker threads. This affects com.fasterxml.jackson.core:jackson-databind from 2.0.0 before 2.18.10, from 2.19.0 before 2.21.6, and from 2.22.0 before 2.22.2, and tools.jackson.core:jackson-databind from 3.0.0 before 3.1.6 and from 3.2.0 before 3.2.2. Users should upgrade to 2.18.10, 2.21.6, 2.22.2, 3.1.6, or 3.2.2.
 id: DHI-y3w5-3bzy-uyfr-lmq6
-modified: "2026-12-17T00:02:18Z"
+modified: "2026-12-17T12:21:39Z"
 published: "2026-11-19T22:46:09Z"
 references:
     - type: ADVISORY

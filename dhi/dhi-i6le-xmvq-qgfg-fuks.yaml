@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg 3.0 through 9.1 contains a heap out-of-bounds access vulnerability in filter_frame() in libavfilter/vf_stereo3d.c that offsets the views taken from the previous frame using the current frame's linesize. Attackers who supply stereo video whose stride grows between frames to a stereo3d filter producing alternating output can make the emitted frame's plane pointers point past the previous frame's buffer, causing out-of-bounds reads and writes that crash the process or possibly allow code execution.
 id: DHI-i6le-xmvq-qgfg-fuks
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-17T21:32:41Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

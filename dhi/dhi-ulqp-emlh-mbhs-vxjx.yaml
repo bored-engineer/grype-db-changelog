@@ -1,0 +1,34 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libclone-perl
+        purl: pkg:deb/dhi/libclone-perl
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 0.47-1+deb13u0+dhi0
+details: |-
+    Clone versions before 0.53 for Perl read freed memory when a tied FETCH run during the clone unties the variable being cloned.
+
+    Clone recursively copies Perl data structures.
+
+    To copy a tied variable, clone clones its tie object and then goes on reading the variable's tie magic. Cloning the tie object can run perl code, such as the FETCH of a tied scalar it refers to. If that code unties the variable, perl frees the magic and clone reads freed memory, which can crash the process.
+id: DHI-ulqp-emlh-mbhs-vxjx
+modified: "2026-12-17T15:17:56Z"
+published: "2026-12-17T13:08:04Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-154483
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-ulqp-emlh-mbhs-vxjx
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-154483
+schema_version: 1.8.0
+summary: Clone versions before 0.53 for Perl read freed memory when a tied FETCH run during the clone unties the variable being…
+upstream:
+    - CVE-2026-154483

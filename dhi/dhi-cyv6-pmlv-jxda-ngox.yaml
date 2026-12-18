@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in config_input() in libavfilter/af_tremolo.c that stores the table size computed from the sample rate and the f option in an int without a range check. Attackers who supply audio with a very high sample rate to a tremolo filter with a low frequency can make the size truncate to zero, so filter_frame() reads past the table and adjacent heap contents influence the output audio.
 id: DHI-cyv6-pmlv-jxda-ngox
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-17T22:03:00Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

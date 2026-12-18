@@ -512,6 +512,7 @@ affected:
             - introduced: 1.30.4-0
           type: ECOSYSTEM
       versions:
+        - 1.30.10-0
         - 1.30.4-0
         - 1.30.4-1
         - 1.30.5-0
@@ -543,6 +544,7 @@ affected:
             - introduced: 1.30.4-0
           type: ECOSYSTEM
       versions:
+        - 1.30.10-0
         - 1.30.4-0
         - 1.30.4-1
         - 1.30.5-0
@@ -593,6 +595,7 @@ affected:
         - 1.31.5-1
         - 1.31.5-2
         - 1.31.5-3
+        - 1.31.6-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -623,6 +626,7 @@ affected:
         - 1.31.5-1
         - 1.31.5-2
         - 1.31.5-3
+        - 1.31.6-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -647,6 +651,7 @@ affected:
         - 1.32.1-1
         - 1.32.1-2
         - 1.32.1-3
+        - 1.32.2-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -671,6 +676,7 @@ affected:
         - 1.32.1-1
         - 1.32.1-2
         - 1.32.1-3
+        - 1.32.2-0
 details: |-
     It has been reported (by @lopopolo) that the `rand` library is [unsound](https://rust-lang.github.io/unsafe-code-guidelines/glossary.html#soundness-of-code--of-a-library) (i.e. that safe code using the public API can cause Undefined Behaviour) when all the following conditions are met:
 
@@ -682,7 +688,7 @@ details: |-
 
     `TryRng` (previously `RngCore`) methods for `ThreadRng` use `unsafe` code to cast `*mut BlockRng<ReseedingCore>` to `&mut BlockRng<ReseedingCore>`. When all the above conditions are met this results in an aliased mutable reference, violating the Stacked Borrows rules. Miri is able to detect this violation in sample code. Since construction of [aliased mutable references is Undefined Behaviour](https://doc.rust-lang.org/stable/nomicon/references.html), the behaviour of optimized builds is hard to predict.
 id: DHI-blts-oxz3-txuo-v42s
-modified: "2026-12-16T04:14:36Z"
+modified: "2026-12-17T17:25:04Z"
 published: "2026-11-11T23:08:47Z"
 references:
     - type: ADVISORY

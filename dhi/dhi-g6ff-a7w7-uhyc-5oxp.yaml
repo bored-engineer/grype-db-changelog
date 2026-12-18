@@ -19,6 +19,7 @@ affected:
         - 26.11.16-r5
         - 26.11.16-r6
         - 26.11.16-r7
+        - 26.11.16-r8
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -164,6 +165,7 @@ affected:
         - 2.20.27-r13
         - 2.20.27-r14
         - 2.20.27-r15
+        - 2.20.27-r16
         - 2.20.27-r2
         - 2.20.27-r3
         - 2.20.27-r4
@@ -201,6 +203,7 @@ affected:
         - 3.9.8-r0
         - 3.9.8-r1
         - 3.9.8-r2
+        - 3.9.8-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -239,6 +242,7 @@ affected:
         - 0.15.4-r19
         - 0.15.4-r2
         - 0.15.4-r20
+        - 0.15.4-r21
         - 0.15.4-r3
         - 0.15.4-r4
         - 0.15.4-r5
@@ -265,6 +269,7 @@ affected:
         - 26.11.16-r5
         - 26.11.16-r6
         - 26.11.16-r7
+        - 26.11.16-r8
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -410,6 +415,7 @@ affected:
         - 2.20.27-r13
         - 2.20.27-r14
         - 2.20.27-r15
+        - 2.20.27-r16
         - 2.20.27-r2
         - 2.20.27-r3
         - 2.20.27-r4
@@ -447,6 +453,7 @@ affected:
         - 3.9.8-r0
         - 3.9.8-r1
         - 3.9.8-r2
+        - 3.9.8-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -485,6 +492,7 @@ affected:
         - 0.15.4-r19
         - 0.15.4-r2
         - 0.15.4-r20
+        - 0.15.4-r21
         - 0.15.4-r3
         - 0.15.4-r4
         - 0.15.4-r5
@@ -1187,6 +1195,7 @@ affected:
         - 1.112.6-2
         - 1.112.7-0
         - 1.112.7-1
+        - 1.112.8-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1205,6 +1214,7 @@ affected:
         - 1.113.4-2
         - 1.113.5-0
         - 1.113.5-1
+        - 1.113.6-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1418,6 +1428,7 @@ affected:
         - 0.34.0-15
         - 0.34.0-16
         - 0.34.0-17
+        - 0.34.0-18
         - 0.34.0-2
         - 0.34.0-3
         - 0.34.0-4
@@ -1465,6 +1476,7 @@ affected:
         - 0.15.4-2
         - 0.15.4-20
         - 0.15.4-21
+        - 0.15.4-22
         - 0.15.4-3
         - 0.15.4-4
         - 0.15.4-5
@@ -1478,7 +1490,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer boundary and producing a heap buffer overflow.'
 id: DHI-g6ff-a7w7-uhyc-5oxp
-modified: "2026-12-17T00:13:54Z"
+modified: "2026-12-17T09:51:20Z"
 published: "2026-12-11T03:04:25Z"
 references:
     - type: ADVISORY

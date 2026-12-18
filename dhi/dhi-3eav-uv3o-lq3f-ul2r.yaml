@@ -28,14 +28,9 @@ affected:
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-details: |-
-    - qemu 1:11.0.3+ds-1
-    [trixie] - qemu 1:10.0.12+ds-0+deb13u1
-    https://gitlab.com/qemu-project/qemu/-/work_items/4001
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/2a5bc4de0f544a3739c32a99b11a9e78e71472c2 (v11.0.3)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/b0411a1747ac9b205633011f62ac85436f354f35 (v10.0.12)
+details: A flaw was found in QEMU's xHCI controller sysbus variant. The runtime MMIO region is sized for 16 interrupters, but the numintrs property can be set as low as 1. The interrupter register index is not checked against numintrs, allowing a guest to trigger a heap OOB access on the irq array. The default qemu-xhci PCI device is not affected.
 id: DHI-3eav-uv3o-lq3f-ul2r
-modified: "2026-12-05T17:07:20Z"
+modified: "2026-12-17T22:44:44Z"
 published: "2026-11-12T02:28:09Z"
 references:
     - type: ADVISORY
@@ -45,12 +40,17 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-500245.html
     - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-16043
+    - type: ADVISORY
       url: https://scout.docker.com/v/DHI-3eav-uv3o-lq3f-ul2r
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-16043
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-16043
 schema_version: 1.8.0
-summary: '- qemu 1:11.0.3+ds-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:C/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A flaw was found in QEMU's xHCI controller sysbus variant. The runtime MMIO region is sized for 16 interrupters, but…
 upstream:
     - CVE-2026-16043
