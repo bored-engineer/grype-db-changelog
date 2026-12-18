@@ -1,0 +1,127 @@
+# schema: vulnerability/os/schema-1.1.1.json
+Vulnerability:
+    CVSS: []
+    Description: |-
+        [004-411.0.10]
+        - Quote DHCP, iSCSI and initqueue shell data (CVE-2026-6893) [Orabug: 40103695]
+        - Quote die() messages in emergency hooks (CVE-2026-15816) [Orabug: 40103695]
+
+        [004-411.0.9]
+        - reworked 1022-Add-new-iscsi-bypass-parameter.patch:
+          fixed placement of bypass code inside dracut code
+          merged 1023-Fix-iscsi-bypass-parameter.patch into it [Orabug: 31710628]
+
+        [004-411.0.7]
+        - Fix erroneous line on iscsiroot script [Orabug: 31710628]
+
+        [004-411.0.5]
+        - Add new iscsi_bypass parameter to always prefer root=, if it exists
+          [Orabug: 31345457]
+
+        [004-411.0.4]
+        - Generate persistent udev rule for failover standby and primary interface [Orabug: 29547335]
+
+        [004-411.0.3]
+        - Avoid DHCP config on standby net device [Orabug: 29274255]
+
+        [004-411.0.2]
+        - fcoe: wait for lldpad to be ready
+        - fcoe: workaround fcoe timing issues [orabug28299172]
+
+        [004-411.0.1]
+        - Don't keep appending to existing initramfs if early loading isn't enabled [orabug 27559461]
+        - Backport early microcode support [orabug 27298518]
+        - Bump release and rebuild
+        - Added xhci_pci for USB3.0 support [bug 25484684]
+        - Wait for md dev to become active before mounting rootfs [orabug 21158188]
+        - add nvme kernel module to list for initramfs. [orabug 19476860] (Dan Duval)
+        - do not strip modules with signatures. [orabug 17458249] (Jerry Snitselaar)
+        - scsi_wait module removed in 3.8. Mute errors. [orabug 16977193] (Maxim Uvarov)
+        - find firmware in /lib/modules/firmware/uname -r first
+          and /lib/modules/firmware second. [orabug 13351090] (Maxim Uvarov)
+        - Fix btrfs discovery [orabug 13388545]
+
+        [004-411]
+        - fcoe: Allow more time for the bnx2x link negotiation before brining up fcoe interfaces.
+        Resolves: rhbz#1482185
+
+        [004-410]
+        - cannot start multiple 'iscsistart -b' in parallel
+        Resolves: rhbz#1322209
+    FixedIn:
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-caps
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-fips
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-fips-aesni
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-generic
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-kernel
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-network
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-14"
+            Kind: advisory
+          Module: null
+          Name: dracut-tools
+          NamespaceName: ol:6
+          Version: 0:004-411.0.10.el6
+          VersionFormat: rpm
+    Link: https://linux.oracle.com/errata/ELSA-2026-74499.html
+    Metadata:
+        CVE:
+            - Link: https://linux.oracle.com/cve/CVE-2026-15816.html
+              Name: CVE-2026-15816
+            - Link: https://linux.oracle.com/cve/CVE-2026-6893.html
+              Name: CVE-2026-6893
+        Issued: "2026-12-14"
+        RefId: ELSA-2026-74499
+    Name: ELSA-2026-74499
+    NamespaceName: ol:6
+    Severity: High
