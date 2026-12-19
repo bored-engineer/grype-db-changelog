@@ -1,0 +1,32 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: A vulnerability in the github.com/containers/image/v5 library allows attackers to bypass image digest and signature validation by crafting a malicious Docker Schema 1 signed manifest with mismatched content between the manifest blob and its JWS payload. Due to improper validation of the relationship between the manifest and its signed payload, the library may calculate the image digest based on content different from the actual manifest being served. This could allow an attacker to construct a malicious container image with the same digest as a legitimate image, bypassing digest-based integrity checks and signature verification policies, potentially resulting in unauthorized use of malicious container images. (CVE-2026-111361)
+    FixedIn:
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: buildah
+          NamespaceName: amzn:2023
+          Version: 1.43.1-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: buildah-debuginfo
+          NamespaceName: amzn:2023
+          Version: 1.43.1-1.amzn2023.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: buildah-debugsource
+          NamespaceName: amzn:2023
+          Version: 1.43.1-1.amzn2023.0.5
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2023/ALAS2023-2026-3664.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-111361
+    Name: ALAS2023-2026-3664
+    NamespaceName: amzn:2023
+    Severity: High
