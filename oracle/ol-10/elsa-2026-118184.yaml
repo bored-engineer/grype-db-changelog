@@ -1,0 +1,35 @@
+# schema: vulnerability/os/schema-1.1.1.json
+Vulnerability:
+    CVSS: []
+    Description: |-
+        [18.00.0009-1]
+        - Rebase to 18.00.0009
+        - CVEs fixed as per upstream changelog: https://odbc.postgresql.org/changelog/
+        - Drop 'postgresql-odbc-endianity-test-fix.patch', superseded by upstream
+          commit 2cc4299089890903a8e2b2c3811f624747b590d0 (first released in 18.00.0008)
+        - Skip the 'diag-threads' test until unixODBC ships its diagnostic-list
+          lock (upstream unixODBC PR #244); the Driver Manager crashes the test
+          in about half the runs on RHEL 10's unixODBC 2.3.12
+    FixedIn:
+        - Available:
+            Date: "2026-12-17"
+            Kind: advisory
+          Module: null
+          Name: postgresql-odbc
+          NamespaceName: ol:10
+          Version: 0:18.00.0009-1.el10_3
+          VersionFormat: rpm
+    Link: https://linux.oracle.com/errata/ELSA-2026-118184.html
+    Metadata:
+        CVE:
+            - Link: https://linux.oracle.com/cve/CVE-2026-149018.html
+              Name: CVE-2026-149018
+            - Link: https://linux.oracle.com/cve/CVE-2026-149019.html
+              Name: CVE-2026-149019
+            - Link: https://linux.oracle.com/cve/CVE-2026-149020.html
+              Name: CVE-2026-149020
+        Issued: "2026-12-17"
+        RefId: ELSA-2026-118184
+    Name: ELSA-2026-118184
+    NamespaceName: ol:10
+    Severity: High

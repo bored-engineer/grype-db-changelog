@@ -1,0 +1,480 @@
+# schema: vulnerability/os/schema-1.1.1.json
+Vulnerability:
+    CVSS: []
+    Description: |-
+        [6.12.0-264.28.1]
+        - Add new Oracle Linux Driver Signing (key 1) certificate [Orabug: 37985782]
+        - Disable UKI signing [Orabug: 36571828]
+        - Update Oracle Linux certificates (Kevin Lyons)
+        - Disable signing for aarch64 (Ilya Okomin)
+        - Oracle Linux RHCK Module Signing Key was added to the kernel trusted keys list (olkmod_signing_key.pem) [Orabug: 29539237]
+        - Update x509.genkey [Orabug: 24817676]
+        - Conflict with shim-ia32 and shim-x64 <= 15.3-1.0.5]
+        - Remove upstream reference during boot (Kevin Lyons) [Orabug: 34729535]
+        - Add Oracle Linux IMA certificates
+        - Update module name for cryptographic module [Orabug: 37400433]
+        - Clean git history at setup stage
+
+        [6.12.0-264.28.1]
+        - nvme: pass partition flags to passthrough checks (CKI Backport Bot) [RHEL-318525] {CVE-2026-139400}
+        - xarray: fix index jumping backwards in xas_find() (CKI Backport Bot) [RHEL-330489] {CVE-2026-143528}
+        - selinux: check MAP_SHARED_VALIDATE mappings as shared (CKI Backport Bot) [RHEL-330476] {CVE-2026-143533}
+        - s390/cert_store: Only allow the kernel to create cert_store_key keys (CKI Backport Bot) [RHEL-330311] {CVE-2026-143732}
+        - exec: do_close_on_exec() before taking exec_update_lock (Miklos Szeredi) [RHEL-329859]
+        - dpll: zl3073x: add device reset via devlink reload (CKI Backport Bot) [RHEL-329424]
+        - dpll: zl3073x: track whether the cached device state is valid (CKI Backport Bot) [RHEL-329424]
+        - dpll: zl3073x: factor device CPU reset into a helper (CKI Backport Bot) [RHEL-329424]
+        - mm/page_reporting: use system_freezable_wq to fix UAF during suspend (Rafael Aquini) [RHEL-327646] {CVE-2026-74481}
+        - pNFS: avoid repeatedly cancelling I/O for the same lseg (CKI Backport Bot) [RHEL-325863] {CVE-2026-145913}
+        - NFSv4.1: zero referring call lists before decoding (Olga Kornievskaia) [RHEL-300273] {CVE-2026-90104}
+        - NFSv4: remove callback IDR entry on client allocation failure (Olga Kornievskaia) [RHEL-310386] {CVE-2026-90151}
+        - NFSD: Prevent client use-after-free during close_lru reaping (Olga Kornievskaia) [RHEL-293738] {CVE-2026-90037}
+        - NFSD: Consolidate the revocation-path client unpin (Olga Kornievskaia) [RHEL-293738]
+        - NFSD: Prevent client use-after-free during NFSv4.0 revoked-state cleanup (Olga Kornievskaia) [RHEL-293738] {CVE-2026-89658}
+        - NFSD: Prevent client use-after-free during admin state revocation (Olga Kornievskaia) [RHEL-316382] {CVE-2026-89660}
+        - NFSD: Extract revoke_one_stid() utility function (Olga Kornievskaia) [RHEL-316382]
+        - NFSD: Fix delegation reference leak in nfsd4_revoke_states (Olga Kornievskaia) [RHEL-316382]
+        - nfsd: convert global state_lock to per-net deleg_lock (Olga Kornievskaia) [RHEL-316382]
+        - NFSD: Prevent lock owner use-after-free during client teardown (Olga Kornievskaia) [RHEL-316268] {CVE-2026-89662}
+        - nfsd: restore rq_status_counter to even on all nfsd_dispatch() exit paths (Olga Kornievskaia) [RHEL-294375] {CVE-2026-89705}
+        - nfsd: release OPEN-decoded posix ACLs via op_release (Olga Kornievskaia) [RHEL-294184] {CVE-2026-89664}
+        - SUNRPC: always drain cache_cleaner before destroying a cache_detail (Olga Kornievskaia) [RHEL-315438] {CVE-2026-89548}
+        - svcrdma: Fix pcl_for_each_segment for empty chunks (Olga Kornievskaia) [RHEL-294962] {CVE-2026-89532}
+        - nfsd: set SC_STATUS_FREED in nfsd4_drop_revoked_stid for delegations (Olga Kornievskaia) [RHEL-294393] {CVE-2026-89703}
+        - ALSA: timer: Protect the slave instance flags with the timer lock (CKI Backport Bot) [RHEL-325274] {CVE-2026-143483}
+        - ALSA: timer: Clear SNDRV_TIMER_IFLG_DEAD once the close completes (CKI Backport Bot) [RHEL-326491] {CVE-2026-74503}
+        - tcp: Set unhashed_state in inet_twsk_hashdance_schedule(). (CKI Backport Bot) [RHEL-325981] {CVE-2026-143204}
+        - tcp: Do not allow buggy transitions between ehash and lhash2. (CKI Backport Bot) [RHEL-325981] {CVE-2026-143204}
+        - ALSA: pcm: wake linked drain waiters on unlink (CKI Backport Bot) [RHEL-326429] {CVE-2026-80716}
+        - wifi: ath12k: fix out-of-bounds access on TX stats arrays (CKI Backport Bot) [RHEL-324790] {CVE-2026-143450}
+        - nvmet-tcp: only wait for in-capsule data for inline SGLs (CKI Backport Bot) [RHEL-325422] {CVE-2026-143514}
+        - nvmet: use overflow-safe range checks in the file backend (CKI Backport Bot) [RHEL-325135] {CVE-2026-143511}
+        - nvmet: free the bvec on file namespace range errors (CKI Backport Bot) [RHEL-325135] {CVE-2026-143511}
+        - ALSA: vmaster: Protect follower lookup and setup (CKI Backport Bot) [RHEL-324467] {CVE-2026-142903}
+        - ALSA: pcm: Protect delay DMA sync against concurrent HW_FREE (CKI Backport Bot) [RHEL-324441] {CVE-2026-142913}
+        - ALSA: cs46xx: fix unit mismatch in DSP code area bounds check (CKI Backport Bot) [RHEL-324191] {CVE-2026-142836}
+        - vdpa: invalidate DMA mappings before releasing memory (CKI Backport Bot) [RHEL-323421] {CVE-2026-143335}
+        - vdpa: fix double free of the reply skb in vdpa_nl_cmd_dev_config_get_doit() (CKI Backport Bot) [RHEL-323047] {CVE-2026-143332}
+        - net: 8139cp: keep Rx masked while NAPI is scheduled (CKI Backport Bot) [RHEL-322474] {CVE-2026-143273}
+        - ALSA: pcm: Protect delay DMA sync in forward and rewind, too (CKI Backport Bot) [RHEL-321335] {CVE-2026-142910}
+        - ALSA: hda: Fix potential UAF for gating jack (CKI Backport Bot) [RHEL-319644] {CVE-2026-139479}
+        - ALSA: jack: Fix kctl free at error in snd_jack_kctl_new() (CKI Backport Bot) [RHEL-319121] {CVE-2026-139388}
+        - ALSA: pcm: Add refcount for races between drain and unlink (CKI Backport Bot) [RHEL-318915] {CVE-2026-139361}
+        - ALSA: core: Serialize snd_refcount put and sync (Jaroslav Kysela) [RHEL-318915]
+        - ALSA: Add simple refcount helper functions (Jaroslav Kysela) [RHEL-318915]
+        - nvme-auth: fail when the controller does not authenticate itself (CKI Backport Bot) [RHEL-318380] {CVE-2026-138814}
+        - iommu/amd: Force device table to maximum size (Jakub Brnak) [RHEL-312465] {CVE-2026-99591}
+        - iommu/amd: Don't allocate kdump device table from DMA32 (Jakub Brnak) [RHEL-312465]
+        - iommu/amd: Program device table when kdump reuse fails (Jakub Brnak) [RHEL-312465]
+        - iommufd/iova_bitmap: Ensure that iova_bitmap_set() handles the full IOVA (Jakub Brnak) [RHEL-312423] {CVE-2026-99568}
+        - iommufd: Reject a zero-length dirty bitmap request (Jakub Brnak) [RHEL-312423]
+        - iommufd/iova_bitmap: Fail GET_DIRTY_BITMAP when a bitmap page cannot be pinned (Jakub Brnak) [RHEL-312423]
+        - iommu/vt-d: Flush context cache with correct SID when tearing down aliases (Jakub Brnak) [RHEL-293209] {CVE-2026-90240}
+        - iommu/dma: Restore locking around msi_page_list (Jakub Brnak) [RHEL-293198] {CVE-2026-90244}
+        - iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA (Jakub Brnak) [RHEL-312511] {CVE-2026-99586}
+        - iommu/arm-smmu-v3: Add HAFT support for SVA (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3-sva: Enable Hardware Access and Hardware Dirty bits (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Add support for arm,instdata-override DT property (Jakub Brnak) [RHEL-312511]
+        - dt-bindings: iommu: arm,smmu-v3: Add arm,instdata-override property (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Directly encode TLBI commands (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Directly encode CMDQ_OP_SYNC (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Directly encode CMDQ_OP_ATC_INV (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Directly encode simple commands (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Remove CMDQ_OP_CFGI_CD_ALL from arm_smmu_cmdq_build_cmd() (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Convert arm_smmu_cmdq_batch cmds to struct arm_smmu_cmd (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Use the HW arm_smmu_cmd in cmdq submission functions (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Use the HW arm_smmu_cmd in cmdq selection functions (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Add struct arm_smmu_cmd to represent the HW format command (Jakub Brnak) [RHEL-312511]
+        - iommu/arm-smmu-v3: Update Arm errata (Jakub Brnak) [RHEL-312511]
+        - drm/vmwgfx: validate backup buffer size in command buffer processing (CKI Backport Bot) [RHEL-291193]
+        - drm/amdkfd: fix list_del corruption in kfd_criu_resume_svm (CKI Backport Bot) [RHEL-301602] {CVE-2026-72449}
+        - dma-fence: Make dma_fence_dedup_array() robust against 0-count input (CKI Backport Bot) [RHEL-296693] {CVE-2026-72095}
+        - drm/xe: Wait on external BO kernel fences in exec IOCTL (CKI Backport Bot) [RHEL-295540] {CVE-2026-74440}
+        - drm/amdgpu: keep the eviction fence until the last handle is closed (CKI Backport Bot) [RHEL-296196] {CVE-2026-99148}
+        - drm/amdgpu: completely rework eviction fence handling v2 (CKI Backport Bot) [RHEL-296196] {CVE-2026-99148}
+        - drm/amdgpu: fix amdgpu_userq_evict (CKI Backport Bot) [RHEL-296196] {CVE-2026-99148}
+        - drm/vmwgfx: fix guest_memory_dirty bitfield clobbered as size (CKI Backport Bot) [RHEL-295050] {CVE-2026-80702}
+        - drm/amdgpu: Reject UVD message with invalid number of h265 refs (CKI Backport Bot) [RHEL-294806] {CVE-2026-80909}
+        - drm/vmwgfx: validate external BO copy bounds for both stride paths (CKI Backport Bot) [RHEL-295059] {CVE-2026-80700}
+        - drm/nouveau: unsubscribe the channel-kill event before the fence context (CKI Backport Bot) [RHEL-293963] {CVE-2026-89803}
+        - drm/nouveau/uvmm: fix premature region free on failed OP_UNMAP_SPARSE (CKI Backport Bot) [RHEL-293972] {CVE-2026-89801}
+        - drm/vmwgfx: Erase the detached resource entry on resource release (Jocelyn Falempe) [RHEL-237068] {CVE-2026-143638}
+        - Bluetooth: ISO: Reject concurrent BIS listener setup (CKI Backport Bot) [RHEL-304003] {CVE-2026-99013}
+        - drm/amd: Create a device link between APU display and XHCI devices (Desnes Nunes) [RHEL-288499]
+        - usb: xhci: Make usb_host_endpoint.hcpriv survive endpoint_disable() (Desnes Nunes) [RHEL-288499]
+        - IB/isert: post the full-feature receive buffers after session registration (Kamal Heib) [RHEL-283387] {CVE-2026-90293}
+        - RDMA/srp: bound SRP_RSP sense copy by the received length (Kamal Heib) [RHEL-283387] {CVE-2026-53186}
+        - RDMA/srpt: fix integer overflow in immediate data length check (Kamal Heib) [RHEL-283387 RHEL-283443] {CVE-2026-74394}
+        - RDMA/ipoib: Drain RCU callbacks during module teardown (Kamal Heib) [RHEL-283387] {CVE-2026-93108}
+        - RDMA/mlx5: Drain RCU callbacks during module teardown (Kamal Heib) [RHEL-283387]
+        - IB/isert: reject PDUs declaring more data than was received (Kamal Heib) [RHEL-283387 RHEL-285624] {CVE-2026-90414}
+        - IB/isert: reject login PDUs declaring more data than was received (Kamal Heib) [RHEL-283387 RHEL-293764] {CVE-2026-90413}
+        - RDMA/srp: fix heap information leak on a truncated SRP_CRED_REQ (Kamal Heib) [RHEL-283387] {CVE-2026-90307}
+        - IB/isert: delay the final Login Response until the session is registered (Kamal Heib) [RHEL-282936 RHEL-283387] {CVE-2026-90294}
+        - RDMA/srpt: Fix srpt_alloc_rw_ctxs() unwind counters (Kamal Heib) [RHEL-283387] {CVE-2026-100075}
+        - IB/iser: reject a remote invalidation of an unregistered direction (Kamal Heib) [RHEL-283387] {CVE-2026-98358}
+        - IB/isert: wait for deferred control PDU completions before releasing the connection (Kamal Heib) [RHEL-283387] {CVE-2026-98357}
+        - IB/IPoIB: Avoid restoring OPER_UP after multicast flush (Kamal Heib) [RHEL-283387] {CVE-2026-98347}
+        - tls: rx: restore msg_iter before TLS 1.3 optimistic retry (CKI Backport Bot) [RHEL-274764] {CVE-2026-74611}
+        - tls: device: fix out-of-bounds write in tls_append_frag() (CKI Backport Bot) [RHEL-258548] {CVE-2026-80852}
+    FixedIn:
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-abi-stablelists
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-core
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-cross-headers
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-core
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-devel
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-devel-matched
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-modules
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-modules-core
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-modules-extra
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-debug-uki-virt
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-devel
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-devel-matched
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-doc
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-headers
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules-core
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules-extra
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-modules-extra-matched
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-tools
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-tools-libs
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-tools-libs-devel
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-uki-virt
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: kernel-uki-virt-addons
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: libperf
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: perf
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: python3-perf
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: rtla
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Module: null
+          Name: rv
+          NamespaceName: ol:10
+          Version: 0:6.12.0-264.28.1.el10_3
+          VersionFormat: rpm
+    Link: https://linux.oracle.com/errata/ELSA-2026-117766.html
+    Metadata:
+        CVE:
+            - Link: https://linux.oracle.com/cve/CVE-2026-138814.html
+              Name: CVE-2026-138814
+            - Link: https://linux.oracle.com/cve/CVE-2026-139361.html
+              Name: CVE-2026-139361
+            - Link: https://linux.oracle.com/cve/CVE-2026-139388.html
+              Name: CVE-2026-139388
+            - Link: https://linux.oracle.com/cve/CVE-2026-139400.html
+              Name: CVE-2026-139400
+            - Link: https://linux.oracle.com/cve/CVE-2026-139479.html
+              Name: CVE-2026-139479
+            - Link: https://linux.oracle.com/cve/CVE-2026-142836.html
+              Name: CVE-2026-142836
+            - Link: https://linux.oracle.com/cve/CVE-2026-142903.html
+              Name: CVE-2026-142903
+            - Link: https://linux.oracle.com/cve/CVE-2026-142910.html
+              Name: CVE-2026-142910
+            - Link: https://linux.oracle.com/cve/CVE-2026-142913.html
+              Name: CVE-2026-142913
+            - Link: https://linux.oracle.com/cve/CVE-2026-143204.html
+              Name: CVE-2026-143204
+            - Link: https://linux.oracle.com/cve/CVE-2026-143273.html
+              Name: CVE-2026-143273
+            - Link: https://linux.oracle.com/cve/CVE-2026-143332.html
+              Name: CVE-2026-143332
+            - Link: https://linux.oracle.com/cve/CVE-2026-143335.html
+              Name: CVE-2026-143335
+            - Link: https://linux.oracle.com/cve/CVE-2026-143450.html
+              Name: CVE-2026-143450
+            - Link: https://linux.oracle.com/cve/CVE-2026-143483.html
+              Name: CVE-2026-143483
+            - Link: https://linux.oracle.com/cve/CVE-2026-143511.html
+              Name: CVE-2026-143511
+            - Link: https://linux.oracle.com/cve/CVE-2026-143514.html
+              Name: CVE-2026-143514
+            - Link: https://linux.oracle.com/cve/CVE-2026-143528.html
+              Name: CVE-2026-143528
+            - Link: https://linux.oracle.com/cve/CVE-2026-143533.html
+              Name: CVE-2026-143533
+            - Link: https://linux.oracle.com/cve/CVE-2026-143638.html
+              Name: CVE-2026-143638
+            - Link: https://linux.oracle.com/cve/CVE-2026-143732.html
+              Name: CVE-2026-143732
+            - Link: https://linux.oracle.com/cve/CVE-2026-145913.html
+              Name: CVE-2026-145913
+            - Link: https://linux.oracle.com/cve/CVE-2026-72095.html
+              Name: CVE-2026-72095
+            - Link: https://linux.oracle.com/cve/CVE-2026-72449.html
+              Name: CVE-2026-72449
+            - Link: https://linux.oracle.com/cve/CVE-2026-74394.html
+              Name: CVE-2026-74394
+            - Link: https://linux.oracle.com/cve/CVE-2026-74440.html
+              Name: CVE-2026-74440
+            - Link: https://linux.oracle.com/cve/CVE-2026-74481.html
+              Name: CVE-2026-74481
+            - Link: https://linux.oracle.com/cve/CVE-2026-74503.html
+              Name: CVE-2026-74503
+            - Link: https://linux.oracle.com/cve/CVE-2026-74611.html
+              Name: CVE-2026-74611
+            - Link: https://linux.oracle.com/cve/CVE-2026-80700.html
+              Name: CVE-2026-80700
+            - Link: https://linux.oracle.com/cve/CVE-2026-80702.html
+              Name: CVE-2026-80702
+            - Link: https://linux.oracle.com/cve/CVE-2026-80716.html
+              Name: CVE-2026-80716
+            - Link: https://linux.oracle.com/cve/CVE-2026-80852.html
+              Name: CVE-2026-80852
+            - Link: https://linux.oracle.com/cve/CVE-2026-80909.html
+              Name: CVE-2026-80909
+            - Link: https://linux.oracle.com/cve/CVE-2026-89532.html
+              Name: CVE-2026-89532
+            - Link: https://linux.oracle.com/cve/CVE-2026-89548.html
+              Name: CVE-2026-89548
+            - Link: https://linux.oracle.com/cve/CVE-2026-89660.html
+              Name: CVE-2026-89660
+            - Link: https://linux.oracle.com/cve/CVE-2026-89662.html
+              Name: CVE-2026-89662
+            - Link: https://linux.oracle.com/cve/CVE-2026-89664.html
+              Name: CVE-2026-89664
+            - Link: https://linux.oracle.com/cve/CVE-2026-89703.html
+              Name: CVE-2026-89703
+            - Link: https://linux.oracle.com/cve/CVE-2026-89705.html
+              Name: CVE-2026-89705
+            - Link: https://linux.oracle.com/cve/CVE-2026-89801.html
+              Name: CVE-2026-89801
+            - Link: https://linux.oracle.com/cve/CVE-2026-89803.html
+              Name: CVE-2026-89803
+            - Link: https://linux.oracle.com/cve/CVE-2026-90037.html
+              Name: CVE-2026-90037
+            - Link: https://linux.oracle.com/cve/CVE-2026-90104.html
+              Name: CVE-2026-90104
+            - Link: https://linux.oracle.com/cve/CVE-2026-90151.html
+              Name: CVE-2026-90151
+            - Link: https://linux.oracle.com/cve/CVE-2026-90240.html
+              Name: CVE-2026-90240
+            - Link: https://linux.oracle.com/cve/CVE-2026-90244.html
+              Name: CVE-2026-90244
+            - Link: https://linux.oracle.com/cve/CVE-2026-90294.html
+              Name: CVE-2026-90294
+            - Link: https://linux.oracle.com/cve/CVE-2026-90413.html
+              Name: CVE-2026-90413
+            - Link: https://linux.oracle.com/cve/CVE-2026-90414.html
+              Name: CVE-2026-90414
+            - Link: https://linux.oracle.com/cve/CVE-2026-99013.html
+              Name: CVE-2026-99013
+            - Link: https://linux.oracle.com/cve/CVE-2026-99148.html
+              Name: CVE-2026-99148
+            - Link: https://linux.oracle.com/cve/CVE-2026-99568.html
+              Name: CVE-2026-99568
+            - Link: https://linux.oracle.com/cve/CVE-2026-99586.html
+              Name: CVE-2026-99586
+            - Link: https://linux.oracle.com/cve/CVE-2026-99591.html
+              Name: CVE-2026-99591
+        Issued: "2026-12-18"
+        RefId: ELSA-2026-117766
+    Name: ELSA-2026-117766
+    NamespaceName: ol:10
+    Severity: High
