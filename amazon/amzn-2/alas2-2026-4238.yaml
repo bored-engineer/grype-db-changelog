@@ -1,0 +1,39 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: A flaw was found in CRIU. This vulnerability allows an attacker to break container isolation by supplying a malicious container image. During checkpoint and restore, CRIU stores external mount mappings as a single unescaped mnt[KEY]:VAL string and matches by prefix. By placing delimiter characters in a mount key derived from container-controlled paths, an attacker can shift the key/value boundary and force CRIU to bind-mount an arbitrary host directory into the restored container with read-write access. (CVE-2026-119614)
+    FixedIn:
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: crit
+          NamespaceName: amzn:2
+          Version: 3.5-4.amzn2.0.1
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: criu
+          NamespaceName: amzn:2
+          Version: 3.5-4.amzn2.0.1
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: criu-debuginfo
+          NamespaceName: amzn:2
+          Version: 3.5-4.amzn2.0.1
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-18"
+            Kind: advisory
+          Name: python-criu
+          NamespaceName: amzn:2
+          Version: 3.5-4.amzn2.0.1
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4238.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-119614
+    Name: ALAS2-2026-4238
+    NamespaceName: amzn:2
+    Severity: High
