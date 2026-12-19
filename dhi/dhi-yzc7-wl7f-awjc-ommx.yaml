@@ -7,8 +7,15 @@ affected:
         name: busybox
         purl: pkg:apk/dhi/busybox
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-04"
+                      kind: advisory
+                      version: 1.37.0_git20261218-r37
+          events:
             - introduced: "0"
+            - fixed: 1.37.0_git20261218-r37
           type: ECOSYSTEM
       versions:
         - 1.37.0
@@ -28,8 +35,15 @@ affected:
         name: busybox
         purl: pkg:apk/dhi/busybox
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-04"
+                      kind: advisory
+                      version: 1.37.0_git20261218-r39
+          events:
             - introduced: "0"
+            - fixed: 1.37.0_git20261218-r39
           type: ECOSYSTEM
       versions:
         - 1.37.0-r32
@@ -39,12 +53,6 @@ affected:
         - 1.37.0_git20260817-r33
         - 1.37.0_git20261126-r34
         - 1.37.0_git20261201-r35
-        - 1.38.0-r5
-        - 1.38.0_git20260625-r1
-        - 1.38.0_git20260627-r2
-        - 1.38.0_git20260722-r3
-        - 1.38.0_git20260723-r4
-        - 1.38.0_git20260724-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -74,7 +82,7 @@ database_specific:
         - legacy_package_image_owner
 details: A flaw was found in BusyBox. When resuming a download over File Transfer Protocol (FTP), the wget utility fails to verify that the resume offset does not exceed the file size reported by the server, resulting in an integer calculation error. A malicious FTP server or an on-path network attacker can exploit this issue by returning crafted file size metadata, triggering a heap-based buffer overflow with attacker-controlled data. Successful exploitation may allow an attacker to execute arbitrary code or crash the application, resulting in a denial of service (DoS).
 id: DHI-yzc7-wl7f-awjc-ommx
-modified: "2026-12-17T21:32:46Z"
+modified: "2026-12-18T21:45:24Z"
 published: "2026-12-04T05:29:13Z"
 references:
     - type: ADVISORY

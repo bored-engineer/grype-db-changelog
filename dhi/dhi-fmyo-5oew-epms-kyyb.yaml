@@ -7,18 +7,22 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
-        - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg before 9.1 contains an out-of-bounds read vulnerability in mxf_write_d10_audio_packet() in libavformat/mxfenc.c because mxf_init() accepts unsupported D-10 audio codecs. Attackers can supply a crafted input with a non-PCM multichannel audio stream remuxed to D-10 MXF to leak heap memory into the output file or crash the application.
 id: DHI-fmyo-5oew-epms-kyyb
-modified: "2026-12-16T17:38:11Z"
+modified: "2026-12-18T18:35:48Z"
 published: "2026-12-05T17:15:41Z"
 references:
     - type: ADVISORY

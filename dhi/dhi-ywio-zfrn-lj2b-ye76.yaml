@@ -70,7 +70,7 @@ affected:
         - 1.26.1-0+deb13u1+dhi0
 details: In NLnet Labs Unbound up to and including version 1.26.1, an observable  cache-level side-channel can be exposed with 'unwanted-reply-threshold > 0' configurations (not a default configuration). If a response-like UDP datagram reaches the upstream source port currently used by a recursive query, but its TXID does not match any pending query, Unbound counts the packet as an unwanted reply. When the accumulated count reaches the configured threshold, Unbound clears the worker's RRset cache and message cache. This cache clear action does not destroy the current upstream UDP pending query. Therefore, an external observer can distinguish whether a candidate port matches the current upstream source port by checking whether an existing cached item has been cleared. This is a cache side-channel vulnerability that can be used to probe the upstream source port. Although the attack is not feasible on default configurations and the suggested value (10 million) makes it an ureliable attack on a public resolver, in scenarios where the attacker can keep a concurrent query window alive, the attacker can first filter the source port and then perform birthday-style guessing against the TXID, making cache poisoning a feasible attack path.
 id: DHI-ywio-zfrn-lj2b-ye76
-modified: "2026-12-16T11:51:26Z"
+modified: "2026-12-18T02:30:37Z"
 published: "2026-11-11T15:55:45Z"
 references:
     - type: ADVISORY
@@ -84,7 +84,11 @@ references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-109125
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:113930
+    - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3313.html
+    - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-113930.html
     - type: ADVISORY
       url: https://errata.rockylinux.org/RLSA-2026:113924
     - type: ADVISORY

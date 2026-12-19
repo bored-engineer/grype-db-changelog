@@ -7,18 +7,22 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
-        - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg before 9.1 contains an uninitialized memory disclosure vulnerability in vmd_read_packet() in libavformat/sierravmd.c that leaves 16 packet bytes unwritten for Indeo3 frames. Attackers can supply a crafted VMD file with Indeo3 video to expose leftover heap contents in demuxed packets, such as stream-copied output files.
 id: DHI-yak3-pkwy-zsly-3vuf
-modified: "2026-12-16T17:43:15Z"
+modified: "2026-12-18T11:07:16Z"
 published: "2026-12-05T17:15:41Z"
 references:
     - type: ADVISORY

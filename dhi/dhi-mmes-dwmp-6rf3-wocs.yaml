@@ -7,18 +7,22 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
-        - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg before 9.1 contains an XML injection vulnerability in write_adaptation_set() in libavformat/webmdashenc.c that writes stream language metadata unescaped into the AdaptationSet lang attribute. Attackers can supply crafted WebM files whose track language contains quotes or angle brackets to inject attributes or elements, controlling segment URLs and representations in generated MPD manifests.
 id: DHI-mmes-dwmp-6rf3-wocs
-modified: "2026-12-16T17:39:45Z"
+modified: "2026-12-18T06:41:42Z"
 published: "2026-12-05T17:15:41Z"
 references:
     - type: ADVISORY

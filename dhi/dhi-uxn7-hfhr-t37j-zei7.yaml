@@ -7,8 +7,15 @@ affected:
         name: libtimedate-perl
         purl: pkg:deb/dhi/libtimedate-perl
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-14"
+                      kind: advisory
+                      version: 2.3300-2+deb13u0+dhi1
+          events:
             - introduced: "0"
+            - fixed: 2.3300-2+deb13u0+dhi1
           type: ECOSYSTEM
       versions:
         - 2.3300-2+deb13u0+dhi0
@@ -21,7 +28,7 @@ details: |-
 
     An attacker who can supply a date string can exhaust CPU.
 id: DHI-uxn7-hfhr-t37j-zei7
-modified: "2026-12-15T08:30:52Z"
+modified: "2026-12-18T18:42:51Z"
 published: "2026-12-14T13:45:44Z"
 references:
     - type: ADVISORY
@@ -39,6 +46,9 @@ references:
     - type: FIX
       url: https://github.com/cpan-authors/TimeDate/commit/41ff8dacdb701be89843aa30ef5770a50c7d1d77
 schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
 summary: Date::Parse versions before 2.37 for Perl take quadratic time to parse a number followed by a long run of whitespace in…
 upstream:
     - CVE-2026-124548

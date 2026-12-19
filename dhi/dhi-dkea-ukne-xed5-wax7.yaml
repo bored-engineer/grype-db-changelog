@@ -70,6 +70,7 @@ affected:
         - 1.31.10-r0
         - 1.31.11-r0
         - 1.31.11-r1
+        - 1.31.11-r2
     - database_specific:
         owner_kind: HSP
       package:
@@ -77,8 +78,15 @@ affected:
         name: nginx-stable
         purl: pkg:apk/dhi/nginx-stable
       ranges:
-        - events:
-            - introduced: 1.28.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.28.3-r11
+          events:
+            - introduced: "0"
+            - fixed: 1.28.3-r11
           type: ECOSYSTEM
       versions:
         - 1.28.1-r0
@@ -86,7 +94,6 @@ affected:
         - 1.28.2-r1
         - 1.28.3-r0
         - 1.28.3-r1
-        - 1.28.3-r11
         - 1.28.3-r2
         - 1.28.3-r3
         - 1.28.3-r4
@@ -94,8 +101,6 @@ affected:
         - 1.28.3-r6
         - 1.28.3-r7
         - 1.28.3-r9
-        - 1.30.8-r0
-        - 1.30.9-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -140,6 +145,7 @@ affected:
         - 1.31.10-r0
         - 1.31.11-r0
         - 1.31.11-r1
+        - 1.31.11-r2
         - 1.31.2-r0
         - 1.31.2-r1
         - 1.31.2-r2
@@ -207,7 +213,7 @@ affected:
         - 1.26.3-3+deb13u9+dhi1
 details: "Description\nNGINX Plus and NGINX Open Source have a vulnerability in the ngx_http_v3_module module. When using HTTP/3 with \n\nproxy_request_buffering on directive, an unauthenticated attacker may be able to inject data in the proxied request.\n\nImpact\n\n\nThis vulnerability may allow remote attackers to \n\ninject data in the proxied request.  There is no control plane exposure; this is a data plane issue only.\n\n\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated."
 id: DHI-dkea-ukne-xed5-wax7
-modified: "2026-12-17T19:34:22Z"
+modified: "2026-12-18T17:05:24Z"
 published: "2026-11-11T18:20:12Z"
 references:
     - type: ADVISORY

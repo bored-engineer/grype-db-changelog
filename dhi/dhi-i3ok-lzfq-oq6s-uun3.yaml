@@ -7,16 +7,22 @@ affected:
         name: opentelemetry-cpp
         purl: pkg:deb/dhi/opentelemetry-cpp
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.19.0-3+deb13u0+dhi2
+          events:
             - introduced: "0"
+            - fixed: 1.19.0-3+deb13u0+dhi2
           type: ECOSYSTEM
       versions:
         - 1.19.0-3+deb13u0+dhi0
         - 1.19.0-3+deb13u0+dhi1
-        - 1.19.0-3+dhi0
 details: OpenTelemetry-cpp is the C++ implementation of OpenTelemetry. Prior to release 1.27.0, the OTLP HTTP exporters (traces/metrics/logs) read the full HTTP response into an in-memory vector of bytes without a size cap. This is exploitable for memory exhaustion when the configured collector endpoint is attacker-controlled (or a network attacker can MITM the exporter connection). This vulnerability is fixed in opentelemetry-cpp release 1.27.0.
 id: DHI-i3ok-lzfq-oq6s-uun3
-modified: "2026-12-16T09:39:49Z"
+modified: "2026-12-18T23:15:54Z"
 published: "2026-12-16T09:41:56Z"
 references:
     - type: ADVISORY

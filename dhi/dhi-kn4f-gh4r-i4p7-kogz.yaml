@@ -206,6 +206,7 @@ affected:
         - 0.15.4-r2
         - 0.15.4-r20
         - 0.15.4-r21
+        - 0.15.4-r22
         - 0.15.4-r3
         - 0.15.4-r4
         - 0.15.4-r5
@@ -376,6 +377,7 @@ affected:
         - 0.15.4-r2
         - 0.15.4-r20
         - 0.15.4-r21
+        - 0.15.4-r22
         - 0.15.4-r3
         - 0.15.4-r4
         - 0.15.4-r5
@@ -505,6 +507,7 @@ affected:
         - 1.7.0.1-38
         - 1.7.0.1-39
         - 1.7.0.1-4
+        - 1.7.0.1-40
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -721,6 +724,7 @@ affected:
         - 1.113.5-0
         - 1.113.5-1
         - 1.114.0-0
+        - 1.114.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1010,6 +1014,7 @@ affected:
         - 1.108.31-2
         - 1.108.31-3
         - 1.108.32-0
+        - 1.108.33-0
         - 1.108.4-0
         - 1.108.5-0
         - 1.108.5-1
@@ -1490,6 +1495,7 @@ affected:
         - 0.15.4-20
         - 0.15.4-21
         - 0.15.4-22
+        - 0.15.4-23
         - 0.15.4-3
         - 0.15.4-4
         - 0.15.4-5
@@ -1503,7 +1509,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. From 3.13.2 until 4.2.12, on Unix, FileLock locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as /tmp that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock. oss-security-shopify reported this through private vulnerability reporting as GHSA-386w-3w6q-9c53, received on 17 November 2026. The affected native Unix lock is UnixFileLock, which FileLock selects where fcntl is available. Two cooperating processes run the protected section at the same time, so whatever the application guards with the lock can be written twice or left inconsistent. The attacker gains no access to that resource and no code execution. What the overlap costs depends on the application and is not established here. This issue is fixed in version 4.2.12.
 id: DHI-kn4f-gh4r-i4p7-kogz
-modified: "2026-12-17T15:29:03Z"
+modified: "2026-12-18T09:12:18Z"
 published: "2026-12-05T20:10:55Z"
 references:
     - type: ADVISORY

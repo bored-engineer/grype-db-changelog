@@ -34,23 +34,17 @@ affected:
         - 1.26.2-2+deb13u0+dhi2
         - 1.26.2-2+deb13u0+dhi3
         - 1.26.2-2+dhi0
-details: |-
-    - gstreamer1.0 1.28.10-1
-    [bookworm] - gstreamer1.0 <postponed> (Minor issue; DoS)
-    - gst-plugins-good1.0 1.28.10-1
-    [bookworm] - gst-plugins-good1.0 <postponed> (Minor issue; DoS)
-    https://gstreamer.freedesktop.org/security/sa-2026-0112.html
-    https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/13438
-    https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/21c7c7bc3ae4849b02d5f8c9f0d217f0922f09eb (1.28.10)
-    https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/e31da611039350d5a5e427fa00dfd54d8d4177be (1.28.10)
+details: A flaw was found in GStreamer where uncontrolled recursion in caps/value string parsing and in FLV AMF metadata parsing can lead to stack exhaustion. A remote attacker could trigger this via crafted caps data or a crafted FLV file/stream, causing the GStreamer process to crash.
 id: DHI-3wha-wvva-6z6z-opdn
-modified: "2026-12-17T17:56:24Z"
+modified: "2026-12-18T04:25:34Z"
 published: "2026-12-12T14:01:39Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-145199
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-145199
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-145199
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-3wha-wvva-6z6z-opdn
     - type: ADVISORY
@@ -61,6 +55,6 @@ schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
       type: CVSS_V3
-summary: '- gstreamer1.0 1.28.10-1'
+summary: A flaw was found in GStreamer where uncontrolled recursion in caps/value string parsing and in FLV AMF metadata parsing…
 upstream:
     - CVE-2026-145199

@@ -21,9 +21,11 @@ details: |-
 
     The copy can get a key read from freed memory or a value stored under the wrong key, or the process can crash.
 id: DHI-kg5g-d7nf-rcau-p7bk
-modified: "2026-12-17T16:16:14Z"
+modified: "2026-12-18T22:26:38Z"
 published: "2026-12-17T09:08:11Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-151079
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-151079
     - type: ADVISORY
@@ -32,7 +34,20 @@ references:
       url: https://security-tracker.debian.org/tracker/CVE-2026-151079
     - type: ADVISORY
       url: https://security.alpinelinux.org/vuln/CVE-2026-151079
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-151079
+    - type: FIX
+      url: https://github.com/cpan-authors/Clone/commit/45908c94f2a2ac419b6641316024954ae1c3230d
+    - type: FIX
+      url: https://github.com/cpan-authors/Clone/commit/45908c94f2a2ac419b6641316024954ae1c3230d.patch
+    - type: FIX
+      url: https://github.com/cpan-authors/Clone/commit/ad0e419e2115349566671f9bbb12a252f91feeb4
+    - type: FIX
+      url: https://github.com/cpan-authors/Clone/commit/ad0e419e2115349566671f9bbb12a252f91feeb4.patch
 schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+      type: CVSS_V3
 summary: Clone versions from 0.48_07 before 0.53 for Perl read freed memory when a tied FETCH changes the hash being cloned.
 upstream:
     - CVE-2026-151079

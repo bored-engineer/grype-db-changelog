@@ -36,6 +36,7 @@ affected:
         - 12.7.0-r10
         - 12.7.0-r11
         - 12.7.0-r12
+        - 12.7.0-r13
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
@@ -321,6 +322,8 @@ affected:
         - 1.112.4-r0
         - 1.112.4-r1
         - 1.112.5-r0
+        - 1.112.6-r0
+        - 1.112.8-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -401,6 +404,7 @@ affected:
         - 12.7.0-r10
         - 12.7.0-r11
         - 12.7.0-r12
+        - 12.7.0-r13
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
@@ -682,6 +686,8 @@ affected:
         - 1.112.4-r0
         - 1.112.4-r1
         - 1.112.5-r0
+        - 1.112.6-r0
+        - 1.112.8-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -1350,6 +1356,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 4.100.0-0
+        - 4.101.0-0
         - 4.13.0-0
         - 4.14.0-0
         - 4.15.0-0
@@ -1486,6 +1493,7 @@ affected:
         - 1.113.5-0
         - 1.113.5-1
         - 1.114.0-0
+        - 1.114.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1683,6 +1691,9 @@ affected:
         - 1.112.2-0
         - 1.112.4-0
         - 1.112.5-0
+        - 1.112.6-0
+        - 1.112.8-0
+        - 1.112.9-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -1972,7 +1983,7 @@ database_specific:
         - legacy_package_image_owner
 details: undici is an HTTP client library for Node.js. In versions 6.5.0 through 6.29.0, 7.0.0 through 7.30.0, and 8.0.0 through 8.12.1, its EventSource client can be driven to exhaust process memory by a malicious or compromised Server-Sent Events peer. By sending millions of tiny completed data fields with no blank event separator, or a single unfinished line split across many chunks, the parser retains a growing amount of per-field and per-chunk state that the byte-based maxEventSize and maxResponseSize limits do not bound, and because maxResponseSize is enforced on the compressed body before decompression, a small compressed response can expand into enough retained memory to terminate the process. An application only needs to maintain an EventSource connection to an untrusted peer, which controls only the response, and availability is the only impact. The issue is fixed in undici 6.29.1, 7.30.1, and 8.12.2, which bound the retained parser state independently of the byte limits, and users should upgrade to one of those versions or later. There is no workaround.
 id: DHI-usty-e55x-rl3n-2mhr
-modified: "2026-12-17T23:38:34Z"
+modified: "2026-12-18T20:58:12Z"
 published: "2026-11-20T01:50:09Z"
 references:
     - type: ADVISORY

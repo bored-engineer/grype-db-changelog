@@ -33,9 +33,11 @@ details: |-
 
     Writes through the clone change the shared original in every thread. Once the shared array is freed, the clone reads and writes freed memory.
 id: DHI-naas-m75g-7dx7-one4
-modified: "2026-12-17T16:16:14Z"
+modified: "2026-12-18T22:26:38Z"
 published: "2026-12-17T09:08:11Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-151077
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-151077
     - type: ADVISORY
@@ -44,7 +46,16 @@ references:
       url: https://security-tracker.debian.org/tracker/CVE-2026-151077
     - type: ADVISORY
       url: https://security.alpinelinux.org/vuln/CVE-2026-151077
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-151077
+    - type: FIX
+      url: https://github.com/cpan-authors/Clone/commit/adf1763e7e0489d89b94447846dcba46f7199af9
+    - type: FIX
+      url: https://github.com/cpan-authors/Clone/commit/adf1763e7e0489d89b94447846dcba46f7199af9.patch
 schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H
+      type: CVSS_V3
 summary: Clone versions before 0.53 for Perl leave data held in threads::shared arrays shared with the clone, so writes to the…
 upstream:
     - CVE-2026-151077

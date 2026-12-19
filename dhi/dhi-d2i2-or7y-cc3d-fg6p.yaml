@@ -1,0 +1,38 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: spamassassin
+        purl: pkg:apk/dhi/spamassassin
+      ranges:
+        - events:
+            - introduced: 4.0.2-r1
+          type: ECOSYSTEM
+      versions:
+        - 4.0.2-r1
+        - 4.0.3-r0
+details: |-
+    A remote attacker can cause excessive memory and CPU consumption in SpamAssassin's learning and markup removal tools, stopping learning runs, by sending a message with an X-Spam-Prev- header field whose name SpamAssassin uses as a regular expression.
+      This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.
+      Users are recommended to upgrade to version 4.0.3, which fixes the issue.
+id: DHI-d2i2-or7y-cc3d-fg6p
+modified: "2026-12-18T08:26:41Z"
+published: "2026-12-18T04:00:17Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-134724
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-d2i2-or7y-cc3d-fg6p
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-134724
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-134724
+schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A remote attacker can cause excessive memory and CPU consumption in SpamAssassin's learning and markup removal tools…
+upstream:
+    - CVE-2026-134724

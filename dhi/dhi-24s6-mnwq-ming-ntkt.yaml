@@ -45,19 +45,22 @@ affected:
         name: unbound
         purl: pkg:deb/dhi/unbound
       ranges:
-        - events:
-            - introduced: 1.22.0-2+deb13u3+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.26.1-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.26.1-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 1.22.0-2+deb13u3+dhi0
         - 1.22.0-2+deb13u3+dhi1
-        - 1.26.1-0+deb13u1+dhi0
-        - 1.26.2-0+deb13u1+dhi0
-        - 1.26.2-0+deb13u1+dhi1
-        - 1.26.3-0+deb13u1+dhi0
 details: 'In NLnet Labs Unbound 1.18.0 up to and including 1.25.1, when Unbound listens on a ''proxy-protocol-port'' interface with ''answer-cookie: yes'', the RFC 9018 server-cookie SipHash is computed over the proxy''s wire address instead of the PROXYv2-declared client. One server cookie obtained through a given proxy node therefore validates for every PROXYv2-declared source behind that node. On a UDP+proxy-protocol front, an off-path attacker can harvest one cookie with a single legitimate query, then replay it under any spoofed source and pass DNS Cookie checks that were deployed to defeat this in the first place.'
 id: DHI-24s6-mnwq-ming-ntkt
-modified: "2026-12-14T18:03:10Z"
+modified: "2026-12-18T20:27:12Z"
 published: "2026-11-11T15:55:45Z"
 references:
     - type: ADVISORY

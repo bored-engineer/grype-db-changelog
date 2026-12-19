@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a NULL pointer dereference vulnerability in connect_ports() in libavfilter/af_ladspa.c that leaves the handle count unchanged when a plugin instantiation fails, so uninit() passes NULL handles to the plugin's deactivate and cleanup callbacks. Attackers who supply audio with a sample rate or channel count the configured LADSPA plugin rejects can crash the process when the plugin's deactivate or cleanup callback dereferences the handle.
 id: DHI-gflk-3ftw-mrge-tcfi
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-18T01:49:02Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

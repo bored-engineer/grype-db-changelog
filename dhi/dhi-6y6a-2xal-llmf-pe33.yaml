@@ -1,0 +1,38 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: spamassassin
+        purl: pkg:apk/dhi/spamassassin
+      ranges:
+        - events:
+            - introduced: 4.0.2-r1
+          type: ECOSYSTEM
+      versions:
+        - 4.0.2-r1
+        - 4.0.3-r0
+details: |-
+    A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message with a crafted HTML attribute.
+    This issue affects Apache SpamAssassin: from 4.0.0 before 4.0.3.
+    Users are recommended to upgrade to version 4.0.3, which fixes the issue.
+id: DHI-6y6a-2xal-llmf-pe33
+modified: "2026-12-18T08:25:59Z"
+published: "2026-12-18T04:00:17Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-119464
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-6y6a-2xal-llmf-pe33
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-119464
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-119464
+schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A remote attacker can cause excessive CPU consumption and bypass of spam scoring in SpamAssassin by sending a message…
+upstream:
+    - CVE-2026-119464

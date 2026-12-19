@@ -36,6 +36,7 @@ affected:
         - 12.7.0-r10
         - 12.7.0-r11
         - 12.7.0-r12
+        - 12.7.0-r13
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
@@ -321,6 +322,8 @@ affected:
         - 1.112.4-r0
         - 1.112.4-r1
         - 1.112.5-r0
+        - 1.112.6-r0
+        - 1.112.8-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -401,6 +404,7 @@ affected:
         - 12.7.0-r10
         - 12.7.0-r11
         - 12.7.0-r12
+        - 12.7.0-r13
         - 12.7.0-r2
         - 12.7.0-r3
         - 12.7.0-r4
@@ -682,6 +686,8 @@ affected:
         - 1.112.4-r0
         - 1.112.4-r1
         - 1.112.5-r0
+        - 1.112.6-r0
+        - 1.112.8-r0
         - 1.74.1-r0
         - 1.74.1-r1
         - 1.74.1-r2
@@ -1350,6 +1356,7 @@ affected:
           type: ECOSYSTEM
       versions:
         - 4.100.0-0
+        - 4.101.0-0
         - 4.13.0-0
         - 4.14.0-0
         - 4.15.0-0
@@ -1486,6 +1493,7 @@ affected:
         - 1.113.5-0
         - 1.113.5-1
         - 1.114.0-0
+        - 1.114.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1683,6 +1691,9 @@ affected:
         - 1.112.2-0
         - 1.112.4-0
         - 1.112.5-0
+        - 1.112.6-0
+        - 1.112.8-0
+        - 1.112.9-0
         - 1.74.1-0
         - 1.79.30-0
         - 1.79.30-1
@@ -1972,7 +1983,7 @@ database_specific:
         - legacy_package_image_owner
 details: undici is an HTTP client library for Node.js. In versions 6.23.0 through 6.29.0, 7.18.0 through 7.30.0, and 8.0.0 through 8.12.1, its fetch() implementation crashes the Node.js process when a malicious server returns a response with more than five content codings and closes the connection before sending the body. undici rejects such responses because of a content-encoding limit, but it created the internal response stream before that check and returned without attaching an error listener or aborting the request, so the early close surfaces a content-length mismatch on the orphaned stream, which Node.js treats as an unhandled error and terminates the process. A remote, unauthenticated server can trigger this with a single response, even when the application correctly catches the fetch() rejection, resulting in a denial of service. The issue is fixed in undici 6.29.1, 7.30.1, and 8.12.2, and users should upgrade to one of those versions or later. There is no workaround.
 id: DHI-ke7f-hyiz-3lkv-eika
-modified: "2026-12-17T23:37:35Z"
+modified: "2026-12-18T20:55:37Z"
 published: "2026-11-20T01:49:54Z"
 references:
     - type: ADVISORY

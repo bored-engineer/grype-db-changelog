@@ -45,6 +45,7 @@ affected:
         - 26.11.16-r6
         - 26.11.16-r7
         - 26.11.16-r8
+        - 26.11.16-r9
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -324,6 +325,7 @@ affected:
         - 0.15.4-r2
         - 0.15.4-r20
         - 0.15.4-r21
+        - 0.15.4-r22
         - 0.15.4-r3
         - 0.15.4-r4
         - 0.15.4-r5
@@ -376,6 +378,7 @@ affected:
         - 26.11.16-r6
         - 26.11.16-r7
         - 26.11.16-r8
+        - 26.11.16-r9
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -642,6 +645,7 @@ affected:
         - 0.15.4-r2
         - 0.15.4-r20
         - 0.15.4-r21
+        - 0.15.4-r22
         - 0.15.4-r3
         - 0.15.4-r4
         - 0.15.4-r5
@@ -682,8 +686,15 @@ affected:
         name: awscli-1
         purl: pkg:deb/dhi/awscli-1
       ranges:
-        - events:
-            - introduced: 1.46.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.46.2-3
+          events:
+            - introduced: "0"
+            - fixed: 1.46.2-3
           type: ECOSYSTEM
       versions:
         - 1.46.0-0
@@ -695,19 +706,6 @@ affected:
         - 1.46.2-0
         - 1.46.2-1
         - 1.46.2-2
-        - 1.46.2-3
-        - 1.46.2-4
-        - 1.46.2-5
-        - 1.46.2-6
-        - 1.46.3-0
-        - 1.46.3-1
-        - 1.46.3-2
-        - 1.46.3-3
-        - 1.46.3-4
-        - 1.46.3-5
-        - 1.46.3-6
-        - 1.46.3-7
-        - 1.46.4-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1045,6 +1043,7 @@ affected:
         - 1.113.5-0
         - 1.113.5-1
         - 1.114.0-0
+        - 1.114.1-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -1663,7 +1662,7 @@ affected:
         - 0.15.4-9
 details: pyasn1 is a generic ASN.1 library for Python. From 0.3.3 until 0.6.5, schemaless container decoding stores every decoded component's TagSet in a growing set even though only one-versus-multiple tag types must be distinguished. Attacker-controlled BER, CER, or DER input contains many distinct long tag IDs whose TagSet hashes collide. Each later set insertion compares against an increasing number of earlier colliding tags in ConstructedPayloadDecoderBase._decodeComponentsSchemaless, producing quadratic CPU work while decoded values and order remain valid. Repeated inputs can exhaust decoder CPU and reduce service availability. This issue is fixed in version 0.6.5.
 id: DHI-i3bc-vs7h-7zev-wbbu
-modified: "2026-12-17T23:37:35Z"
+modified: "2026-12-18T20:30:15Z"
 published: "2026-11-20T16:51:53Z"
 references:
     - type: ADVISORY

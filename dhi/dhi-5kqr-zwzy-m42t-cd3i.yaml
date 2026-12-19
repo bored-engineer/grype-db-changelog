@@ -45,19 +45,22 @@ affected:
         name: unbound
         purl: pkg:deb/dhi/unbound
       ranges:
-        - events:
-            - introduced: 1.22.0-2+deb13u3+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.26.1-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.26.1-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 1.22.0-2+deb13u3+dhi0
         - 1.22.0-2+deb13u3+dhi1
-        - 1.26.1-0+deb13u1+dhi0
-        - 1.26.2-0+deb13u1+dhi0
-        - 1.26.2-0+deb13u1+dhi1
-        - 1.26.3-0+deb13u1+dhi0
 details: In NLnet Labs Unbound up to and including version 1.25.1, when the validator builds the canonical RDATA form for an RRSIG-covered PX/RP/MINFO/SOA RRset, it computes the address of the second embedded domain name as 'datstart + dname_valid(datstart, ...)' and passes it straight to 'query_dname_tolower()' without checking that a second name is actually present in the RDATA. The wire-format parser accepts multi-dname RRs whose RDATA ends after the first name, so an attacker who runs a DNSSEC-signed authoritative server can deliver a record with an absent second domain name (e.g. SOA record) and cause 'query_dname_tolower()' to walk label-by-label through stale bytes in the per-worker 'env->scratch_buffer', past the end of that heap allocation if 'msg-buffer-size' has been lowered from the default. This leads to heap buffer overflow and on a release build the outcome relies heavily on the contents of the buffer tail and the adjacent heap chunk.
 id: DHI-5kqr-zwzy-m42t-cd3i
-modified: "2026-12-14T18:04:32Z"
+modified: "2026-12-18T19:03:27Z"
 published: "2026-11-11T15:55:45Z"
 references:
     - type: ADVISORY

@@ -1,0 +1,35 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: spamassassin
+        purl: pkg:apk/dhi/spamassassin
+      ranges:
+        - events:
+            - introduced: 4.0.2-r1
+          type: ECOSYSTEM
+      versions:
+        - 4.0.2-r1
+        - 4.0.3-r0
+details: |-
+    A local user can make spamd create other users' preference files world-writable when spamd runs with --create-prefs and the auto-welcomelist database is shared between users with a permissive auto_welcomelist_file_mode.
+      This issue affects Apache SpamAssassin: from 3.0.0 before 4.0.3.
+      Users are recommended to upgrade to version 4.0.3, which fixes the issue.
+id: DHI-tmm2-cefi-l4wp-r5p2
+modified: "2026-12-18T08:25:59Z"
+published: "2026-12-18T04:01:00Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-140458
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-tmm2-cefi-l4wp-r5p2
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-140458
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-140458
+schema_version: 1.8.0
+summary: A local user can make spamd create other users' preference files world-writable when spamd runs with --create-prefs and…
+upstream:
+    - CVE-2026-140458
