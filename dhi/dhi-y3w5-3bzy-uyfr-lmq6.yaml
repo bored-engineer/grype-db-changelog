@@ -2015,6 +2015,7 @@ affected:
         - 596.0.0-0
         - 596.0.0-1
         - 596.0.1-0
+        - 596.0.1-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -3507,6 +3508,7 @@ affected:
         - 1.35.3-45
         - 1.35.3-46
         - 1.35.3-47
+        - 1.35.3-48
         - 1.35.3-5
         - 1.35.3-6
         - 1.35.3-7
@@ -3854,6 +3856,7 @@ affected:
         - 484-32
         - 484-33
         - 484-34
+        - 484-35
         - 484-4
         - 484-5
         - 484-6
@@ -3944,6 +3947,7 @@ affected:
         - 484-32
         - 484-33
         - 484-34
+        - 484-35
         - 484-4
         - 484-5
         - 484-6
@@ -4069,7 +4073,7 @@ database_specific:
         - legacy_package_image_owner
 details: jackson-databind binds a JSON string to a javax.xml.datatype.Duration or javax.xml.datatype.XMLGregorianCalendar field by passing the raw string verbatim to DatatypeFactory.newDuration(value) or newXMLGregorianCalendar(value) in CoreXMLDeserializers.Std._deserialize. These deserializers are registered by default with no opt-in, so a plain ObjectMapper or JsonMapper with no polymorphic typing and no special configuration reaches this path. The XML Schema lexical grammar permits numeric components of arbitrary length, which the JDK materializes through the native BigInteger(String) and BigDecimal(String) constructors, both quadratic in digit count. Because the digits sit inside a JSON string token rather than a JSON number token, jackson-core's StreamReadConstraints.maxNumberLength guard never applies; jackson's own NumberDeserializers call validateIntegerLength or validateFPLength before parsing a stringified number, but the XML datatype deserializer omits that pre-check. An unauthenticated attacker can therefore submit a single request of a few megabytes, such as a Duration value consisting of the letter P followed by several million digits and the letter Y, and force tens of seconds to several minutes of single-threaded CPU work; a handful of concurrent requests can saturate a server's worker threads. This affects com.fasterxml.jackson.core:jackson-databind from 2.0.0 before 2.18.10, from 2.19.0 before 2.21.6, and from 2.22.0 before 2.22.2, and tools.jackson.core:jackson-databind from 3.0.0 before 3.1.6 and from 3.2.0 before 3.2.2. Users should upgrade to 2.18.10, 2.21.6, 2.22.2, 3.1.6, or 3.2.2.
 id: DHI-y3w5-3bzy-uyfr-lmq6
-modified: "2026-12-18T23:58:42Z"
+modified: "2026-12-19T09:51:54Z"
 published: "2026-11-19T22:46:09Z"
 references:
     - type: ADVISORY

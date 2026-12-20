@@ -32,6 +32,7 @@ affected:
         - 5.1.9-r2
         - 5.2.0-r0
         - 5.2.0-r1
+        - 5.2.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -64,6 +65,7 @@ affected:
         - 5.1.9-r2
         - 5.2.0-r0
         - 5.2.0-r1
+        - 5.2.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -96,6 +98,7 @@ affected:
         - 5.1.9-r2
         - 5.2.0-r0
         - 5.2.0-r1
+        - 5.2.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -128,6 +131,7 @@ affected:
         - 5.1.9-r2
         - 5.2.0-r0
         - 5.2.0-r1
+        - 5.2.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -160,6 +164,7 @@ affected:
         - 5.1.9-2
         - 5.2.0-0
         - 5.2.0-1
+        - 5.2.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -192,6 +197,7 @@ affected:
         - 5.1.9-2
         - 5.2.0-0
         - 5.2.0-1
+        - 5.2.1-0
 details: |-
     The Symfony HttpClient component NoPrivateNetworkHttpClient does not pin the checked IP address of cached hosts, allowing for DNS rebinding to bypass private network restrictions, resulting in enumeration of internal hosts and ports in Symfony versions prior to 5.4.56, 6.x prior to 6.4.50, 7.x prior to 7.4.23, and 8.x prior to 8.1.11.
 
@@ -199,7 +205,7 @@ details: |-
 
     An attacker who controls a host's DNS can exploit this with DNS rebinding by answering the first lookup with a public IP, and subsequent lookups with a private IP, so when an application sends several requests to that host through the same client, the later requests connect to the private IP. This happens, for example, when an application fetches several URLs of a repository provided by a user. The check of the primary_ip in the on_progress callback still aborts the request before anything is sent, but the connection is made, and the error differs depending on whether the port is open or closed. This allows enumerating internal hosts and ports, as in CVE-2024-50342.
 id: DHI-rn5o-x3vk-6t6p-l4be
-modified: "2026-12-18T20:58:12Z"
+modified: "2026-12-19T17:35:04Z"
 published: "2026-12-01T21:53:49Z"
 references:
     - type: ADVISORY

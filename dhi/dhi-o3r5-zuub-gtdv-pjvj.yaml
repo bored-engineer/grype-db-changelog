@@ -1993,6 +1993,7 @@ affected:
         - 596.0.0-0
         - 596.0.0-1
         - 596.0.1-0
+        - 596.0.1-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -3463,6 +3464,7 @@ affected:
         - 1.35.3-45
         - 1.35.3-46
         - 1.35.3-47
+        - 1.35.3-48
         - 1.35.3-5
         - 1.35.3-6
         - 1.35.3-7
@@ -3810,6 +3812,7 @@ affected:
         - 484-32
         - 484-33
         - 484-34
+        - 484-35
         - 484-4
         - 484-5
         - 484-6
@@ -3846,6 +3849,7 @@ affected:
         - 484-3
         - 484-4
         - 484-5
+        - 484-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -3899,6 +3903,7 @@ affected:
         - 484-32
         - 484-33
         - 484-34
+        - 484-35
         - 484-4
         - 484-5
         - 484-6
@@ -4013,7 +4018,7 @@ database_specific:
         - legacy_package_image_owner
 details: jackson-databind's deserializer for java.nio.file.Path resolves an attacker-supplied URI without restricting the URI scheme. In JDKFromStringDeserializer.NioPathHelper.deserialize, a string bound from untrusted JSON is passed to new URI(value) and then to Path.of(uri). When that throws FileSystemNotFoundException, the code enumerates ServiceLoader<FileSystemProvider> and calls provider.getPath(uri) on the first provider whose scheme matches the attacker-chosen scheme. Untrusted JSON can therefore select and drive an arbitrary registered FileSystemProvider during readValue under a default JsonMapper, and forces provider class loading at the same time. With only the JDK built-in providers (file, jar/zipfs) present, the resolved path is inert and no mount or network I/O occurs; further impact requires a side-effecting third-party FileSystemProvider on the classpath. This affects com.fasterxml.jackson.core:jackson-databind from 2.8.0 before 2.18.10, from 2.19.0 before 2.21.6, and from 2.22.0 before 2.22.2, and tools.jackson.core:jackson-databind from 3.0.0 before 3.1.6 and from 3.2.0 before 3.2.2. Users should upgrade to 2.18.10, 2.21.6, 2.22.2, 3.1.6, or 3.2.2. Binding java.nio.file.Path from untrusted JSON should be avoided regardless of version.
 id: DHI-o3r5-zuub-gtdv-pjvj
-modified: "2026-12-18T23:23:55Z"
+modified: "2026-12-19T09:51:54Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

@@ -170,6 +170,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -208,6 +209,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -246,6 +248,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -284,6 +287,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -454,6 +458,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -492,6 +497,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -530,6 +536,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -568,6 +575,7 @@ affected:
         - 0.166.0-r2
         - 0.166.0-r3
         - 0.167.0-r0
+        - 0.167.0-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -738,6 +746,7 @@ affected:
         - 0.166.0-2
         - 0.166.0-3
         - 0.167.0-0
+        - 0.167.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -776,6 +785,7 @@ affected:
         - 0.166.0-2
         - 0.166.0-3
         - 0.167.0-0
+        - 0.167.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -814,6 +824,7 @@ affected:
         - 0.166.0-2
         - 0.166.0-3
         - 0.167.0-0
+        - 0.167.0-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -852,9 +863,10 @@ affected:
         - 0.166.0-2
         - 0.166.0-3
         - 0.167.0-0
+        - 0.167.0-1
 details: iskorotkov/avro is a fast Go Avro codec. Prior to 2.33.0, the Avro array and map decoders looped over an attacker-controlled block-count value without checking the underlying reader's error state inside the loop body. Reader.ReadBlockHeader returns the count as a Go int, which is 64-bit on amd64 / arm64 targets — so a producer can declare a block of up to math.MaxInt64 (~9.2 × 10¹⁸) elements followed by EOF (or any truncated payload), and the decoder will attempt that many no-op iterations before propagating the error. The realistic ceiling is "indefinite until the worker is killed externally" — a single hostile payload pins a CPU core until the process is OOM-killed, deadline-cancelled, or terminated. Remote, unauthenticated denial-of-service. This vulnerability is fixed in 2.33.0.
 id: DHI-wdqz-tzfc-sd5z-7mxq
-modified: "2026-12-11T18:06:40Z"
+modified: "2026-12-19T08:43:33Z"
 published: "2026-11-13T17:03:58Z"
 references:
     - type: ADVISORY

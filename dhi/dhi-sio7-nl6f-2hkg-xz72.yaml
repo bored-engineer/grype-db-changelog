@@ -26,8 +26,15 @@ affected:
         name: azure-cli
         purl: pkg:apk/dhi/azure-cli
       ranges:
-        - events:
-            - introduced: 2.88.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.90.0-r2
+          events:
+            - introduced: "0"
+            - fixed: 2.90.0-r2
           type: ECOSYSTEM
       versions:
         - 2.88.0-r0
@@ -35,16 +42,6 @@ affected:
         - 2.89.1-r1
         - 2.90.0-r0
         - 2.90.0-r1
-        - 2.90.0-r2
-        - 2.91.0-r0
-        - 2.91.0-r1
-        - 2.91.0-r2
-        - 2.91.0-r3
-        - 2.92.0-r0
-        - 2.93.0-r0
-        - 2.94.0-r0
-        - 2.94.0-r1
-        - 2.94.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -602,8 +599,15 @@ affected:
         name: azure-cli
         purl: pkg:apk/dhi/azure-cli
       ranges:
-        - events:
-            - introduced: 2.88.0-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.90.0-r2
+          events:
+            - introduced: "0"
+            - fixed: 2.90.0-r2
           type: ECOSYSTEM
       versions:
         - 2.88.0-r0
@@ -611,16 +615,6 @@ affected:
         - 2.89.1-r1
         - 2.90.0-r0
         - 2.90.0-r1
-        - 2.90.0-r2
-        - 2.91.0-r0
-        - 2.91.0-r1
-        - 2.91.0-r2
-        - 2.91.0-r3
-        - 2.92.0-r0
-        - 2.93.0-r0
-        - 2.94.0-r0
-        - 2.94.0-r1
-        - 2.94.1-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1240,8 +1234,15 @@ affected:
         name: azure-cli
         purl: pkg:deb/dhi/azure-cli
       ranges:
-        - events:
-            - introduced: 2.88.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 2.90.0-5
+          events:
+            - introduced: "0"
+            - fixed: 2.90.0-5
           type: ECOSYSTEM
       versions:
         - 2.88.0-0
@@ -1252,16 +1253,6 @@ affected:
         - 2.90.0-2
         - 2.90.0-3
         - 2.90.0-4
-        - 2.90.0-5
-        - 2.91.0-0
-        - 2.91.0-1
-        - 2.91.0-2
-        - 2.91.0-3
-        - 2.92.0-0
-        - 2.93.0-0
-        - 2.93.0-1
-        - 2.94.0-0
-        - 2.94.1-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1582,6 +1573,7 @@ affected:
         - 3.10.0-52
         - 3.10.0-53
         - 3.10.0-54
+        - 3.10.0-55
         - 3.10.0-6
         - 3.10.0-7
         - 3.10.0-8
@@ -1832,6 +1824,7 @@ affected:
         - 0.32.0-3
         - 0.32.1-0
         - 0.32.1-1
+        - 0.32.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -1933,6 +1926,7 @@ affected:
         - 1.113.5-1
         - 1.114.0-0
         - 1.114.1-0
+        - 1.114.2-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -2882,7 +2876,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'urllib3 is an HTTP client library for Python. From 2.6.2 until 2.8.0, HTTPResponse.stream and HTTPResponse.read_chunked can enter an infinite loop because the Deflate decoder retains trailing bytes as unconsumed input after reaching end-of-stream and repeatedly decodes them without progress. The issue occurs when an untrusted server sends a chunked Deflate response whose decoded body exceeds a positive finite chunk size and whose encoded body has trailing bytes, specifically a response with Transfer-Encoding: chunked and Content-Encoding: deflate, content decoding enabled, and the positive finite amt=N streaming chunk size. The attack mechanism is that a malicious server returns a compressed chunked response with trailing bytes after the Deflate stream. The impact is excessive CPU usage and a request that does not complete, and network read timeouts do not interrupt the loop because no further socket read occurs. This issue is fixed in version 2.8.0.'
 id: DHI-sio7-nl6f-2hkg-xz72
-modified: "2026-12-18T17:58:39Z"
+modified: "2026-12-19T23:10:48Z"
 published: "2026-11-19T21:18:15Z"
 references:
     - type: ADVISORY

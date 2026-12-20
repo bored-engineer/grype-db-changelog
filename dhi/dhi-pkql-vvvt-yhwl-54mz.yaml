@@ -6,6 +6,10 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: bind
         purl: pkg:apk/dhi/bind
+      ranges:
+        - events:
+            - introduced: 9.18.13-r1
+          type: ECOSYSTEM
       versions:
         - 9.18.13-r1
         - 9.20.18-r0
@@ -15,23 +19,42 @@ affected:
         - 9.20.22-r0
         - 9.20.23-r0
         - 9.20.26-r0
+        - 9.20.29-r0
+        - 9.20.30-r0
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: bind
         purl: pkg:apk/dhi/bind
+      ranges:
+        - events:
+            - introduced: 9.20.23-r0
+          type: ECOSYSTEM
       versions:
         - 9.20.23-r0
         - 9.20.24-r0
         - 9.20.26-r0
         - 9.20.27-r0
+        - 9.20.29-r0
+        - 9.20.30-r0
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: bind9
         purl: pkg:deb/dhi/bind9
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1:9.20.29-1~deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1:9.20.29-1~deb13u1+dhi0
+          type: ECOSYSTEM
       versions:
         - 1:9.20.26-1~deb13u1+dhi0
         - 1:9.20.26-1~deb13u1+dhi1
@@ -39,7 +62,7 @@ details: |-
     An attacker can cause `named` to abort by sending a crafted DNS-over-HTTPS request with a cryptographically invalid SIG(0) record, and then closing the transport connection prematurely.
     This issue affects BIND 9 versions 9.20.0 through 9.20.27, 9.21.0 through 9.21.25, and 9.20.9-S1 through 9.20.27-S1.
 id: DHI-pkql-vvvt-yhwl-54mz
-modified: "2026-12-10T21:09:10Z"
+modified: "2026-12-19T00:15:58Z"
 published: "2026-11-11T15:38:03Z"
 references:
     - type: ADVISORY
