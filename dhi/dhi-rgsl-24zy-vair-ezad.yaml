@@ -321,8 +321,15 @@ affected:
         name: datahub-ingestion
         purl: pkg:deb/dhi/datahub-ingestion
       ranges:
-        - events:
-            - introduced: 1.5.0.7-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.7.0.17-2
+          events:
+            - introduced: "0"
+            - fixed: 1.7.0.17-2
           type: ECOSYSTEM
       versions:
         - 1.5.0.7-0
@@ -342,35 +349,6 @@ affected:
         - 1.7.0.16-1
         - 1.7.0.17-0
         - 1.7.0.17-1
-        - 1.7.0.17-2
-        - 1.7.0.17-3
-        - 1.7.0.18-0
-        - 1.7.0.19-0
-        - 1.7.0.19-1
-        - 1.7.0.19-2
-        - 1.7.0.19-3
-        - 1.7.0.19-4
-        - 1.7.0.19-5
-        - 1.7.0.19-6
-        - 1.7.0.20-10
-        - 1.7.0.20-6
-        - 1.7.0.20-7
-        - 1.7.0.20-8
-        - 1.7.0.20-9
-        - 1.9.0.1-10
-        - 1.9.0.1-11
-        - 1.9.0.1-12
-        - 1.9.0.1-13
-        - 1.9.0.1-14
-        - 1.9.0.2-14
-        - 1.9.0.2-15
-        - 1.9.0.3-15
-        - 1.9.0.3-16
-        - 1.9.0.4-16
-        - 1.9.0.4-17
-        - 1.9.0.4-18
-        - 1.9.0.5-0
-        - 1.9.0.5-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -913,7 +891,7 @@ affected:
         - 0.15.4-9
 details: filelock is a platform-independent file lock for Python. From 3.20.4 until 4.2.1, ReadWriteLock let SQLite reopen the database and side files by name; on POSIX systems an attacker with rename access in a non-sticky parent can swap those names to cause overwrite or unlink operations, while a writable adjacent hot journal is additionally required for attacker-chosen content overwrites. This issue is fixed in version 4.2.1.
 id: DHI-rgsl-24zy-vair-ezad
-modified: "2026-12-19T13:25:33Z"
+modified: "2026-12-20T06:13:15Z"
 published: "2026-11-20T16:52:06Z"
 references:
     - type: ADVISORY

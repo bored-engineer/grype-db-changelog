@@ -395,8 +395,15 @@ affected:
         name: datahub-actions
         purl: pkg:deb/dhi/datahub-actions
       ranges:
-        - events:
-            - introduced: 1.5.0.7-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.7.0.1-11
+          events:
+            - introduced: "0"
+            - fixed: 1.7.0.1-11
           type: ECOSYSTEM
       versions:
         - 1.5.0.7-0
@@ -408,39 +415,9 @@ affected:
         - 1.6.0.2-1
         - 1.7.0.1-1
         - 1.7.0.1-10
-        - 1.7.0.1-11
-        - 1.7.0.1-12
-        - 1.7.0.1-13
-        - 1.7.0.1-14
-        - 1.7.0.1-15
-        - 1.7.0.1-16
-        - 1.7.0.1-17
-        - 1.7.0.1-18
-        - 1.7.0.1-19
         - 1.7.0.1-2
-        - 1.7.0.1-20
-        - 1.7.0.1-21
-        - 1.7.0.1-22
-        - 1.7.0.1-23
-        - 1.7.0.1-24
-        - 1.7.0.1-25
-        - 1.7.0.1-26
-        - 1.7.0.1-27
-        - 1.7.0.1-28
-        - 1.7.0.1-29
         - 1.7.0.1-3
-        - 1.7.0.1-30
-        - 1.7.0.1-31
-        - 1.7.0.1-32
-        - 1.7.0.1-33
-        - 1.7.0.1-34
-        - 1.7.0.1-35
-        - 1.7.0.1-36
-        - 1.7.0.1-37
-        - 1.7.0.1-38
-        - 1.7.0.1-39
         - 1.7.0.1-4
-        - 1.7.0.1-40
         - 1.7.0.1-5
         - 1.7.0.1-6
         - 1.7.0.1-7
@@ -453,8 +430,15 @@ affected:
         name: datahub-ingestion
         purl: pkg:deb/dhi/datahub-ingestion
       ranges:
-        - events:
-            - introduced: 1.5.0.7-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.7.0.16-0
+          events:
+            - introduced: "0"
+            - fixed: 1.7.0.16-0
           type: ECOSYSTEM
       versions:
         - 1.5.0.7-0
@@ -470,39 +454,6 @@ affected:
         - 1.7.0.14-0
         - 1.7.0.14-1
         - 1.7.0.14-2
-        - 1.7.0.16-0
-        - 1.7.0.16-1
-        - 1.7.0.17-0
-        - 1.7.0.17-1
-        - 1.7.0.17-2
-        - 1.7.0.17-3
-        - 1.7.0.18-0
-        - 1.7.0.19-0
-        - 1.7.0.19-1
-        - 1.7.0.19-2
-        - 1.7.0.19-3
-        - 1.7.0.19-4
-        - 1.7.0.19-5
-        - 1.7.0.19-6
-        - 1.7.0.20-10
-        - 1.7.0.20-6
-        - 1.7.0.20-7
-        - 1.7.0.20-8
-        - 1.7.0.20-9
-        - 1.9.0.1-10
-        - 1.9.0.1-11
-        - 1.9.0.1-12
-        - 1.9.0.1-13
-        - 1.9.0.1-14
-        - 1.9.0.2-14
-        - 1.9.0.2-15
-        - 1.9.0.3-15
-        - 1.9.0.3-16
-        - 1.9.0.4-16
-        - 1.9.0.4-17
-        - 1.9.0.4-18
-        - 1.9.0.5-0
-        - 1.9.0.5-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1229,7 +1180,7 @@ affected:
         - 0.5.1-9
 details: AIOHTTP is an asynchronous HTTP client/server framework for asyncio and Python. Prior to 3.14.4, aiohttp decompresses each member of a payload containing many concatenated gzip, deflate, or zstd streams by passing the entire remaining input to a new decompressor, causing quadratic CPU use. Empty members produce no output, so client_max_size and output backpressure do not limit the work. A remote attacker can block a server event loop with a crafted compressed request body or WebSocket message, and a malicious server can similarly block a client. This issue is fixed in version 3.14.4.
 id: DHI-5ooy-ront-7ppr-5mco
-modified: "2026-12-19T13:23:35Z"
+modified: "2026-12-20T17:12:15Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

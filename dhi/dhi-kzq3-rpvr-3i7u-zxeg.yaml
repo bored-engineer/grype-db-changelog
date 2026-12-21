@@ -520,8 +520,15 @@ affected:
         name: datahub-ingestion
         purl: pkg:deb/dhi/datahub-ingestion
       ranges:
-        - events:
-            - introduced: 1.5.0.7-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.9.0.3-16
+          events:
+            - introduced: "0"
+            - fixed: 1.9.0.3-16
           type: ECOSYSTEM
       versions:
         - 1.5.0.7-0
@@ -564,12 +571,6 @@ affected:
         - 1.9.0.2-14
         - 1.9.0.2-15
         - 1.9.0.3-15
-        - 1.9.0.3-16
-        - 1.9.0.4-16
-        - 1.9.0.4-17
-        - 1.9.0.4-18
-        - 1.9.0.5-0
-        - 1.9.0.5-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1541,7 +1542,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. Prior to 4.3.0, in a group-writable directory without the sticky bit, StrictSoftFileLock can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users. This issue is fixed in version 4.3.0.
 id: DHI-kzq3-rpvr-3i7u-zxeg
-modified: "2026-12-19T13:24:53Z"
+modified: "2026-12-20T07:12:45Z"
 published: "2026-12-05T20:10:55Z"
 references:
     - type: ADVISORY

@@ -413,27 +413,22 @@ affected:
         name: datahub-ingestion
         purl: pkg:deb/dhi/datahub-ingestion
       ranges:
-        - events:
-            - introduced: 1.5.0.7-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.5.0.7-0
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.9.0.3-16
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0.7-0
+            - introduced: 1.7.0.17-2
+            - fixed: 1.9.0.3-16
           type: ECOSYSTEM
       versions:
-        - 1.5.0.7-0
-        - 1.6.0.1-0
-        - 1.6.0.1-1
-        - 1.6.0.1-2
-        - 1.6.0.1-3
-        - 1.6.0.2-0
-        - 1.6.0.2-1
-        - 1.7.0.10-0
-        - 1.7.0.12-0
-        - 1.7.0.13-0
-        - 1.7.0.14-0
-        - 1.7.0.14-1
-        - 1.7.0.14-2
-        - 1.7.0.16-0
-        - 1.7.0.16-1
-        - 1.7.0.17-0
-        - 1.7.0.17-1
         - 1.7.0.17-2
         - 1.7.0.17-3
         - 1.7.0.18-0
@@ -457,12 +452,6 @@ affected:
         - 1.9.0.2-14
         - 1.9.0.2-15
         - 1.9.0.3-15
-        - 1.9.0.3-16
-        - 1.9.0.4-16
-        - 1.9.0.4-17
-        - 1.9.0.4-18
-        - 1.9.0.5-0
-        - 1.9.0.5-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1324,7 +1313,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. From 4.2.1 until 4.3.0, on POSIX, ReadWriteLock can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit where another local account can rename directories. The confirmed impact is confined to empty directories. This issue is fixed in version 4.3.0.
 id: DHI-vsjv-yrpq-ux7a-g75t
-modified: "2026-12-19T13:26:21Z"
+modified: "2026-12-20T16:22:18Z"
 published: "2026-12-05T20:09:57Z"
 references:
     - type: ADVISORY

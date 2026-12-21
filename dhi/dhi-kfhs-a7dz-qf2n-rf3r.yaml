@@ -7,18 +7,22 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
-        - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.0.2 contains an out-of-bounds heap read vulnerability in tdsc_load_cursor() in libavcodec/tdsc.c, which stores cursor dimensions before validating them. Attackers can supply a crafted AVI file with oversized TDSC cursor dimensions so tdsc_paint_cursor() reads past the cursor buffer, crashing the decoder or leaking heap memory into frames.
 id: DHI-kfhs-a7dz-qf2n-rf3r
-modified: "2026-12-16T17:38:11Z"
+modified: "2026-12-20T23:19:44Z"
 published: "2026-12-05T16:56:52Z"
 references:
     - type: ADVISORY

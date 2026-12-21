@@ -7,18 +7,22 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-19"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi0
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
-        - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg before 4.4.9, 5.0 before 5.1.11, 6.0 before 6.1.7, 7.0 before 7.1.6, 8.0 before 8.0.4, 8.1 before 8.1.4, and 9.0 before 9.0.3 contains a stack-based buffer overflow in the ASF demuxer because asf_read_picture() creates attached-picture streams without the ASF_MAX_STREAMS limit. Attackers can supply a crafted ASF or WMV file with more than 127 WM/Picture attributes, causing asf_read_pts() to write file positions past the 127-entry start_pos stack array during seeking and corrupt stack memory.
 id: DHI-elwq-rcnt-deax-ueha
-modified: "2026-12-19T02:52:59Z"
+modified: "2026-12-20T11:08:07Z"
 published: "2026-12-19T02:52:59Z"
 references:
     - type: ADVISORY

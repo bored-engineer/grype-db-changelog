@@ -413,8 +413,15 @@ affected:
         name: datahub-ingestion
         purl: pkg:deb/dhi/datahub-ingestion
       ranges:
-        - events:
-            - introduced: 1.5.0.7-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.9.0.3-16
+          events:
+            - introduced: "0"
+            - fixed: 1.9.0.3-16
           type: ECOSYSTEM
       versions:
         - 1.5.0.7-0
@@ -457,12 +464,6 @@ affected:
         - 1.9.0.2-14
         - 1.9.0.2-15
         - 1.9.0.3-15
-        - 1.9.0.3-16
-        - 1.9.0.4-16
-        - 1.9.0.4-17
-        - 1.9.0.4-18
-        - 1.9.0.5-0
-        - 1.9.0.5-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1324,7 +1325,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. From 4.2.1 until 4.3.0, during stale-marker recovery, SoftFileLock can admit two holders when a foreign-owned recovery record can reach the public lock path and another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the lock. This issue is fixed in version 4.3.0.
 id: DHI-fdo7-zduf-lsbb-lhhb
-modified: "2026-12-19T13:24:13Z"
+modified: "2026-12-20T07:06:43Z"
 published: "2026-12-05T20:09:57Z"
 references:
     - type: ADVISORY

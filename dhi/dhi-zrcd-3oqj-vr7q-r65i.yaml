@@ -29,18 +29,17 @@ affected:
         - 8.14.1-2+deb13u7+dhi4
         - 8.19.0-dhi1
 details: |-
-    - curl 8.24.0~rc1-1
-    [trixie] - curl <no-dsa> (Minor issue; will be fixed via point release)
-    [bookworm] - curl <postponed> (Minor issue; will be fixed later)
-    https://curl.se/docs/CVE-2026-124334.html
-    Introduced with: https://github.com/curl/curl/commit/2147284cad624325f5b0034c2f394db62086d9e6 (curl-7_16_1)
-    Fixed by: https://github.com/curl/curl/commit/4b25afa16e1e3708bcacb2cd343eb3d5c434be22 (rc-8_24_0-1)
+    With the libssh2 backend, an on-path attacker who holds no keys can cut the
+    end off an SCP upload while curl `-T` still exits 0 and `curl_easy_perform()`
+    returns CURLE_OK, even with host key verification on.
 id: DHI-zrcd-3oqj-vr7q-r65i
-modified: "2026-12-16T02:52:11Z"
+modified: "2026-12-20T22:47:15Z"
 published: "2026-12-09T14:02:03Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-124334
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-124334
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-zrcd-3oqj-vr7q-r65i
     - type: ADVISORY
@@ -50,6 +49,6 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-124334
 schema_version: 1.8.0
-summary: '- curl 8.24.0~rc1-1'
+summary: With the libssh2 backend, an on-path attacker who holds no keys can cut the
 upstream:
     - CVE-2026-124334

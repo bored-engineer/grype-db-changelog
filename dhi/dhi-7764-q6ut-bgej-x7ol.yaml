@@ -7,8 +7,15 @@ affected:
         name: directus-12
         purl: pkg:apk/dhi/directus-12
       ranges:
-        - events:
-            - introduced: 12.4.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 12.6.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 12.6.0-r0
           type: ECOSYSTEM
       versions:
         - 12.4.1-r0
@@ -18,33 +25,6 @@ affected:
         - 12.5.0-r0
         - 12.5.1-r0
         - 12.5.1-r1
-        - 12.6.0-r0
-        - 12.6.0-r1
-        - 12.6.0-r2
-        - 12.6.0-r3
-        - 12.6.0-r4
-        - 12.6.0-r5
-        - 12.6.1-r0
-        - 12.6.1-r1
-        - 12.6.1-r2
-        - 12.6.1-r3
-        - 12.6.1-r4
-        - 12.6.1-r5
-        - 12.6.1-r6
-        - 12.7.0-r0
-        - 12.7.0-r1
-        - 12.7.0-r10
-        - 12.7.0-r11
-        - 12.7.0-r12
-        - 12.7.0-r13
-        - 12.7.0-r2
-        - 12.7.0-r3
-        - 12.7.0-r4
-        - 12.7.0-r5
-        - 12.7.0-r6
-        - 12.7.0-r7
-        - 12.7.0-r8
-        - 12.7.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -321,8 +301,15 @@ affected:
         name: directus-12
         purl: pkg:apk/dhi/directus-12
       ranges:
-        - events:
-            - introduced: 12.4.1-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 12.6.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 12.6.0-r0
           type: ECOSYSTEM
       versions:
         - 12.4.1-r0
@@ -332,33 +319,6 @@ affected:
         - 12.5.0-r0
         - 12.5.1-r0
         - 12.5.1-r1
-        - 12.6.0-r0
-        - 12.6.0-r1
-        - 12.6.0-r2
-        - 12.6.0-r3
-        - 12.6.0-r4
-        - 12.6.0-r5
-        - 12.6.1-r0
-        - 12.6.1-r1
-        - 12.6.1-r2
-        - 12.6.1-r3
-        - 12.6.1-r4
-        - 12.6.1-r5
-        - 12.6.1-r6
-        - 12.7.0-r0
-        - 12.7.0-r1
-        - 12.7.0-r10
-        - 12.7.0-r11
-        - 12.7.0-r12
-        - 12.7.0-r13
-        - 12.7.0-r2
-        - 12.7.0-r3
-        - 12.7.0-r4
-        - 12.7.0-r5
-        - 12.7.0-r6
-        - 12.7.0-r7
-        - 12.7.0-r8
-        - 12.7.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -635,8 +595,15 @@ affected:
         name: directus-12
         purl: pkg:deb/dhi/directus-12
       ranges:
-        - events:
-            - introduced: 12.4.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 12.6.0-0
+          events:
+            - introduced: "0"
+            - fixed: 12.6.0-0
           type: ECOSYSTEM
       versions:
         - 12.4.1-0
@@ -649,31 +616,6 @@ affected:
         - 12.5.1-1
         - 12.5.1-2
         - 12.5.1-3
-        - 12.6.0-0
-        - 12.6.0-1
-        - 12.6.0-2
-        - 12.6.0-3
-        - 12.6.0-4
-        - 12.6.0-5
-        - 12.6.0-6
-        - 12.6.1-0
-        - 12.6.1-1
-        - 12.6.1-2
-        - 12.6.1-3
-        - 12.6.1-4
-        - 12.6.1-5
-        - 12.7.0-0
-        - 12.7.0-1
-        - 12.7.0-10
-        - 12.7.0-11
-        - 12.7.0-2
-        - 12.7.0-3
-        - 12.7.0-4
-        - 12.7.0-5
-        - 12.7.0-6
-        - 12.7.0-7
-        - 12.7.0-8
-        - 12.7.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -1596,7 +1538,7 @@ affected:
         - 2.5.9-1
 details: undici is an HTTP client library for Node.js. In versions 7.15.0 through 7.30.0 and 8.0.0 through 8.12.1, its fetch() implementation verifies Subresource Integrity metadata by matching the algorithm token against a lowercase-only set, even though the SRI specification defines the token by its ASCII-lowercase form, so a valid but non-lowercase token such as an uppercase or mixed-case SHA256 is treated as unknown and skipped. When no recognized algorithm remains, undici treats the integrity list as empty and accepts the response, so a server returning a body that does not match the pinned digest passes the check. An attacker who controls only the response body can therefore deliver attacker-controlled bytes to an application that pinned a valid uppercase or mixed-case SRI token, with no integrity error, affecting response integrity only. The issue is fixed in undici 7.30.1 and 8.12.2, which normalize the algorithm token to ASCII lowercase before validation, and users should upgrade to one of those versions or later. As a workaround, use lowercase algorithm tokens such as sha256, sha384, or sha512 in integrity metadata.
 id: DHI-7764-q6ut-bgej-x7ol
-modified: "2026-12-19T08:39:31Z"
+modified: "2026-12-20T07:34:43Z"
 published: "2026-11-13T16:59:06Z"
 references:
     - type: ADVISORY

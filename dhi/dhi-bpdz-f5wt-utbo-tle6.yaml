@@ -1,17 +1,16 @@
 # schema: vulnerability/osv/schema-1.8.0.json
 details: |-
-    - curl 8.24.0~rc1-1 (unimportant)
-    [bookworm] - curl <not-affected> (Vulnerable code introduced later)
-    https://curl.se/docs/CVE-2026-124335.html
-    Introduced with: https://github.com/curl/curl/commit/df672695e5992ad9b99819e9950de682e243cb48 (curl-8_13_0)
-    Fixed by: https://github.com/curl/curl/commit/144677b32568baf61212eaa6bf05cb3d8c824ef1 (rc-8_24_0-1)
-    Curl in Debian not built with Schannel TLS backend
+    In Schannel builds of libcurl, multi-threaded applications that share the TLS
+    session cache between threads can hit a heap use-after-free, and later a
+    double free.
 id: DHI-bpdz-f5wt-utbo-tle6
-modified: "2026-12-18T22:25:33Z"
+modified: "2026-12-20T22:45:47Z"
 published: "2026-12-09T14:02:03Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-124335
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-124335
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-bpdz-f5wt-utbo-tle6
     - type: ADVISORY
@@ -19,7 +18,7 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-124335
 schema_version: 1.8.0
-summary: '- curl 8.24.0~rc1-1 (unimportant)'
+summary: In Schannel builds of libcurl, multi-threaded applications that share the TLS
 upstream:
     - CVE-2026-124335
 withdrawn: "2026-12-10T23:42:57Z"
