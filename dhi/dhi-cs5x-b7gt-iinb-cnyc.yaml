@@ -193,8 +193,20 @@ affected:
         name: homepage
         purl: pkg:deb/dhi/homepage
       ranges:
-        - events:
-            - introduced: 1.13.2-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-12"
+                      kind: advisory
+                      version: 1.13.2-15
+                    - date: "2026-11-12"
+                      kind: advisory
+                      version: 2.7.0-5
+          events:
+            - introduced: "0"
+            - fixed: 1.13.2-15
+            - introduced: 2.0.0-0
+            - fixed: 2.7.0-5
           type: ECOSYSTEM
       versions:
         - 1.13.2-0
@@ -204,17 +216,7 @@ affected:
         - 1.13.2-12
         - 1.13.2-13
         - 1.13.2-14
-        - 1.13.2-15
-        - 1.13.2-16
-        - 1.13.2-17
-        - 1.13.2-18
-        - 1.13.2-19
         - 1.13.2-2
-        - 1.13.2-20
-        - 1.13.2-21
-        - 1.13.2-22
-        - 1.13.2-23
-        - 1.13.2-24
         - 1.13.2-3
         - 1.13.2-4
         - 1.13.2-5
@@ -227,9 +229,6 @@ affected:
         - 2.1.0-0
         - 2.1.2-0
         - 2.1.2-1
-        - 2.10.0-0
-        - 2.10.0-1
-        - 2.10.0-2
         - 2.2.0-0
         - 2.3.0-0
         - 2.4.0-0
@@ -244,15 +243,6 @@ affected:
         - 2.7.0-2
         - 2.7.0-3
         - 2.7.0-4
-        - 2.7.0-5
-        - 2.7.0-6
-        - 2.8.0-0
-        - 2.8.0-1
-        - 2.8.0-2
-        - 2.8.0-3
-        - 2.9.1-0
-        - 2.9.1-1
-        - 2.9.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -417,7 +407,7 @@ affected:
         - 1.99.5-0
 details: systeminformation is a System and OS information library for node.js. Prior to 5.33.16, services() in lib/processes.js inserts a caller-supplied service name into a PowerShell Get-CimInstance filter after processing it with sanitizeShellString() in lib/util.js. On Windows, the sanitizer removes ASCII quotes but permits Unicode quotation marks that PowerShell accepts as string delimiters, allowing crafted input to terminate the filter and place a PowerShell expression in the command executed by util.powerShell(). The expression runs with the Node.js process account's permissions and may read or change accessible files, alter application data, or disrupt the service. The package does not expose a network service itself, so remote reachability depends on a consuming application forwarding attacker-controlled input to services() or getDynamicData(). This issue is fixed in version 5.33.16.
 id: DHI-cs5x-b7gt-iinb-cnyc
-modified: "2026-12-19T09:20:28Z"
+modified: "2026-12-21T02:38:56Z"
 published: "2026-11-12T10:29:06Z"
 references:
     - type: ADVISORY

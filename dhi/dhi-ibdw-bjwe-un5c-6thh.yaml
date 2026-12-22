@@ -6,74 +6,8 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: mise
         purl: pkg:deb/dhi/mise
-      ranges:
-        - events:
-            - introduced: 2026.9.10-0
-          type: ECOSYSTEM
       versions:
-        - 2026.10.0-0
-        - 2026.10.1-0
-        - 2026.10.10-0
-        - 2026.10.12-0
-        - 2026.10.13-0
-        - 2026.10.14-0
-        - 2026.10.15-0
-        - 2026.10.17-0
-        - 2026.10.18-0
-        - 2026.10.19-0
-        - 2026.10.20-0
-        - 2026.10.21-0
-        - 2026.10.22-0
-        - 2026.10.23-0
-        - 2026.10.24-0
-        - 2026.10.25-0
-        - 2026.10.3-0
-        - 2026.10.4-0
-        - 2026.10.5-0
-        - 2026.10.7-0
-        - 2026.10.8-0
-        - 2026.10.9-0
-        - 2026.11.0-0
-        - 2026.11.1-0
-        - 2026.11.10-0
-        - 2026.11.11-0
-        - 2026.11.12-0
-        - 2026.11.12-1
-        - 2026.11.13-0
-        - 2026.11.14-0
-        - 2026.11.14-1
-        - 2026.11.14-2
-        - 2026.11.14-3
-        - 2026.11.14-4
-        - 2026.11.15-0
-        - 2026.11.16-0
-        - 2026.11.2-0
-        - 2026.11.3-0
-        - 2026.11.4-0
-        - 2026.11.5-0
-        - 2026.11.6-0
-        - 2026.11.7-0
-        - 2026.11.8-0
-        - 2026.11.9-0
-        - 2026.12.0-0
-        - 2026.12.1-0
-        - 2026.12.10-0
-        - 2026.12.11-0
-        - 2026.12.12-0
-        - 2026.12.13-0
-        - 2026.12.14-0
-        - 2026.12.2-0
-        - 2026.12.3-0
-        - 2026.12.4-0
-        - 2026.12.5-0
-        - 2026.12.6-0
-        - 2026.12.6-1
-        - 2026.12.7-0
-        - 2026.12.8-0
-        - 2026.12.9-0
-        - 2026.12.9-1
         - 2026.9.10-0
-        - 2026.9.18-0
 details: |-
     `faster_hex::hex_decode_unchecked` is a safe function. On x86 and x86_64, when AVX2 is enabled, `hex_decode_avx2` keeps decoding while `dst.len() >= 32` and then loads 32 bytes from `src` and 32 bytes from `src[32..]`. Nothing in that loop requires `src` to contain 64 bytes.
 
@@ -81,7 +15,7 @@ details: |-
 
     The function has had this shape since 0.3.0. 0.10.0 is the last release with the unbounded AVX2 read. The maintainer agreed to this advisory and shipped the backport in 0.10.1 (pull request 74): the AVX2 loop now requires `src.len() >= 64` before those loads. 1.0.0 rewrites `hex_decode_unchecked` so the decoded length is `min(src.len() / 2, dst.len())`. Both are covered by `>= 0.10.1`. Other architectures take the scalar fallback and are outside this advisory.
 id: DHI-ibdw-bjwe-un5c-6thh
-modified: "2026-12-19T22:44:44Z"
+modified: "2026-12-21T22:44:16Z"
 published: "2026-11-11T22:51:07Z"
 references:
     - type: ADVISORY

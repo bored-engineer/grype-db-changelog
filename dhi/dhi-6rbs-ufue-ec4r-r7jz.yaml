@@ -17,6 +17,7 @@ affected:
         - 2.3.11-3
         - 2.3.11-4
         - 2.3.11-5
+        - 2.3.11-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -34,50 +35,35 @@ affected:
         - 2.3.11-3
         - 2.3.11-4
         - 2.3.11-5
+        - 2.3.11-6
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: kgateway-2.4
         purl: pkg:deb/dhi/kgateway-2.4
-      ranges:
-        - events:
-            - introduced: 2.4.8-0
-          type: ECOSYSTEM
       versions:
         - 2.4.8-0
         - 2.4.8-1
         - 2.4.8-2
         - 2.4.8-3
-        - 2.4.9-0
-        - 2.4.9-1
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: kgateway-2.4-fips
         purl: pkg:deb/dhi/kgateway-2.4-fips
-      ranges:
-        - events:
-            - introduced: 2.4.8-0
-          type: ECOSYSTEM
       versions:
         - 2.4.8-0
         - 2.4.8-1
         - 2.4.8-2
         - 2.4.8-3
-        - 2.4.9-0
-        - 2.4.9-1
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: kgateway-2.5
         purl: pkg:deb/dhi/kgateway-2.5
-      ranges:
-        - events:
-            - introduced: 2.5.2-0
-          type: ECOSYSTEM
       versions:
         - 2.5.2-0
         - 2.5.2-1
@@ -85,18 +71,12 @@ affected:
         - 2.5.2-3
         - 2.5.2-4
         - 2.5.2-5
-        - 2.5.3-0
-        - 2.5.3-1
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: kgateway-2.5-fips
         purl: pkg:deb/dhi/kgateway-2.5-fips
-      ranges:
-        - events:
-            - introduced: 2.5.2-0
-          type: ECOSYSTEM
       versions:
         - 2.5.2-0
         - 2.5.2-1
@@ -104,11 +84,9 @@ affected:
         - 2.5.2-3
         - 2.5.2-4
         - 2.5.2-5
-        - 2.5.3-0
-        - 2.5.3-1
 details: Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, sidecar TPROXY mode placed the RELATED,ESTABLISHED conntrack fast path in ISTIO_INBOUND before redirection to Envoy port 15006. Reusing the same source IP and port for a new connection to the same destination, and therefore the same full 4-tuple, while a closed connection remains under nf_conntrack_tcp_timeout_close makes the new SYN match the stale entry and jump to ISTIO_DIVERT, delivering plaintext directly to the application without STRICT mTLS or AuthorizationPolicy enforcement. This issue is fixed in versions 1.30.8 and 1.31.4.
 id: DHI-6rbs-ufue-ec4r-r7jz
-modified: "2026-12-19T03:10:34Z"
+modified: "2026-12-21T22:00:31Z"
 published: "2026-12-05T20:09:57Z"
 references:
     - type: ADVISORY

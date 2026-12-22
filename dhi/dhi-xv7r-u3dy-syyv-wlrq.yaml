@@ -3,6 +3,27 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: memcached
+        purl: pkg:apk/dhi/memcached
+      ranges:
+        - events:
+            - introduced: 0.16.0-r0
+          type: ECOSYSTEM
+      versions:
+        - 0.16.0-r0
+        - 0.16.0-r1
+        - 0.17.0-r1
+        - 0.17.0-r2
+        - 1.6.39-r0
+        - 1.6.42-r0
+        - 1.6.45-r0
+        - 1.6.45-r1
+        - 1.6.46-r0
+        - 1.6.47-r0
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: memcached
         purl: pkg:apk/dhi/memcached
@@ -22,7 +43,7 @@ affected:
         - 1.6.47-r0
 details: Memcached 1.6.40 before 1.6.47 contains an out-of-bounds read vulnerability in process_mset_cmd_start() that allows unauthenticated attackers to crash the server by triggering a failed ms command log. Attackers can connect a 'watch mutations' watcher and send an ms command with an oversized value length, causing a segmentation fault that empties the cache and disconnects every client.
 id: DHI-xv7r-u3dy-syyv-wlrq
-modified: "2026-12-20T21:28:41Z"
+modified: "2026-12-21T12:39:08Z"
 published: "2026-12-20T21:28:41Z"
 references:
     - type: ADVISORY

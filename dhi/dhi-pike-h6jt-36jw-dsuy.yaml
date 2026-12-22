@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a NULL pointer dereference vulnerability in config_output() in libavfilter/af_mcompand.c that converts each band delay multiplied by the sample rate to an int without checking that it is finite and in range. Attackers who can set the args option with a delay such as nan or 1e20 can make the delay buffers go unallocated while their size stays nonzero, so mcompand_channel() dereferences a NULL buffer and crashes the process.
 id: DHI-pike-h6jt-36jw-dsuy
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-21T16:53:50Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY

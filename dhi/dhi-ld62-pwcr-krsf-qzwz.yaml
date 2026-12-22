@@ -20,18 +20,13 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: samba
         purl: pkg:deb/dhi/samba
-      ranges:
-        - events:
-            - introduced: 2:4.22.11+dfsg-0+deb13u1+dhi0
-          type: ECOSYSTEM
       versions:
         - 2:4.22.11+dfsg-0+deb13u1+dhi0
         - 2:4.22.11+dfsg-0+deb13u1+dhi1
         - 2:4.22.11+dfsg-0+deb13u2+dhi0
-        - 2:4.22.11+dfsg-0+deb13u3+dhi0
 details: A **type confusion** has been found in the ldapsrv_do_call() function in ldap_backend.c of the LDAP server in the **Samba** package. The function reads an extended response as an extended request while checking a connection that has not authenticated. A network attacker or user sends an extended response as the first LDAP message. The process that accepted the connection also serves other LDAP clients. That process exits, which disconnects those clients, and the directory starts a replacement process. Sending the message again crashes the replacement, and each further crash waits longer before the next replacement starts, so repeating the message keeps the LDAP service from staying available.
 id: DHI-ld62-pwcr-krsf-qzwz
-modified: "2026-12-17T17:40:31Z"
+modified: "2026-12-21T18:28:34Z"
 published: "2026-12-12T02:53:02Z"
 references:
     - type: ADVISORY

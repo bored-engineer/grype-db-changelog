@@ -7,18 +7,24 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi2
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi2
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
         - 7:7.1.5-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
 details: FFmpeg through 9.1 contains a use of uninitialized memory vulnerability in ff_print_pts() in libavfilter/textutils.c that formats the result of localtime_r() or gmtime_r() without checking whether the conversion succeeded. Attackers who supply video with timestamps outside the convertible range to a drawtext or qrencode filter using %{pts:localtime} or %{pts:gmtime} can make uninitialized stack values appear in the rendered text.
 id: DHI-gdaq-wd3q-zjtm-ivsb
-modified: "2026-12-16T16:35:05Z"
+modified: "2026-12-21T17:00:07Z"
 published: "2026-12-13T22:34:20Z"
 references:
     - type: ADVISORY
