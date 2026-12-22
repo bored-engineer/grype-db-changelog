@@ -1,0 +1,41 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: ranger-usersync
+        purl: pkg:bitnami/ranger-usersync
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-21"
+                      kind: advisory
+                      version: 2.9.0
+          events:
+            - introduced: "0"
+            - fixed: 2.9.0
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-44416
+database_specific:
+    cpes:
+        - cpe:2.3:a:apache:ranger:*:*:*:*:*:*:*:*
+    severity: Critical
+details: |-
+    Remote Code Execution via Arbitrary Class Instantiation in plugin-schema-registry component in Apache Ranger <= 2.8.0.
+    Users are recommended to upgrade to version 2.9.0, which fixes this issue.
+id: BIT-ranger-usersync-2026-44416
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-21T00:00:35.873Z"
+references:
+    - type: ADVISORY
+      url: http://www.openwall.com/lists/oss-security/2026/08/09/6
+    - type: ADVISORY
+      url: https://lists.apache.org/thread/2gqssqhwkzbpd8jx8q6986cwldr7qkdn
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-44416
+schema_version: 1.6.2
+summary: 'Apache Ranger: Remote Code Execution via Arbitrary Class Instantiation'

@@ -1,0 +1,47 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: dotnet-sdk
+        purl: pkg:bitnami/dotnet-sdk
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 10.0.15
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 8.0.34
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 9.0.23
+          events:
+            - introduced: 8.0.0
+            - fixed: 8.0.34
+            - introduced: 9.0.0
+            - fixed: 9.0.23
+            - introduced: 10.0.0
+            - fixed: 10.0.15
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-118745
+database_specific:
+    cpes:
+        - cpe:2.3:a:microsoft:.net:*:*:*:*:*:*:*:*
+    severity: High
+details: Heap-based buffer overflow in Visual Studio allows an unauthorized attacker to execute code over a network.
+id: BIT-dotnet-sdk-2026-118745
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-20T23:42:06.003Z"
+references:
+    - type: ADVISORY
+      url: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118745
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-118745
+schema_version: 1.6.2
+summary: Visual Studio Remote Code Execution Vulnerability

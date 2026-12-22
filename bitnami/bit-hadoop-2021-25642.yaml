@@ -1,0 +1,49 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: hadoop
+        purl: pkg:bitnami/hadoop
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 2.10.2
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 3.2.4
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 3.3.4
+          events:
+            - introduced: 2.9.0
+            - fixed: 2.10.2
+            - introduced: 3.0.0
+            - fixed: 3.2.4
+            - introduced: 3.3.0
+            - fixed: 3.3.4
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2021-25642
+database_specific:
+    cpes:
+        - cpe:2.3:a:apache:hadoop:*:*:*:*:*:*:*:*
+    severity: High
+details: ZKConfigurationStore which is optionally used by CapacityScheduler of Apache Hadoop YARN deserializes data obtained from ZooKeeper without validation. An attacker having access to ZooKeeper can run arbitrary commands as YARN user by exploiting this. Users should upgrade to Apache Hadoop 2.10.2, 3.2.4, 3.3.4 or later (containing YARN-11126) if ZKConfigurationStore is used.
+id: BIT-hadoop-2021-25642
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-20T23:44:04.551Z"
+references:
+    - type: ADVISORY
+      url: https://lists.apache.org/thread/g6vf2h4wdgzzdgk91mqozhs58wotq150
+    - type: ADVISORY
+      url: https://security.netapp.com/advisory/ntap-20221201-0003/
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2021-25642
+schema_version: 1.6.2
+summary: Apache Hadoop YARN remote code execution in ZKConfigurationStore of capacity scheduler

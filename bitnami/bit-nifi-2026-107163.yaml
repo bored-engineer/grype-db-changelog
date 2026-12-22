@@ -1,0 +1,39 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: nifi
+        purl: pkg:bitnami/nifi
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 2.13.0
+          events:
+            - introduced: 2.0.0
+            - fixed: 2.13.0
+          type: SEMVER
+      severity:
+        - score: CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:Y/R:U/V:C/RE:L/U:Amber
+          type: CVSS_V4
+aliases:
+    - CVE-2026-107163
+database_specific:
+    cpes:
+        - cpe:2.3:a:apache:nifi:*:*:*:*:*:maven:*:*
+    severity: High
+details: Apache NiFi 2.0.0 through 2.12.0 replicate authenticated user requests between cluster nodes and identify the user through the X-ProxiedEntitiesChain header. The framework builds that header from the authenticated user, but it does not remove a differently cased copy supplied by the client. Later header normalization can allow the client-supplied value to replace the authenticated user's identity. An authenticated user can therefore cause replicated requests to run as another identity. Apache NiFi installations that are not configured as a cluster are not subject to this vulnerability. Upgrading to Apache NiFi 2.13.0 is the recommended mitigation, which removes case-variant proxied-entity headers before setting the framework-generated value.
+id: BIT-nifi-2026-107163
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-20T23:54:55.767Z"
+references:
+    - type: WEB
+      url: http://www.openwall.com/lists/oss-security/2026/12/01/18
+    - type: WEB
+      url: https://lists.apache.org/thread.html/whssxttlto3kx2odl0whtb541jnzlbt7
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-107163
+schema_version: 1.6.2
+summary: 'Apache NiFi: Incorrect Handling of Proxied Entity Identity during Cluster Request Replication'

@@ -1,0 +1,44 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: parse
+        purl: pkg:bitnami/parse
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 8.6.121
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 9.11.1
+          events:
+            - introduced: 2.5.0
+            - fixed: 8.6.121
+            - introduced: 9.0.0
+            - fixed: 9.11.1
+          type: SEMVER
+      severity:
+        - score: CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+          type: CVSS_V4
+aliases:
+    - CVE-2026-134242
+database_specific:
+    cpes:
+        - cpe:2.3:a:parseplatform:parse-server:*:*:*:*:*:node.js:*:*
+    severity: High
+details: Parse Server 2.5.0 before 8.6.121 and 9.0.0 before 9.11.1 does not handle a failure to serialize an object after a beforeSave trigger, leaving the request unsettled and terminating the server process. A remote attacker able to update an object in a class with a beforeSave trigger can send a dot notation key below a non-object field, such as a timestamp, to crash the server for all clients.
+id: BIT-parse-2026-134242
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-20T23:57:41.401Z"
+references:
+    - type: WEB
+      url: https://github.com/parse-community/parse-server/security/advisories/GHSA-2rxj-6v32-2v6j
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-134242
+    - type: WEB
+      url: https://www.vulncheck.com/advisories/parse-server-2.5.0-before-8.6.121-and-9.0.0-before-9.11.1-alpha.1-denial-of-service-via-beforesave-trigger
+schema_version: 1.6.2
+summary: Parse Server 2.5.0 before 8.6.121 and 9.0.0 before 9.11.1 Denial of Service via beforeSave Trigger

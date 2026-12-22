@@ -1,0 +1,39 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: grafana
+        purl: pkg:bitnami/grafana
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 13.0.2
+          events:
+            - introduced: 13.0.0
+            - fixed: 13.0.2
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N
+          type: CVSS_V3
+aliases:
+    - CVE-2026-108289
+database_specific:
+    cpes:
+        - cpe:2.3:a:grafana:grafana:*:*:*:*:enterprise:*:*:*
+        - cpe:2.3:a:grafana:grafana:*:*:*:*:*:go:*:*
+        - cpe:2.3:a:grafana:grafana:*:*:*:*:enterprise:go:*:*
+    severity: Medium
+details: An Editor with write access to a folder synced through Git Sync can move a provisioned dashboard into a folder where they have no write permission, because the move only checked permissions on the source folder (incorrect authorization).
+id: BIT-grafana-2026-108289
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-20T23:45:45.579Z"
+references:
+    - type: WEB
+      url: https://grafana.com/security/security-advisories/cve-2026-108289
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-108289
+schema_version: 1.6.2
+summary: Folder authorization bypass when moving provisioned dashboards with Git Sync

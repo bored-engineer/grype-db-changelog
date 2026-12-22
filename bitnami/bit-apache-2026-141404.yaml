@@ -1,0 +1,41 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: apache
+        purl: pkg:bitnami/apache
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-20"
+                      kind: advisory
+                      version: 2.4.72
+          events:
+            - introduced: 2.4.55
+            - fixed: 2.4.72
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-141404
+database_specific:
+    cpes:
+        - cpe:2.3:a:apache:http_server:*:*:*:*:*:*:*:*
+    severity: High
+details: |-
+    Reachable assertion in mod_http2 in Apache HTTP Server 2.4.55 through 2.4.71 allows an unauthenticated client to cause a denial of service (child process abort, dropping concurrent connections) via a crafted HTTP/2 connection that sends DATA for a stream reset after the client's own GOAWAY. GitHub releases of mod_http2 from v2.0.8 through v2.0.42 are vulnerable to this issue.
+
+
+    Users are recommended to upgrade to version 2.4.72, which fixes this issue.
+id: BIT-apache-2026-141404
+modified: "2026-12-21T00:18:05.057Z"
+published: "2026-12-20T23:41:07.608Z"
+references:
+    - type: WEB
+      url: https://httpd.apache.org/security/vulnerabilities_24.html
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-141404
+schema_version: 1.6.2
+summary: 'Apache HTTP Server: mod_http2 assertion in stream setup'
