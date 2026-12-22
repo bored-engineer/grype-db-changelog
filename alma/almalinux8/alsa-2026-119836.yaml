@@ -1,0 +1,68 @@
+# schema: vulnerability/osv/schema-1.7.0.json
+affected:
+    - ecosystem_specific:
+        rpm_modularity: httpd:2.4
+      package:
+        ecosystem: AlmaLinux:8
+        name: mod_http2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-21"
+                      kind: advisory
+                      version: 1.15.7-10.module_el8.10.0+4430+d99a02bd.9
+          events:
+            - introduced: "0"
+            - fixed: 1.15.7-10.module_el8.10.0+4430+d99a02bd.9
+          type: ECOSYSTEM
+    - ecosystem_specific:
+        rpm_modularity: httpd:2.4
+      package:
+        ecosystem: AlmaLinux:8
+        name: mod_md
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-21"
+                      kind: advisory
+                      version: 1:2.0.8-8.module_el8.10.0+4430+d99a02bd.5
+          events:
+            - introduced: "0"
+            - fixed: 1:2.0.8-8.module_el8.10.0+4430+d99a02bd.5
+          type: ECOSYSTEM
+database_specific:
+    anchore:
+        record_type: advisory
+details: "The httpd packages provide the Apache HTTP Server, a powerful, efficient, and extensible web server.  \n\nSecurity Fix(es):  \n\n  * httpd: mod_ssl HTTP/2 per-location authentication bypass (CVE-2026-106165)\n  * httpd: mod_ssl UAF in connection shutdown with HTTP/2 (CVE-2026-130807)\n  * httpd: mod_ssl: use after free affecting ssl_callback_SSLVerify with per-directory SSLVerifyClient (CVE-2026-121991)\n\n\nFor more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.\n"
+id: ALSA-2026:119836
+modified: "2026-12-21T09:54:21Z"
+published: "2026-12-21T00:00:00Z"
+references:
+    - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:119836
+    - type: ADVISORY
+      url: https://errata.almalinux.org/8/ALSA-2026-119836.html
+    - type: REPORT
+      url: https://access.redhat.com/security/cve/CVE-2026-106165
+    - type: REPORT
+      url: https://access.redhat.com/security/cve/CVE-2026-121991
+    - type: REPORT
+      url: https://access.redhat.com/security/cve/CVE-2026-130807
+    - type: REPORT
+      url: https://bugzilla.redhat.com/2594207
+    - type: REPORT
+      url: https://bugzilla.redhat.com/2594208
+    - type: REPORT
+      url: https://bugzilla.redhat.com/2594209
+related:
+    - CVE-2026-106165
+    - CVE-2026-121991
+    - CVE-2026-130807
+schema_version: 1.7.0
+summary: 'Important: httpd:2.4 security update'
+upstream:
+    - CVE-2026-106165
+    - CVE-2026-121991
+    - CVE-2026-130807
