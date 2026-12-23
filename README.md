@@ -4,6 +4,10 @@ A readable, diffable history of
 [`anchore/grype-db`](https://github.com/anchore/grype-db)'s vulnerability
 data, the feed behind the [Grype](https://github.com/anchore/grype) scanner.
 
+See also [`trivy-db-changelog`](https://github.com/bored-engineer/trivy-db-changelog),
+the same treatment for [Trivy](https://github.com/aquasecurity/trivy)'s vulnerability
+database.
+
 ## Why
 
 Grype's database is built from per-provider snapshots that Anchore publishes
@@ -50,27 +54,54 @@ $ git log --reverse --diff-filter=A --format='%cI %s' changelog -- ':(icase)*/cv
 2026-11-20T01:01:17Z sles
 2026-11-20T01:05:12Z hummingbird
 2026-11-21T00:23:23Z minimos
+2026-12-02T17:38:51Z rhel
+2026-12-03T00:29:24Z photon
+2026-12-04T00:31:53Z alpine
+2026-12-12T17:07:17Z rhel
 $ git log --format='%cI' -G'Version: 17.0.21.1' changelog -- debian/12/cve-2026-114938.yaml
 2026-11-20T00:24:55Z
 ```
 
+That first command only finds files named after the CVE. AlmaLinux, Amazon
+Linux, Bitnami, Docker Hardened Images and Oracle Linux file it under their
+own advisory IDs, so search their contents too, e.g.
+`git grep -l CVE-2026-114938 changelog -- amazon oracle`. In a blob-less
+clone that has to download every file in those directories first.
+
 | When (UTC)           | What |
 |----------------------|------|
 | 2026-11-17           | Disclosed publicly by [Calif](https://calif.io/java4shell); [CVE-2026-114938](https://www.tenable.com/blog/java4shell-cve-2026-114938-frequently-asked-questions-about-openjdk-rce-vulnerability) assigned |
+| 2026-11-18T00:22:17Z | Amazon Linux 2 and 2023 Corretto advisories, with fixes |
 | 2026-11-18T00:23:53Z | Debian 12, 13, 14 and unstable list `openjdk-17` as affected, with no fix yet (`Version: None`) |
 | 2026-11-18T00:28:30Z | NVD's record, with Oracle's CVSS 3.1 score of 8.1 |
-| 2026-11-18T13:48:38Z | Alpine 3.23, 3.24 and edge |
-| 2026-11-18T18:12:23Z | RHEL 6 through 10 (the EUS streams followed on 2026-11-19) |
-| 2026-11-19T00:23:01Z | Wolfi, then Chainguard a minute later |
-| 2026-11-20T00:24:55Z | Debian 12's fix lands: `openjdk-17` `17.0.21.1+2-1~deb12u1` |
-| 2026-11-20T00:36:04Z | Ubuntu 16.04 through 26.10. The record already carries fixes for `openjdk-17`, `-21` and `-25` dated 2026-11-18, two days before grype-db had them |
-| 2026-11-20T01:01:17Z | SUSE: every SLES 12.5 through 16.1 stream |
+| 2026-11-18T13:44:59Z | Echo, with fixes (SecureOS listed it just before, as not affected) |
+| 2026-11-18T13:47:09Z | Debian unstable's fixes |
+| 2026-11-18T13:48:38Z | Alpine 3.23, 3.24 and edge, with fixes |
+| 2026-11-18T18:12:23Z | RHEL 6 through 10: 6 and 7 as not affected, no fixes yet for the rest |
+| 2026-11-19T00:23:01Z | Wolfi, then Chainguard a minute later, with fixes |
+| 2026-11-19T00:23:53Z | Docker Hardened Images |
+| 2026-11-19T17:22:07Z | RHEL 8, 9 and 10 fixes, including the EUS streams |
+| 2026-11-20T00:20:52Z | AlmaLinux 8, 9 and 10, with fixes |
+| 2026-11-20T00:21:28Z | Oracle Linux 8 and 9 fixes (10 followed on 2026-11-21) |
+| 2026-11-20T00:24:55Z | Debian 12 and 13's fixes land, e.g. `openjdk-17` `17.0.21.1+2-1~deb12u1` |
+| 2026-11-20T00:36:04Z | Ubuntu 16.04 through 26.10. The record already carries fixes dated 2026-11-18, two days before grype-db had them |
+| 2026-11-20T01:01:17Z | SUSE: SLES 12.5 through 16.1 (12.5 through 15.3 as not affected), no fixes yet |
+| 2026-11-20T01:05:12Z | Hummingbird (fixes for `java-17` and `java-21` on 2026-11-21) |
+| 2026-11-21T00:23:23Z | Minimos (`corretto-11`) |
+| 2026-11-22T01:38:51Z | SLES 15.4 through 15.7 fixes |
+| 2026-11-27T01:03:02Z | SLES 16.0 and 16.1 fixes |
+| 2026-11-28T00:21:35Z | Bitnami `java`, `java-min` and `jre` |
+| 2026-12-03T00:29:24Z | Photon 5.0, with a fix |
+| 2026-12-04T00:31:53Z | Alpine 3.25, with fixes |
+| 2026-12-06T00:25:26Z | Debian 14 picks up the `openjdk-21` fix |
 
-Two things stand out that no single tracker shows. Ubuntu had fixed
+A few things stand out that no single tracker shows. Ubuntu had fixed
 packages out on the 18th, but anyone scanning with Grype couldn't see them
-until the 20th. And as of this writing, the GitHub advisory, Amazon Linux
-and Oracle Linux feeds have no record for it at all. Re-running the first
-command, rather than guessing, is how you'd check whether that's still true.
+until the 20th. Red Hat's records for this CVE disappeared from the feed
+twice, from 2026-12-01T10:32Z to 2026-12-02T17:38Z and from
+2026-12-12T04:21Z to 2026-12-12T17:07Z, so a RHEL scan in either window
+would have missed it. And as of 2026-12-23 the GitHub advisory, Fedora and
+CBL-Mariner feeds have no record of it at all, nor does the KEV catalog.
 
 ## Using it
 
