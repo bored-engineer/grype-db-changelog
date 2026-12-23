@@ -363,16 +363,12 @@ jobs:
     # always(): still advance the changelog branch as far as whichever
     # exports succeeded even if some matrix legs of `export` failed
     # (fail-fast is off), rather than letting one bad version block
-    # everything else in the batch. needs.discover.result == 'success':
-    # NOT just outputs.candidates != '[]' - a failed discover job leaves
-    # outputs.candidates as an empty string, which also != '[]', and this
-    # job would otherwise run anyway with nothing to chain (confirmed:
-    # exactly what happened on the first real run of this workflow).
-    # exports may be '[]' (everything already staged), which skips
-    # `export` - also fine here. stale-only runs still clean up.
-    if: >-
-      always() && needs.discover.result == 'success'
-      && (needs.discover.outputs.candidates != '[]' || needs.discover.outputs.stale != '[]')
+    # everything else in the batch. needs.discover.result == 'success': a
+    # failed discover job leaves its outputs as empty strings, and there
+    # is nothing to chain from those. Otherwise it runs even with no
+    # candidates and no stale refs, so a README change on generator is
+    # copied onto the branch by the next run, not the next one with data.
+    if: always() && needs.discover.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
