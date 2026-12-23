@@ -7,8 +7,15 @@ affected:
         name: codecov-api
         purl: pkg:apk/dhi/codecov-api
       ranges:
-        - events:
-            - introduced: 26.9.10-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-17"
+                      kind: advisory
+                      version: 26.11.16-r5
+          events:
+            - introduced: "0"
+            - fixed: 26.11.16-r5
           type: ECOSYSTEM
       versions:
         - 26.11.16-r0
@@ -16,11 +23,6 @@ affected:
         - 26.11.16-r2
         - 26.11.16-r3
         - 26.11.16-r4
-        - 26.11.16-r5
-        - 26.11.16-r6
-        - 26.11.16-r7
-        - 26.11.16-r8
-        - 26.11.16-r9
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -49,14 +51,9 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: ascender-25
         purl: pkg:apk/dhi/ascender-25
-      ranges:
-        - events:
-            - introduced: 25.6.3-r0
-          type: ECOSYSTEM
       versions:
         - 25.6.3-r0
         - 25.6.3-r1
-        - 25.6.3-r10
         - 25.6.3-r2
         - 25.6.3-r3
         - 25.6.3-r4
@@ -72,8 +69,15 @@ affected:
         name: codecov-api
         purl: pkg:apk/dhi/codecov-api
       ranges:
-        - events:
-            - introduced: 26.9.10-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-17"
+                      kind: advisory
+                      version: 26.11.16-r5
+          events:
+            - introduced: "0"
+            - fixed: 26.11.16-r5
           type: ECOSYSTEM
       versions:
         - 26.11.16-r0
@@ -81,11 +85,6 @@ affected:
         - 26.11.16-r2
         - 26.11.16-r3
         - 26.11.16-r4
-        - 26.11.16-r5
-        - 26.11.16-r6
-        - 26.11.16-r7
-        - 26.11.16-r8
-        - 26.11.16-r9
         - 26.9.10-r0
         - 26.9.10-r1
         - 26.9.10-r10
@@ -114,10 +113,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: ascender-25
         purl: pkg:deb/dhi/ascender-25
-      ranges:
-        - events:
-            - introduced: 25.6.3-0
-          type: ECOSYSTEM
       versions:
         - 25.6.3-0
         - 25.6.3-1
@@ -126,7 +121,6 @@ affected:
         - 25.6.3-12
         - 25.6.3-13
         - 25.6.3-14
-        - 25.6.3-15
         - 25.6.3-2
         - 25.6.3-3
         - 25.6.3-4
@@ -142,15 +136,20 @@ affected:
         name: codecov-api
         purl: pkg:deb/dhi/codecov-api
       ranges:
-        - events:
-            - introduced: 26.9.10-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-17"
+                      kind: advisory
+                      version: 26.11.16-11
+          events:
+            - introduced: "0"
+            - fixed: 26.11.16-11
           type: ECOSYSTEM
       versions:
         - 26.11.16-0
         - 26.11.16-1
         - 26.11.16-10
-        - 26.11.16-11
-        - 26.11.16-12
         - 26.11.16-2
         - 26.11.16-3
         - 26.11.16-4
@@ -187,10 +186,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: netbox
         purl: pkg:deb/dhi/netbox
-      ranges:
-        - events:
-            - introduced: 4.6.7-0
-          type: ECOSYSTEM
       versions:
         - 4.6.10-0
         - 4.6.10-1
@@ -214,35 +209,13 @@ affected:
         - 4.7.2-2
         - 4.7.2-3
         - 4.7.2-4
-        - 4.7.3-0
-        - 4.7.3-1
-        - 4.7.3-2
-        - 4.7.3-3
-        - 4.7.3-4
-        - 4.7.4-0
-        - 4.7.4-1
-        - 4.7.4-2
-        - 4.7.4-3
-        - 4.7.4-4
-        - 4.7.4-5
-        - 4.7.4-6
-        - 4.7.5-0
-        - 4.7.5-1
-        - 4.7.5-2
-        - 4.7.6-0
-        - 4.7.6-1
-        - 4.7.6-2
-        - 4.7.7-0
-        - 4.7.7-1
-        - 4.7.7-2
-        - 4.7.7-3
 details: |-
     An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.
     `django.forms.models.BaseModelFormSet.save_existing_objects()` used the presence of a primary key on a submitted form's instance as evidence that the instance belonged to the formset's limiting queryset. An object outside that queryset is represented by a newly constructed instance whose primary key can still be populated from submitted data when the model's primary key is a field accepted by the form, such as a `OneToOneField` or parent link used as the primary key of an inline formset's model, or a natural or UUID primary key included in the form's fields. This allows an authenticated user permitted to submit such a formset to delete rows outside the limiting queryset, without any permission on the targeted object, via forged management-form data marking an out-of-queryset object for deletion. Models using the default AutoField primary key are not affected.
     Earlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.
     Django would like to thank Seonggwon Yoon for reporting this issue.
 id: DHI-7fth-wub7-52mo-eegj
-modified: "2026-12-18T03:22:00Z"
+modified: "2026-12-22T16:08:42Z"
 published: "2026-12-17T22:56:42Z"
 references:
     - type: ADVISORY

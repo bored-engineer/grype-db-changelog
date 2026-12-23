@@ -8,22 +8,10 @@ affected:
         purl: pkg:deb/dhi/golang-msft-fips-1.26
       ranges:
         - events:
-            - introduced: 1.26.4-1+dhi0
+            - introduced: 1.26.12-1+dhi1
           type: ECOSYSTEM
       versions:
-        - 1.26.10-1+dhi0
-        - 1.26.10-1+dhi1
-        - 1.26.11-1+dhi0
-        - 1.26.12-1+dhi0
         - 1.26.12-1+dhi1
-        - 1.26.4-1+dhi0
-        - 1.26.5-1+dhi0
-        - 1.26.5-2+dhi0
-        - 1.26.6-1+dhi0
-        - 1.26.7-1+dhi1
-        - 1.26.8-1+dhi0
-        - 1.26.9-1+dhi0
-        - 1.26.9-1+dhi1
     - database_specific:
         owner_kind: HSP
       package:
@@ -32,25 +20,13 @@ affected:
         purl: pkg:deb/dhi/golang-msft-fips-1.26-dev
       ranges:
         - events:
-            - introduced: 1.26.4-1+dhi0
+            - introduced: 1.26.12-1+dhi1
           type: ECOSYSTEM
       versions:
-        - 1.26.10-1+dhi0
-        - 1.26.10-1+dhi1
-        - 1.26.11-1+dhi0
-        - 1.26.12-1+dhi0
         - 1.26.12-1+dhi1
-        - 1.26.4-1+dhi0
-        - 1.26.5-1+dhi0
-        - 1.26.5-2+dhi0
-        - 1.26.6-1+dhi0
-        - 1.26.7-1+dhi1
-        - 1.26.8-1+dhi0
-        - 1.26.9-1+dhi0
-        - 1.26.9-1+dhi1
 details: A memory leak flaw was found in Golang in the RSA encrypting/decrypting code, which might lead to a resource exhaustion vulnerability using attacker-controlled inputs​. The memory leak happens in github.com/golang-fips/openssl/openssl/rsa.go#L113. The objects leaked are pkey​ and ctx​. That function uses named return parameters to free pkey​ and ctx​ if there is an error initializing the context or setting the different properties. All return statements related to error cases follow the "return nil, nil, fail(...)" pattern, meaning that pkey​ and ctx​ will be nil inside the deferred function that should free them.
 id: DHI-tccs-dedb-lqbt-n4hv
-modified: "2026-12-18T18:46:29Z"
+modified: "2026-12-22T01:13:37Z"
 published: "2026-12-18T18:46:29Z"
 references:
     - type: ADVISORY

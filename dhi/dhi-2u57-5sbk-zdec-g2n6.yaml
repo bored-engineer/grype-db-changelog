@@ -7,22 +7,22 @@ affected:
         name: gst-plugins-bad1.0
         purl: pkg:deb/dhi/gst-plugins-bad1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-3+deb13u3+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-23"
+                      kind: advisory
+                      version: 1.26.2-3+deb13u3+dhi2
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-3+deb13u3+dhi2
           type: ECOSYSTEM
       versions:
         - 1.26.2-3+deb13u3+dhi0
         - 1.26.2-3+deb13u3+dhi1
-        - 1.26.2-3+deb13u3+dhi2
-        - 1.26.2-3+deb13u3+dhi3
-        - 1.26.2-3+deb13u3+dhi4
-        - 1.26.2-3+deb13u3+dhi5
-        - 1.26.2-3+deb13u3+dhi6
-        - 1.26.2-3+deb13u3+dhi7
-        - 1.26.2-3+deb13u4+dhi0
 details: Multiple out-of-bounds read vulnerabilities were found in GStreamer's pcapparse element. Malformed PCAP records can trigger reads beyond buffer boundaries during IPv4/TCP header parsing. This element is primarily used in debugging pipelines, limiting real-world exposure. A local attacker could trick a user into processing a specially crafted PCAP file, potentially leading to a crash or information disclosure.
 id: DHI-2u57-5sbk-zdec-g2n6
-modified: "2026-12-17T22:20:53Z"
+modified: "2026-12-22T18:34:43Z"
 published: "2026-11-23T22:07:07Z"
 references:
     - type: ADVISORY

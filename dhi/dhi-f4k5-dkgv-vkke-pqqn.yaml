@@ -1,23 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: dnsmasq
-        purl: pkg:deb/dhi/dnsmasq
-      ranges:
-        - events:
-            - introduced: 2.91-1+deb13u1+dhi0
-          type: ECOSYSTEM
-      versions:
-        - 2.91-1+deb13u1+dhi0
-        - 2.91-1+deb13u2+dhi0
-        - 2.91-1+deb13u2+dhi1
-        - 2.91-1+deb13u2+dhi2
 details: dnsmasq 2.93 contains a signal handler race condition that allows remote attackers to corrupt memory by interleaving PIPE_OP_KILLED messages with child-to-parent pipe data during DNSSEC TCP validation. Attackers controlling an authoritative DNS server can stall TCP exchanges past CHILD_LIFETIME so cache_recv_insert() parses packet bytes as framing, poisoning the cache and enabling code execution as the dnsmasq user.
 id: DHI-f4k5-dkgv-vkke-pqqn
-modified: "2026-12-13T10:03:53Z"
+modified: "2026-12-22T06:12:38Z"
 published: "2026-12-13T10:03:53Z"
 references:
     - type: ADVISORY
@@ -37,3 +21,4 @@ severity:
 summary: dnsmasq 2.93 contains a signal handler race condition that allows remote attackers to corrupt memory by interleaving…
 upstream:
     - CVE-2026-149676
+withdrawn: "2026-12-22T06:12:38Z"

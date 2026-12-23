@@ -8,7 +8,7 @@ affected:
         purl: pkg:deb/dhi/ffmpeg
       ranges:
         - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
@@ -16,17 +16,22 @@ affected:
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi2
+        - 7:7.1.6-0+deb13u1+dhi3
 details: FFmpeg through 9.1 contains a heap out-of-bounds read vulnerability in find_motion() in libavfilter/vf_deshake.c that ends its vertical block loop blocksize * 2 rows before the bottom of the search area while the SAD comparison reads 16 rows. Attackers who supply video to the deshake filter with default settings can make the motion search read past the end of the luma plane, crashing the process or feeding adjacent heap memory into the motion estimate.
 id: DHI-hen4-56rf-xjss-w4zb
-modified: "2026-12-21T13:56:23Z"
+modified: "2026-12-22T14:06:04Z"
 published: "2026-12-21T13:56:23Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-156412
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-156412
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-hen4-56rf-xjss-w4zb
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-156412
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-156412
 schema_version: 1.8.0
 severity:
     - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X

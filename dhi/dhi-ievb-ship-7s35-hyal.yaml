@@ -7,8 +7,20 @@ affected:
         name: nginx
         purl: pkg:apk/dhi/nginx
       ranges:
-        - events:
-            - introduced: 1.28.0-r8
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.28.3-r11
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.29.8-r9
+          events:
+            - introduced: "0"
+            - fixed: 1.28.3-r11
+            - introduced: 1.29.4-r0
+            - fixed: 1.29.8-r9
           type: ECOSYSTEM
       versions:
         - 1.28.0-r8
@@ -17,7 +29,6 @@ affected:
         - 1.28.2-r1
         - 1.28.3-r0
         - 1.28.3-r1
-        - 1.28.3-r11
         - 1.28.3-r2
         - 1.28.3-r3
         - 1.28.3-r4
@@ -39,7 +50,6 @@ affected:
         - 1.29.8-r5
         - 1.29.8-r6
         - 1.29.8-r7
-        - 1.29.8-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -111,7 +121,7 @@ affected:
         purl: pkg:apk/dhi/nginx
       ranges:
         - events:
-            - introduced: 1.28.3-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.28.3-r0
@@ -193,14 +203,17 @@ affected:
         name: nginx
         purl: pkg:deb/dhi/nginx
       ranges:
-        - events:
-            - introduced: 1.26.3-3+deb13u2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.26.3-3+deb13u9+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 1.26.3-3+deb13u9+dhi1
           type: ECOSYSTEM
       versions:
-        - 1.26.3-3+deb13u10+dhi0
-        - 1.26.3-3+deb13u11+dhi0
-        - 1.26.3-3+deb13u12+dhi0
-        - 1.26.3-3+deb13u12+dhi1
         - 1.26.3-3+deb13u2dhi0
         - 1.26.3-3+deb13u5+dhi0
         - 1.26.3-3+deb13u5+dhi1
@@ -210,7 +223,6 @@ affected:
         - 1.26.3-3+deb13u7+dhi1
         - 1.26.3-3+deb13u7+dhi2
         - 1.26.3-3+deb13u9+dhi0
-        - 1.26.3-3+deb13u9+dhi1
 details: |-
     NGINX Plus and NGINX Open Source have a vulnerability in the ngx_http_core_module module. When asynchronous file I/O (AIO) is enabled in certain configurations, processing a Server Side Includes (SSI) page containing “include virtual” commands may trigger a Use-After-Free (UAF) in the NGINX worker process. This may cause memory corruption or a worker process crash. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.
 
@@ -222,7 +234,7 @@ details: |-
 
     Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.
 id: DHI-ievb-ship-7s35-hyal
-modified: "2026-12-17T19:34:22Z"
+modified: "2026-12-22T09:17:14Z"
 published: "2026-11-11T18:21:55Z"
 references:
     - type: ADVISORY

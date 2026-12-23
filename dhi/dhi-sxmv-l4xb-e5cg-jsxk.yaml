@@ -7,17 +7,22 @@ affected:
         name: dnsmasq
         purl: pkg:deb/dhi/dnsmasq
       ranges:
-        - events:
-            - introduced: 2.91-1+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 2.91-1+deb13u2+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 2.91-1+deb13u2+dhi1
           type: ECOSYSTEM
       versions:
         - 2.91-1+deb13u1+dhi0
         - 2.91-1+deb13u2+dhi0
-        - 2.91-1+deb13u2+dhi1
-        - 2.91-1+deb13u2+dhi2
 details: A flaw was found in dnsmasq. The TCP DNS service uses a small fixed pool of child processes and does not set a receive timeout on client connections. A remote attacker can open idle TCP connections to port 53 and occupy the entire pool, preventing new TCP DNS connections and DNSSEC validation that requires TCP fallback. UDP DNS resolution continues, and occupied slots are released after a fixed lifetime.
 id: DHI-sxmv-l4xb-e5cg-jsxk
-modified: "2026-12-07T18:00:00Z"
+modified: "2026-12-22T18:43:44Z"
 published: "2026-11-10T10:33:08Z"
 references:
     - type: ADVISORY

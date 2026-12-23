@@ -7,16 +7,19 @@ affected:
         name: raptor2
         purl: pkg:deb/dhi/raptor2
       ranges:
-        - events:
-            - introduced: 2.0.16-6+deb13u0+dhi1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.0.16-6+deb13u0+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 2.0.16-6+deb13u0+dhi1
           type: ECOSYSTEM
-      versions:
-        - 2.0.16-6+deb13u0+dhi1
-        - 2.0.16-6+dhi0
-        - 2.0.16-6+dhi1
 details: Raptor RDF Syntax Library from 2.0.15 through 2.0.16 contains a heap-based buffer overflow vulnerability in raptor_new_term_from_counted_literal() caused by truncating language tag length to an unsigned char. Attackers can supply Turtle, TriG, N-Triples or N-Quads documents with language tags of 256 bytes or longer to corrupt heap memory, crash applications, and possibly execute code.
 id: DHI-xy4i-k52v-j4yd-ubhx
-modified: "2026-11-23T23:56:05Z"
+modified: "2026-12-22T17:08:56Z"
 published: "2026-11-11T16:05:53Z"
 references:
     - type: ADVISORY

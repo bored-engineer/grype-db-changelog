@@ -21,10 +21,11 @@ affected:
         purl: pkg:deb/dhi/libnet-ssleay-perl
       ranges:
         - events:
-            - introduced: 1.94-3+deb13u0+dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.94-3+deb13u0+dhi0
+        - 1.94-3+deb13u0+dhi1
 details: |-
     Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket.
 
@@ -32,9 +33,11 @@ details: |-
 
     An attacker who controls the host name can make the proxy connect to arbitrary hosts and ports and send arbitrary data to them.
 id: DHI-zppk-pcfv-m2we-k4zc
-modified: "2026-12-21T14:29:51Z"
+modified: "2026-12-22T18:49:34Z"
 published: "2026-12-19T09:25:46Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-92292
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-92292
     - type: ADVISORY
@@ -43,7 +46,16 @@ references:
       url: https://security-tracker.debian.org/tracker/CVE-2026-92292
     - type: ADVISORY
       url: https://security.alpinelinux.org/vuln/CVE-2026-92292
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-92292
+    - type: FIX
+      url: https://github.com/radiator-software/p5-net-ssleay/commit/5d8ff3ea379816e86f2cd8995cf6401473aed50f
+    - type: FIX
+      url: https://github.com/radiator-software/p5-net-ssleay/commit/5f0493a3cbb0f37af5a9a47403b18d061661d7c4
 schema_version: 1.8.0
+severity:
+    - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+      type: CVSS_V3
 summary: Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name…
 upstream:
     - CVE-2026-92292

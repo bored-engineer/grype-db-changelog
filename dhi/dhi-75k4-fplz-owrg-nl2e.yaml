@@ -1,7 +1,25 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: dracut
+        purl: pkg:deb/dhi/dracut
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 106-6+deb13u0+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 106-6+deb13u0+dhi0
+          type: ECOSYSTEM
 details: A flaw was found in dracut. A remote attacker on the adjacent network can exploit this vulnerability by providing specially crafted DHCP options, such as a malicious root-path, next-server, or bootfile name, to a system using dracut's NetworkManager-based initrd network module. These options are improperly handled and written into a temporary shell script without proper escaping, leading to command injection. This allows the attacker to achieve root code execution within the initramfs during system boot.
 id: DHI-75k4-fplz-owrg-nl2e
-modified: "2026-12-09T01:02:25Z"
+modified: "2026-12-22T20:15:52Z"
 published: "2026-12-01T04:15:10Z"
 references:
     - type: ADVISORY
@@ -33,4 +51,3 @@ severity:
 summary: A flaw was found in dracut. A remote attacker on the adjacent network can exploit this vulnerability by providing…
 upstream:
     - CVE-2026-16445
-withdrawn: "2026-12-01T04:21:10Z"

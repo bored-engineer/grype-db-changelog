@@ -7,12 +7,18 @@ affected:
         name: nmap
         purl: pkg:apk/dhi/nmap
       ranges:
-        - events:
-            - introduced: 7.97-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 7.97-r1
+          events:
+            - introduced: "0"
+            - fixed: 7.97-r1
           type: ECOSYSTEM
       versions:
         - 7.97-r0
-        - 7.97-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -20,16 +26,19 @@ affected:
         name: nmap
         purl: pkg:deb/dhi/nmap
       ranges:
-        - events:
-            - introduced: 7.95+dfsg-3+deb13u0+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-10"
+                      kind: advisory
+                      version: 7.95+dfsg-3+deb13u0+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 7.95+dfsg-3+deb13u0+dhi0
           type: ECOSYSTEM
-      versions:
-        - 7.95+dfsg-3+deb13u0+dhi0
-        - 7.95+dfsg-3+deb13u0+dhi1
-        - 7.95+dfsg-3+deb13u0+dhi2
 details: Nmap through 7.99 does not keep the IPv6 extension-header walk within the captured packet in ipv6_get_data_primitive (libnetutil/netutil.cc), so the pointer advances past the buffer and the remaining-length computation underflows to a large value. A scanned target or on-path attacker returning a crafted IPv6 response with a truncated extension header can trigger out-of-bounds reads and a crash during raw IPv6 scans.
 id: DHI-6tui-a4n3-7snu-qnep
-modified: "2026-12-19T21:51:10Z"
+modified: "2026-12-22T22:40:46Z"
 published: "2026-11-10T15:01:59Z"
 references:
     - type: ADVISORY

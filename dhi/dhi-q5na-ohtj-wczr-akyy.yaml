@@ -1,7 +1,18 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Alpine:3.23
+        name: unbound
+        purl: pkg:apk/dhi/unbound
+      versions:
+        - 1.24.2-r0
+        - 1.25.2-r0
+        - 1.25.2-r1
 details: When NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, runs with a verbosity value of 3 or higher and the DNS-over-QUIC (DoQ) listener is active, receiving a QUIC CONNECTION_CLOSE frame with a zero-length reason field crashes the process with a NULL pointer dereference. Any DoQ client can crash a verbosity 3 or higher Unbound by closing a connection with an empty reason, which is a legal QUIC action. This vulnerability needs Unbound to be compiled with DoQ support (``--with-libngtcp2``) and the ``quic-port`` to be configured for the listening interfaces.
 id: DHI-q5na-ohtj-wczr-akyy
-modified: "2026-12-11T08:59:57Z"
+modified: "2026-12-22T19:01:08Z"
 published: "2026-12-09T20:47:49Z"
 references:
     - type: ADVISORY
@@ -18,6 +29,8 @@ references:
       url: https://security.alpinelinux.org/vuln/CVE-2026-131913
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-131913
+    - type: ADVISORY
+      url: https://www.nlnetlabs.nl/downloads/unbound/CVE-2026-131913.txt
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
@@ -25,4 +38,3 @@ severity:
 summary: When NLnet Labs Unbound, 1.22.0 up to and including version 1.26.2, runs with a verbosity value of 3 or higher and the…
 upstream:
     - CVE-2026-131913
-withdrawn: "2026-12-11T08:59:57Z"

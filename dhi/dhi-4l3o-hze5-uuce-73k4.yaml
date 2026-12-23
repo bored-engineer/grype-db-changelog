@@ -7,8 +7,20 @@ affected:
         name: nginx
         purl: pkg:apk/dhi/nginx
       ranges:
-        - events:
-            - introduced: 1.28.0-r8
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.28.3-r7
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.29.8-r6
+          events:
+            - introduced: "0"
+            - fixed: 1.28.3-r7
+            - introduced: 1.29.4-r0
+            - fixed: 1.29.8-r6
           type: ECOSYSTEM
       versions:
         - 1.28.0-r8
@@ -17,14 +29,11 @@ affected:
         - 1.28.2-r1
         - 1.28.3-r0
         - 1.28.3-r1
-        - 1.28.3-r11
         - 1.28.3-r2
         - 1.28.3-r3
         - 1.28.3-r4
         - 1.28.3-r5
         - 1.28.3-r6
-        - 1.28.3-r7
-        - 1.28.3-r9
         - 1.29.4-r0
         - 1.29.5-r0
         - 1.29.5-r1
@@ -37,9 +46,6 @@ affected:
         - 1.29.8-r3
         - 1.29.8-r4
         - 1.29.8-r5
-        - 1.29.8-r6
-        - 1.29.8-r7
-        - 1.29.8-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -110,7 +116,7 @@ affected:
         purl: pkg:apk/dhi/nginx
       ranges:
         - events:
-            - introduced: 1.28.3-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.28.3-r0
@@ -183,14 +189,17 @@ affected:
         name: nginx
         purl: pkg:deb/dhi/nginx
       ranges:
-        - events:
-            - introduced: 1.26.3-3+deb13u2dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.26.3-3+deb13u9+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.26.3-3+deb13u9+dhi0
           type: ECOSYSTEM
       versions:
-        - 1.26.3-3+deb13u10+dhi0
-        - 1.26.3-3+deb13u11+dhi0
-        - 1.26.3-3+deb13u12+dhi0
-        - 1.26.3-3+deb13u12+dhi1
         - 1.26.3-3+deb13u2dhi0
         - 1.26.3-3+deb13u5+dhi0
         - 1.26.3-3+deb13u5+dhi1
@@ -199,8 +208,6 @@ affected:
         - 1.26.3-3+deb13u7+dhi0
         - 1.26.3-3+deb13u7+dhi1
         - 1.26.3-3+deb13u7+dhi2
-        - 1.26.3-3+deb13u9+dhi0
-        - 1.26.3-3+deb13u9+dhi1
 details: |-
     A vulnerability exists in NGINX Plus and NGINX Open Source when a map directive uses regex matching and a string expression references the map's regex capture variables before referencing the map output variable. Alternatively, the same result could be achieved by using a non-cacheable variable in a string expression under certain conditions. An unauthenticated attacker along with conditions beyond their control can exploit this vulnerability by sending crafted HTTP requests. This may cause a heap buffer overflow in the NGINX worker process leading to a restart. Additionally, attackers can execute code on systems with Address Space Layout Randomization (ASLR) disabled or when the attacker can bypass ASLR.
 
@@ -212,7 +219,7 @@ details: |-
 
      Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated.
 id: DHI-4l3o-hze5-uuce-73k4
-modified: "2026-12-17T19:34:22Z"
+modified: "2026-12-22T09:17:08Z"
 published: "2026-11-11T16:35:44Z"
 references:
     - type: ADVISORY

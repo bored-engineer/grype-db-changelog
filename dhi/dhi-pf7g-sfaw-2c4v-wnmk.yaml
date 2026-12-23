@@ -57,14 +57,6 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
-        name: bats
-        purl: pkg:deb/dhi/bats
-      versions:
-        - 1.14.0-0
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
         name: clickhouse-keeper-25.3
         purl: pkg:deb/dhi/clickhouse-keeper-25.3
       versions:
@@ -114,28 +106,6 @@ affected:
         - 26.7.3.19-0
         - 26.7.5.10-0
         - 26.7.6.57-0
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: cloud-sdk-emulators
-        purl: pkg:deb/dhi/cloud-sdk-emulators
-      versions:
-        - 578.0.0-0
-        - 578.0.0-1
-        - 579.0.0-0
-        - 580.0.0-2
-        - 581.0.0-0
-        - 581.0.0-1
-        - 581.0.0-2
-        - 582.0.0-0
-        - 582.0.0-1
-        - 583.0.0-0
-        - 583.0.0-1
-        - 583.0.0-2
-        - 584.0.0-0
-        - 584.0.0-1
-        - 584.0.0-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -215,6 +185,7 @@ affected:
         - 2026.07.28-28
         - 2026.07.28-29
         - 2026.07.28-3
+        - 2026.07.28-30
         - 2026.07.28-4
         - 2026.07.28-5
         - 2026.07.28-6
@@ -3137,7 +3108,7 @@ details: |-
 
     A bug in the wide character pushback implementation (_IO_wdefault_pbackfail in libio/wgenops.c) causes ungetwc() to operate on the regular character buffer (fp->_IO_read_ptr) instead of the actual wide-stream read pointer (fp->_wide_data->_IO_read_ptr). The program crash may happen in cases where fp->_IO_read_ptr is not initialized and hence points to NULL. The buffer under-read requires a special situation where the input character encoding is such that there are overlaps between single byte representations and multibyte representations in that encoding, resulting in spurious matches. The spurious match case is not possible in the standard Unicode character sets.
 id: DHI-pf7g-sfaw-2c4v-wnmk
-modified: "2026-12-21T22:35:05Z"
+modified: "2026-12-22T22:11:20Z"
 published: "2026-11-20T01:49:54Z"
 references:
     - type: ADVISORY

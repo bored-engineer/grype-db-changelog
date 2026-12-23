@@ -6,14 +6,7 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: trigger-dev-4
         purl: pkg:apk/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-r0
-          type: ECOSYSTEM
       versions:
-        - 4.8.5-r0
-        - 4.9.10-r0
-        - 4.9.10-r1
         - 4.9.3-r0
         - 4.9.3-r1
         - 4.9.4-r0
@@ -21,24 +14,13 @@ affected:
         - 4.9.7-r0
         - 4.9.7-r1
         - 4.9.7-r2
-        - 4.9.8-r0
-        - 4.9.8-r1
-        - 4.9.9-r0
-        - 4.9.9-r1
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: trigger-dev-4
         purl: pkg:apk/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-r0
-          type: ECOSYSTEM
       versions:
-        - 4.8.5-r0
-        - 4.9.10-r0
-        - 4.9.10-r1
         - 4.9.3-r0
         - 4.9.3-r1
         - 4.9.4-r0
@@ -46,24 +28,13 @@ affected:
         - 4.9.7-r0
         - 4.9.7-r1
         - 4.9.7-r2
-        - 4.9.8-r0
-        - 4.9.8-r1
-        - 4.9.9-r0
-        - 4.9.9-r1
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: trigger-dev-4
         purl: pkg:deb/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-0
-          type: ECOSYSTEM
       versions:
-        - 4.8.5-0
-        - 4.9.10-0
-        - 4.9.10-1
         - 4.9.3-0
         - 4.9.3-1
         - 4.9.4-0
@@ -71,12 +42,9 @@ affected:
         - 4.9.7-0
         - 4.9.7-1
         - 4.9.7-2
-        - 4.9.7-3
-        - 4.9.9-0
-        - 4.9.9-1
 details: 'The filepath package does not recognize paths with a \??\ prefix as special. On Windows, a path beginning with \??\ is a Root Local Device path equivalent to a path beginning with \\?\. Paths with a \??\ prefix may be used to access arbitrary locations on the system. For example, the path \??\c:\x is equivalent to the more common path c:\x. Before fix, Clean could convert a rooted path such as \a\..\??\b into the root local device path \??\b. Clean will now convert this to .\??\b. Similarly, Join(\, ??, b) could convert a seemingly innocent sequence of path elements into the root local device path \??\b. Join will now convert this to \.\??\b. In addition, with fix, IsAbs now correctly reports paths beginning with \??\ as absolute, and VolumeName correctly reports the \??\ prefix as a volume name. UPDATE: Go 1.20.11 and Go 1.21.4 inadvertently changed the definition of the volume name in Windows paths starting with \?, resulting in filepath.Clean(\?\c:) returning \?\c: rather than \?\c:\ (among other effects). The previous behavior has been restored.'
 id: DHI-fdxb-w7lw-a23m-c3ur
-modified: "2026-12-19T09:25:46Z"
+modified: "2026-12-22T20:41:12Z"
 published: "2026-12-04T18:26:21Z"
 references:
     - type: ADVISORY

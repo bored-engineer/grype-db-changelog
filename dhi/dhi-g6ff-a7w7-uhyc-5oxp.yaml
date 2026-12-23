@@ -8,7 +8,7 @@ affected:
         purl: pkg:apk/dhi/codecov-api
       ranges:
         - events:
-            - introduced: 26.9.10-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 26.11.16-r0
@@ -72,7 +72,7 @@ affected:
         purl: pkg:apk/dhi/litellm-database
       ranges:
         - events:
-            - introduced: 1.94.0-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.94.0-r0
@@ -253,7 +253,7 @@ affected:
         purl: pkg:apk/dhi/codecov-api
       ranges:
         - events:
-            - introduced: 26.9.10-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 26.11.16-r0
@@ -317,7 +317,7 @@ affected:
         purl: pkg:apk/dhi/litellm-database
       ranges:
         - events:
-            - introduced: 1.94.0-r0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.94.0-r0
@@ -498,7 +498,7 @@ affected:
         purl: pkg:deb/dhi/codecov-api
       ranges:
         - events:
-            - introduced: 26.9.10-0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 26.11.16-0
@@ -826,7 +826,7 @@ affected:
         purl: pkg:deb/dhi/litellm-database
       ranges:
         - events:
-            - introduced: 1.94.0-0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.94.0-0
@@ -928,7 +928,7 @@ affected:
         purl: pkg:deb/dhi/litellm-database-1.104
       ranges:
         - events:
-            - introduced: 1.104.0-0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.104.0-0
@@ -970,7 +970,7 @@ affected:
         purl: pkg:deb/dhi/litellm-database-1.105
       ranges:
         - events:
-            - introduced: 1.105.0-0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.105.0-0
@@ -1012,7 +1012,7 @@ affected:
         purl: pkg:deb/dhi/litellm-database-1.106
       ranges:
         - events:
-            - introduced: 1.106.0-0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.106.0-0
@@ -1053,6 +1053,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: litellm-database-1.108
         purl: pkg:deb/dhi/litellm-database-1.108
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-11"
+                      kind: advisory
+                      version: 1.108.30-0
+          events:
+            - introduced: "0"
+            - fixed: 1.108.30-0
+          type: ECOSYSTEM
       versions:
         - 1.108.0-0
         - 1.108.10-0
@@ -1448,11 +1459,13 @@ database_specific:
         - legacy_package_image_owner
 details: 'Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer boundary and producing a heap buffer overflow.'
 id: DHI-g6ff-a7w7-uhyc-5oxp
-modified: "2026-12-21T17:13:32Z"
+modified: "2026-12-22T22:19:23Z"
 published: "2026-12-11T03:04:25Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-120506
+    - type: ADVISORY
+      url: https://github.com/advisories/GHSA-x24x-6cph-g679
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-120506
     - type: ADVISORY

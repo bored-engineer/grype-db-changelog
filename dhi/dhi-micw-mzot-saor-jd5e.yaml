@@ -12,9 +12,10 @@ affected:
           type: ECOSYSTEM
       versions:
         - 2.12-9+deb13u4+dhi0
+        - 2.12-9+deb13u4+dhi1
 details: A flaw was found in systems utilizing LUKS-encrypted disks with GRUB configured for TPM-based auto-decryption. When GRUB is set to automatically decrypt disks using keys stored in the TPM, it reads the decryption key into system memory. If an attacker with physical access can corrupt the underlying filesystem superblock, GRUB will fail to locate a valid filesystem and enter rescue mode. At this point, the disk is already decrypted, and the decryption key remains loaded in system memory. This scenario may allow an attacker with physical access to access the unencrypted data without any further authentication, thereby compromising data confidentiality. Furthermore, the ability to force this state through filesystem corruption also presents a data integrity concern.
 id: DHI-micw-mzot-saor-jd5e
-modified: "2026-12-06T07:47:49Z"
+modified: "2026-12-22T16:08:30Z"
 published: "2026-12-06T07:49:17Z"
 references:
     - type: ADVISORY

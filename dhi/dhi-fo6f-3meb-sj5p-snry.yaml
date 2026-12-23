@@ -7,8 +7,15 @@ affected:
         name: gst-plugins-bad1.0
         purl: pkg:deb/dhi/gst-plugins-bad1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-3+deb13u3+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-12"
+                      kind: advisory
+                      version: 1.26.2-3+deb13u3+dhi7
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-3+deb13u3+dhi7
           type: ECOSYSTEM
       versions:
         - 1.26.2-3+deb13u3+dhi0
@@ -18,11 +25,9 @@ affected:
         - 1.26.2-3+deb13u3+dhi4
         - 1.26.2-3+deb13u3+dhi5
         - 1.26.2-3+deb13u3+dhi6
-        - 1.26.2-3+deb13u3+dhi7
-        - 1.26.2-3+deb13u4+dhi0
 details: A flaw was found in GStreamer's H.264 NAL unit parser. Undersized prefix or slice extension NAL units can cause an integer underflow and a subsequent out-of-bounds read. Processing a crafted H.264 bitstream may crash the process or disclose adjacent heap memory.
 id: DHI-fo6f-3meb-sj5p-snry
-modified: "2026-12-17T22:20:53Z"
+modified: "2026-12-22T09:21:16Z"
 published: "2026-12-12T14:03:05Z"
 references:
     - type: ADVISORY

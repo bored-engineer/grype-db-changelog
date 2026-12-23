@@ -1,7 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
 details: NLnet Labs Unbound, 1.22.0 up to and including version 1.26.1, contains a DNS-over-QUIC (DoQ) lifetime bug reachable by a remote DoQ client under multi-threaded operation. A client-triggered QUIC path migration can enter stream/connection cleanup while a mesh reply still retains a pointer to the DoQ stream. Cleanup frees the DoQ stream and when the pending mesh reply later completes it dereferences a stale pointer leading to a crash.
 id: DHI-vang-kp3l-eqvc-xvzn
-modified: "2026-12-08T21:39:57Z"
+modified: "2026-12-22T20:34:15Z"
 published: "2026-11-11T15:55:45Z"
 references:
     - type: ADVISORY
@@ -16,6 +16,8 @@ references:
       url: https://security.alpinelinux.org/vuln/CVE-2026-97206
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-97206
+    - type: ADVISORY
+      url: https://www.nlnetlabs.nl/downloads/unbound/CVE-2026-97206.txt
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
@@ -23,4 +25,4 @@ severity:
 summary: NLnet Labs Unbound, 1.22.0 up to and including version 1.26.1, contains a DNS-over-QUIC (DoQ) lifetime bug reachable by…
 upstream:
     - CVE-2026-97206
-withdrawn: "2026-12-08T21:39:57Z"
+withdrawn: "2026-12-22T20:34:15Z"

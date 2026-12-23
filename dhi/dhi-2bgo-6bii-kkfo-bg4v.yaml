@@ -7,8 +7,15 @@ affected:
         name: bind
         purl: pkg:apk/dhi/bind
       ranges:
-        - events:
-            - introduced: 9.18.13-r1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 9.20.29-r0
+          events:
+            - introduced: "0"
+            - fixed: 9.20.29-r0
           type: ECOSYSTEM
       versions:
         - 9.18.13-r1
@@ -19,8 +26,6 @@ affected:
         - 9.20.22-r0
         - 9.20.23-r0
         - 9.20.26-r0
-        - 9.20.29-r0
-        - 9.20.30-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -28,16 +33,21 @@ affected:
         name: bind
         purl: pkg:apk/dhi/bind
       ranges:
-        - events:
-            - introduced: 9.20.23-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 9.20.29-r0
+          events:
+            - introduced: "0"
+            - fixed: 9.20.29-r0
           type: ECOSYSTEM
       versions:
         - 9.20.23-r0
         - 9.20.24-r0
         - 9.20.26-r0
         - 9.20.27-r0
-        - 9.20.29-r0
-        - 9.20.30-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -62,7 +72,7 @@ details: |-
     In a query response, an attacker may send `named` multiple copies of a record that should only exist once (such as an SOA record). If the RDATA is the same on all the copies, the record is appended to the in-memory RDATA set, which can cause increased memory usage of the negative cache and possibly lead to other memory attack vectors.
     This issue affects BIND 9 versions 9.11.0 through 9.18.50, 9.20.0 through 9.20.27, 9.21.0 through 9.21.25, 9.11.3-S1 through 9.18.50-S1, and 9.20.9-S1 through 9.20.27-S1.
 id: DHI-2bgo-6bii-kkfo-bg4v
-modified: "2026-12-19T12:49:33Z"
+modified: "2026-12-22T06:38:50Z"
 published: "2026-11-11T15:38:03Z"
 references:
     - type: ADVISORY

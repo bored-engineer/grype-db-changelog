@@ -21,20 +21,20 @@ affected:
         - 1:10.0.13+ds-0+deb13u1+dhi5
         - 1:10.0.13+ds-0+deb13u1+dhi6
         - 1:10.0.13+ds-0+deb13u1+dhi7
+        - 1:10.0.13+ds-0+deb13u1+dhi8
         - 1:10.0.8+ds-0+deb13u1+dhi0
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
-details: |-
-    - qemu 1:11.1.4+ds-1
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/522408e1941f26f913e736ccb5e0f914696b2ca1 (v11.1.4)
-    Fixed by: https://gitlab.com/qemu-project/qemu/-/commit/bde11447556cc620d7d61eb03441574214a72aaa (v10.0.16)
+details: A flaw was found in QEMU's rtl8139 network device. In C+ mode with the loopback path enabled, a transmitted frame is written back to guest-chosen addresses during receive processing. A privileged guest can point the transmit descriptors at the PCIe root port's Slot Control register, which unplugs and frees the rtl8139 device while the device is still executing, resulting in a use-after-free. This defect class has been used in a publicly demonstrated guest-to-host escape.
 id: DHI-cp76-x3pc-oni2-dj77
-modified: "2026-12-08T21:54:03Z"
+modified: "2026-12-22T20:51:33Z"
 published: "2026-12-01T12:49:05Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-128868
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-128868
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-cp76-x3pc-oni2-dj77
     - type: ADVISORY
@@ -42,6 +42,9 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-128868
 schema_version: 1.8.0
-summary: '- qemu 1:11.1.4+ds-1'
+severity:
+    - score: CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H
+      type: CVSS_V3
+summary: A flaw was found in QEMU's rtl8139 network device. In C+ mode with the loopback path enabled, a transmitted frame is…
 upstream:
     - CVE-2026-128868

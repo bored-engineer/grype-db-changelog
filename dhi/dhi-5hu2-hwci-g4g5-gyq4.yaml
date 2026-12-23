@@ -7,8 +7,15 @@ affected:
         name: gst-plugins-base1.0
         purl: pkg:deb/dhi/gst-plugins-base1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-1+deb13u1+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 1.26.2-1+deb13u3+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-1+deb13u3+dhi0
           type: ECOSYSTEM
       versions:
         - 1.26.2-1+deb13u1+dhi0
@@ -20,7 +27,7 @@ affected:
         - 1.26.2-1+deb13u2+dhi3
 details: A NULL pointer dereference flaw was found in GStreamer's RTSP support library. The vulnerability occurs while parsing an Authorization or WWW-Authenticate header that uses Digest authentication. Specially crafted whitespace placement around a parameter's terminator can cause an internal length calculation to underflow, leading to a crash of the process parsing the header. On an RTSP server this can be triggered by a remote, unauthenticated attacker sending a single malformed request when the server has authentication enabled; the same flaw can also be triggered against an RTSP client by a malicious or compromised RTSP server. Successful exploitation results in a denial of service (application crash) and has no confirmed impact on confidentiality or integrity.
 id: DHI-5hu2-hwci-g4g5-gyq4
-modified: "2026-12-13T13:55:21Z"
+modified: "2026-12-22T09:15:22Z"
 published: "2026-12-13T13:55:21Z"
 references:
     - type: ADVISORY

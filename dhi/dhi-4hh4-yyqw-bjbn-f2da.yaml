@@ -381,9 +381,11 @@ affected:
         - 19.6.4-1
         - 19.6.4-2
         - 19.6.4-3
+        - 19.7.0-0
+        - 19.7.0-1
 details: Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer overflow in BytesMut::reserve. In the unique reclaim path of BytesMut::reserve, if the condition "v_capacity >= new_cap + offset" uses an unchecked addition. When new_cap + offset overflows usize in release builds, this condition may incorrectly pass, causing self.cap to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as spare_capacity_mut() then trust this corrupted cap value and may create out-of-bounds slices, leading to UB. This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks. This issue has been patched in version 1.11.1.
 id: DHI-4hh4-yyqw-bjbn-f2da
-modified: "2026-12-20T04:47:35Z"
+modified: "2026-12-22T22:33:44Z"
 published: "2026-11-11T15:41:44Z"
 references:
     - type: ADVISORY
