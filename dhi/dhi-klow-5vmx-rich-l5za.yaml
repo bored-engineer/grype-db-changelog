@@ -1,7 +1,27 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: gh
+        purl: pkg:deb/dhi/gh
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-30"
+                      kind: advisory
+                      version: 2.100.0-0
+          events:
+            - introduced: "0"
+            - fixed: 2.100.0-0
+          type: ECOSYSTEM
+      versions:
+        - 2.46.0-3+dhi0
 details: '`gh` is GitHub’s official command line tool. From 1.6.0 to before 2.92.0, a security vulnerability has been identified in GitHub CLI that could allow terminal escape sequence injection when users view GitHub Actions workflow logs using gh run view --log or gh run view --log-failed. The vulnerability stems from the way GitHub CLI handles raw Actions log output. The gh run view --log and gh run view --log-failed commands stream workflow log lines to stdout or the configured pager without sanitizing terminal control sequences. An attacker who can influence GitHub Actions log content, for example via a PR triggered workflow, can embed escape sequences that are replayed in the user''s terminal when they inspect the run. Depending on the victim''s terminal emulator, injected sequences could change the window title, manipulate on screen content, or in some terminal emulators (such as screen) potentially execute arbitrary commands. This vulnerability is fixed in 2.92.0.'
 id: DHI-klow-5vmx-rich-l5za
-modified: "2026-12-21T17:30:25Z"
+modified: "2026-12-24T00:09:26Z"
 published: "2026-11-30T22:56:08Z"
 references:
     - type: ADVISORY
@@ -27,4 +47,3 @@ severity:
 summary: '`gh` is GitHub’s official command line tool. From 1.6.0 to before 2.92.0, a security vulnerability has been…'
 upstream:
     - CVE-2026-45803
-withdrawn: "2026-12-21T17:30:25Z"

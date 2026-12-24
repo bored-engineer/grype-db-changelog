@@ -50,10 +50,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: gitlab-rails-19
         purl: pkg:apk/dhi/gitlab-rails-19
-      ranges:
-        - events:
-            - introduced: 19.1.8-r0
-          type: ECOSYSTEM
       versions:
         - 19.1.8-r0
         - 19.1.8-r1
@@ -146,10 +142,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: gitlab-rails-19
         purl: pkg:apk/dhi/gitlab-rails-19
-      ranges:
-        - events:
-            - introduced: 19.1.8-r0
-          type: ECOSYSTEM
       versions:
         - 19.1.8-r0
         - 19.1.8-r1
@@ -330,7 +322,7 @@ affected:
         - 19.6.4-3
 details: Devise is an authentication solution for Rails based on Warden. Prior to version 5.0.3, a race condition in Devise's Confirmable module allows an attacker to confirm an email address they do not own. This affects any Devise application using the `reconfirmable` option (the default when using Confirmable with email changes). By sending two concurrent email change requests, an attacker can desynchronize the `confirmation_token` and `unconfirmed_email` fields. The confirmation token is sent to an email the attacker controls, but the `unconfirmed_email` in the database points to a victim's email address. When the attacker uses the token, the victim's email is confirmed on the attacker's account. This is patched in Devise v5.0.3. Users should upgrade as soon as possible. As a workaround, applications can override a specific method from Devise models to force `unconfirmed_email` to be persisted when unchanged. Note that Mongoid does not seem to respect that `will_change!` should force the attribute to be persisted, even if it did not really change, so the user might have to implement a workaround similar to Devise by setting `changed_attributes["unconfirmed_email"] = nil` as well.
 id: DHI-ci52-4lag-trgg-nkap
-modified: "2026-12-22T19:47:40Z"
+modified: "2026-12-23T18:14:04Z"
 published: "2026-11-10T14:53:12Z"
 references:
     - type: ADVISORY

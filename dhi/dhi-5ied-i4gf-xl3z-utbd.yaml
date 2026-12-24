@@ -1,7 +1,27 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libyang
+        purl: pkg:deb/dhi/libyang
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 3.12.2-1+deb13u0+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 3.12.2-1+deb13u0+dhi1
+          type: ECOSYSTEM
+      versions:
+        - 3.12.2-1+deb13u0+dhi0
 details: libyang through 6.4.13 contains an uninitialized pointer free vulnerability in lydxml_env_netconf_rpc() in src/parser_xml.c when parsing NETCONF rpc action envelopes. Peers with a NETCONF session can send an action element containing non-whitespace text via lyd_parse_op() to crash servers like netopeer2 or corrupt the heap.
 id: DHI-5ied-i4gf-xl3z-utbd
-modified: "2026-12-01T02:26:34Z"
+modified: "2026-12-23T03:46:41Z"
 published: "2026-12-01T02:25:02Z"
 references:
     - type: ADVISORY
@@ -41,4 +61,3 @@ severity:
 summary: libyang through 6.4.13 contains an uninitialized pointer free vulnerability in lydxml_env_netconf_rpc() in…
 upstream:
     - CVE-2026-115327
-withdrawn: "2026-12-01T02:26:34Z"

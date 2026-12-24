@@ -7,8 +7,15 @@ affected:
         name: glib2.0
         purl: pkg:deb/dhi/glib2.0
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 2.84.4-3~deb13u5+dhi3
+          events:
             - introduced: "0"
+            - fixed: 2.84.4-3~deb13u5+dhi3
           type: ECOSYSTEM
       versions:
         - 2.84.4-3~deb13u3+dhi0
@@ -17,10 +24,9 @@ affected:
         - 2.84.4-3~deb13u5+dhi0
         - 2.84.4-3~deb13u5+dhi1
         - 2.84.4-3~deb13u5+dhi2
-        - 2.84.4-3~deb13u5+dhi3
 details: A flaw was found in glib2. When an application initiates a connection to an untrusted D-Bus endpoint, a malicious peer can transmit an excessively long authentication line without a terminating newline. Because the GDBus client does not enforce a maximum line length during authentication, the process continuously allocates memory until it is terminated or crashes, resulting in a Denial of Service (DoS).
 id: DHI-lloa-hfof-75yi-5ju5
-modified: "2026-12-22T19:07:20Z"
+modified: "2026-12-23T08:21:33Z"
 published: "2026-12-01T12:49:05Z"
 references:
     - type: ADVISORY

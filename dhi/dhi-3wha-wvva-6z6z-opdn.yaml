@@ -8,7 +8,7 @@ affected:
         purl: pkg:deb/dhi/gst-plugins-good1.0
       ranges:
         - events:
-            - introduced: 1.26.2-1+deb13u2+dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1.26.2-1+deb13u2+dhi0
@@ -25,24 +25,51 @@ affected:
         name: gstreamer1.0
         purl: pkg:deb/dhi/gstreamer1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-2+deb13u0+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-12"
+                      kind: advisory
+                      version: 1.26.2-2+deb13u0+dhi3
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-2+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 1.26.2-2+deb13u0+dhi0
         - 1.26.2-2+deb13u0+dhi1
         - 1.26.2-2+deb13u0+dhi2
-        - 1.26.2-2+deb13u0+dhi3
-        - 1.26.2-2+dhi0
 details: A flaw was found in GStreamer where uncontrolled recursion in caps/value string parsing and in FLV AMF metadata parsing can lead to stack exhaustion. A remote attacker could trigger this via crafted caps data or a crafted FLV file/stream, causing the GStreamer process to crash.
 id: DHI-3wha-wvva-6z6z-opdn
-modified: "2026-12-18T04:25:34Z"
+modified: "2026-12-23T00:12:32Z"
 published: "2026-12-12T14:01:39Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-145199
     - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:119863
+    - type: ADVISORY
+      url: https://access.redhat.com/errata/RHSA-2026:119865
+    - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-145199
+    - type: ADVISORY
+      url: https://errata.almalinux.org/8/ALSA-2026-119863.html
+    - type: ADVISORY
+      url: https://errata.almalinux.org/9/ALSA-2026-119865.html
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:119863
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:119865
+    - type: ADVISORY
+      url: https://errata.rockylinux.org/RLSA-2026:119866
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-119865.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-119866.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-119865.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-119866.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-145199
     - type: ADVISORY

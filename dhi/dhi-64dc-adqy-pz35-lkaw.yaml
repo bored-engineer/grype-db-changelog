@@ -106,9 +106,21 @@ affected:
       versions:
         - 2.9.1-0
         - 2.9.1-1
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: python-cryptography
+        purl: pkg:deb/dhi/python-cryptography
+      ranges:
+        - events:
+            - introduced: 43.0.0-3+deb13u1+dhi1
+          type: ECOSYSTEM
+      versions:
+        - 43.0.0-3+deb13u1+dhi1
 details: python-cryptography is a package designed to expose cryptographic primitives and recipes to Python developers. In versions 42.0.0 through 48.0.0, when resolving invalid certificate chains that include duplicate copies of self-signed certificates, the processing recursively invokes the same candidate, leading to an exponential blowup. Although the limitation that the chain depth cannot exceed a specified maximum depth prevents unbounded recursion and guarantees termination, an attacker-controlled certificate chain can lead the processing to easily take more than 5s to reject in testing. This amplification could form the basis for a resource exhaustion denial of service attack. The core issue arises in the recursive nature of build_chain_inner, which does not de-duplicate against previously analyzed candidates. As the correctness of validation is not affected, the integrity of a system cannot be compromised through this vector, only its availability. This issue is fixed in 49.0.0.
 id: DHI-64dc-adqy-pz35-lkaw
-modified: "2026-12-21T18:40:03Z"
+modified: "2026-12-23T18:57:41Z"
 published: "2026-11-10T15:30:48Z"
 references:
     - type: ADVISORY

@@ -1769,8 +1769,15 @@ affected:
         name: glibc
         purl: pkg:deb/dhi/glibc
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-21"
+                      kind: advisory
+                      version: 2.41-12+deb13u5+dhi0
+          events:
             - introduced: "0"
+            - fixed: 2.41-12+deb13u5+dhi0
           type: ECOSYSTEM
       versions:
         - 2.41-12+deb13u2dhi3
@@ -1784,13 +1791,6 @@ affected:
         - 2.41-12+deb13u3dhi1
         - 2.41-12+deb13u4+dhi0
         - 2.41-12+deb13u4+dhi1
-        - 2.41-12+deb13u5+dhi0
-        - 2.41-12+deb13u5+dhi1
-        - 2.41-12+deb13u6
-        - 2.41-12+deb13u6+dhi0
-        - 2.41-12+deb13u6+dhi1
-        - 2.41-12+deb13u6+dhi2
-        - 2.41-12+deb13u6+dhi3
     - database_specific:
         owner_kind: HSP
       package:
@@ -5969,28 +5969,6 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
-        name: spark-kubernetes-operator-1.0
-        purl: pkg:deb/dhi/spark-kubernetes-operator-1.0
-      ranges:
-        - events:
-            - introduced: 1.0.0-1
-          type: ECOSYSTEM
-      versions:
-        - 1.0.0-1
-        - 1.0.0-10
-        - 1.0.0-11
-        - 1.0.0-12
-        - 1.0.0-2
-        - 1.0.0-3
-        - 1.0.0-4
-        - 1.0.0-5
-        - 1.0.0-6
-        - 1.0.0-7
-        - 1.0.0-8
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
         name: spark-kubernetes-operator-1.1
         purl: pkg:deb/dhi/spark-kubernetes-operator-1.1
       versions:
@@ -6645,7 +6623,7 @@ details: |-
 
     The tdelete implementation keeps an explicit stack of parent nodes for rebalancing, which is grown as needed while descending the tree.  Two rebalancing branches push an additional entry without checking the capacity, and write past the array when the stack is exactly full. Triggering this requires a node at a depth of exactly 40 (or 40 plus a multiple of 20), which implies a tree with at least a million nodes, so an attacker must drive a large number of insertions and deletions through an application that uses tsearch and tdelete.  The written value is a pointer into a tree node and is not directly attacker controlled.  No affected application in common distributions has been identified.
 id: DHI-yo2p-4a3a-unfu-ruit
-modified: "2026-12-22T19:41:07Z"
+modified: "2026-12-23T22:06:00Z"
 published: "2026-11-21T12:37:25Z"
 references:
     - type: ADVISORY

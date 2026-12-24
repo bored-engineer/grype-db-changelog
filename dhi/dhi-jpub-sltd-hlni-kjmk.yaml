@@ -7,18 +7,22 @@ affected:
         name: libsoup3
         purl: pkg:deb/dhi/libsoup3
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-30"
+                      kind: advisory
+                      version: 3.6.5-3+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 3.6.5-3+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 3.6.5-3+deb13u0+dhi1
         - 3.6.5-3+deb13u0+dhi2
-        - 3.6.5-3+deb13u0+dhi3
-        - 3.6.5-3+dhi0
-        - 3.6.5-3+dhi1
 details: A flaw was found in libsoup. A remote attacker, by controlling the method parameter of the `soup_message_new()` function, could inject arbitrary headers and additional request data. This vulnerability, known as CRLF (Carriage Return Line Feed) injection, occurs because the method value is not properly escaped during request line construction, potentially leading to HTTP request injection.
 id: DHI-jpub-sltd-hlni-kjmk
-modified: "2026-12-22T16:13:04Z"
+modified: "2026-12-23T07:31:35Z"
 published: "2026-11-30T23:14:30Z"
 references:
     - type: ADVISORY

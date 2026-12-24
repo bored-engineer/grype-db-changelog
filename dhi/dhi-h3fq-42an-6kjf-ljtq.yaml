@@ -7,8 +7,15 @@ affected:
         name: gst-plugins-bad1.0
         purl: pkg:deb/dhi/gst-plugins-bad1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-3+deb13u3+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-12"
+                      kind: advisory
+                      version: 1.26.2-3+deb13u3+dhi7
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-3+deb13u3+dhi7
           type: ECOSYSTEM
       versions:
         - 1.26.2-3+deb13u3+dhi0
@@ -18,11 +25,9 @@ affected:
         - 1.26.2-3+deb13u3+dhi4
         - 1.26.2-3+deb13u3+dhi5
         - 1.26.2-3+deb13u3+dhi6
-        - 1.26.2-3+deb13u3+dhi7
-        - 1.26.2-3+deb13u4+dhi0
 details: A use-after-free flaw was found in GStreamer's MPEG Transport Stream (MPEG-TS) parser (the tsparse element in the gst-plugins-bad mpegtsdemux plugin). When a crafted MPEG-TS stream is processed by an application that has configured tsparse to filter a specific program onto its own output pad, an internal transport-stream section object can be freed and then read again while the parser decides whether to forward it. Successful exploitation could cause the application to crash (denial of service). No information disclosure or code execution has been demonstrated.
 id: DHI-h3fq-42an-6kjf-ljtq
-modified: "2026-12-17T22:20:53Z"
+modified: "2026-12-23T01:42:51Z"
 published: "2026-12-12T11:45:06Z"
 references:
     - type: ADVISORY

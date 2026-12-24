@@ -7,8 +7,15 @@ affected:
         name: qemu
         purl: pkg:deb/dhi/qemu
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-15"
+                      kind: advisory
+                      version: 1:10.0.13+ds-0+deb13u1+dhi8
+          events:
             - introduced: "0"
+            - fixed: 1:10.0.13+ds-0+deb13u1+dhi8
           type: ECOSYSTEM
       versions:
         - 1:10.0.11+ds-0+deb13u1+dhi0
@@ -21,14 +28,13 @@ affected:
         - 1:10.0.13+ds-0+deb13u1+dhi5
         - 1:10.0.13+ds-0+deb13u1+dhi6
         - 1:10.0.13+ds-0+deb13u1+dhi7
-        - 1:10.0.13+ds-0+deb13u1+dhi8
         - 1:10.0.8+ds-0+deb13u1+dhi0
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
 details: A flaw was found in QEMU's KVM coalesced-MMIO ring buffer consumer. The kvm_flush_coalesced_mmio_buffer() function does not validate the len field of ring entries against the 8-byte data array size. If the ring page is corrupted, this allows an out-of-bounds read of QEMU host process memory.
 id: DHI-nkxm-x3ux-2y7g-pucf
-modified: "2026-12-22T19:56:48Z"
+modified: "2026-12-23T07:47:54Z"
 published: "2026-12-15T23:56:35Z"
 references:
     - type: ADVISORY

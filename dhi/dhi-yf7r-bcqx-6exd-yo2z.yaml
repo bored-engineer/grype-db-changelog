@@ -7,20 +7,22 @@ affected:
         name: alsa-lib
         purl: pkg:deb/dhi/alsa-lib
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-30"
+                      kind: advisory
+                      version: 1.2.14-1+deb13u1+dhi1
+          events:
             - introduced: "0"
+            - fixed: 1.2.14-1+deb13u1+dhi1
           type: ECOSYSTEM
       versions:
         - 1.2.14-1+deb13u1+dhi0
-        - 1.2.14-1+deb13u1+dhi1
-        - 1.2.14-1+dhi0
-        - 1.2.14-1+dhi1
-        - 1.2.14-1+dhi2
-        - 1.2.14-1+dhi3
         - 1.2.14-1dhi0
 details: alsa-lib through 1.2.16.1 contains a stack buffer overflow in the __snd_ctl_ascii_elem_id_parse() function that writes one byte past a 64-byte buffer when parsing a name= field with 64 or more characters. Attackers can supply a long control-element identifier string through saved state files or command-line arguments to overwrite adjacent stack memory and crash the calling process.
 id: DHI-yf7r-bcqx-6exd-yo2z
-modified: "2026-12-22T14:57:39Z"
+modified: "2026-12-23T06:54:42Z"
 published: "2026-11-30T23:15:27Z"
 references:
     - type: ADVISORY

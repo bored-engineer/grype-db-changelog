@@ -7,50 +7,19 @@ affected:
         name: druid-36
         purl: pkg:deb/dhi/druid-36
       ranges:
-        - events:
-            - introduced: 36.0.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 36.0.0-4
+          events:
+            - introduced: "0"
+            - fixed: 36.0.0-4
           type: ECOSYSTEM
       versions:
         - 36.0.0-0
         - 36.0.0-1
-        - 36.0.0-10
-        - 36.0.0-11
-        - 36.0.0-12
-        - 36.0.0-13
-        - 36.0.0-14
-        - 36.0.0-15
-        - 36.0.0-16
-        - 36.0.0-17
-        - 36.0.0-18
-        - 36.0.0-19
-        - 36.0.0-20
-        - 36.0.0-21
-        - 36.0.0-22
-        - 36.0.0-23
-        - 36.0.0-24
-        - 36.0.0-25
-        - 36.0.0-26
-        - 36.0.0-27
-        - 36.0.0-28
-        - 36.0.0-29
-        - 36.0.0-30
-        - 36.0.0-31
-        - 36.0.0-32
-        - 36.0.0-33
-        - 36.0.0-35
-        - 36.0.0-36
-        - 36.0.0-37
-        - 36.0.0-38
-        - 36.0.0-39
-        - 36.0.0-4
-        - 36.0.0-40
-        - 36.0.0-41
-        - 36.0.0-42
-        - 36.0.0-5
-        - 36.0.0-6
-        - 36.0.0-7
-        - 36.0.0-8
-        - 36.0.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -58,52 +27,21 @@ affected:
         name: druid-36-fips
         purl: pkg:deb/dhi/druid-36-fips
       ranges:
-        - events:
-            - introduced: 36.0.0-1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 36.0.0-4
+          events:
+            - introduced: "0"
+            - fixed: 36.0.0-4
           type: ECOSYSTEM
       versions:
         - 36.0.0-1
-        - 36.0.0-10
-        - 36.0.0-11
-        - 36.0.0-12
-        - 36.0.0-13
-        - 36.0.0-14
-        - 36.0.0-15
-        - 36.0.0-16
-        - 36.0.0-17
-        - 36.0.0-18
-        - 36.0.0-19
-        - 36.0.0-20
-        - 36.0.0-21
-        - 36.0.0-22
-        - 36.0.0-23
-        - 36.0.0-24
-        - 36.0.0-25
-        - 36.0.0-26
-        - 36.0.0-27
-        - 36.0.0-28
-        - 36.0.0-29
-        - 36.0.0-30
-        - 36.0.0-31
-        - 36.0.0-32
-        - 36.0.0-33
-        - 36.0.0-35
-        - 36.0.0-36
-        - 36.0.0-37
-        - 36.0.0-38
-        - 36.0.0-39
-        - 36.0.0-4
-        - 36.0.0-40
-        - 36.0.0-41
-        - 36.0.0-42
-        - 36.0.0-5
-        - 36.0.0-6
-        - 36.0.0-7
-        - 36.0.0-8
-        - 36.0.0-9
 details: "The Vert.x Web static handler component cache can be manipulated to deny the access to static files served by the handler using specifically crafted request URI.\n\n\nThe issue comes from an improper implementation of the C. rule of section 5.2.4 of RFC3986 and is fixed in Vert.x Core component (used by Vert.x Web):  https://github.com/eclipse-vertx/vert.x/pull/5895 \n\n\n\nSteps to reproduce\nGiven a file served by the static handler, craft an URI that introduces a string like bar%2F..%2F after the last / char to deny the access to the URI with an HTTP 404 response. For example https://example.com/foo/index.html can be denied with https://example.com/foo/bar%2F..%2Findex.html\n\nMitgation\nDisabling Static Handler cache fixes the issue.\n\n\n\nStaticHandler staticHandler = StaticHandler.create().setCachingEnabled(false);"
 id: DHI-udkj-aftz-eior-ti45
-modified: "2026-12-15T05:03:27Z"
+modified: "2026-12-23T11:28:38Z"
 published: "2026-11-13T20:43:13Z"
 references:
     - type: ADVISORY

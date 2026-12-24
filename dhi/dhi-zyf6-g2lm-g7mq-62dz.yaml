@@ -7,19 +7,21 @@ affected:
         name: gst-plugins-good1.0
         purl: pkg:deb/dhi/gst-plugins-good1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-1+deb13u2+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-13"
+                      kind: advisory
+                      version: 1.26.2-1+deb13u2+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-1+deb13u2+dhi1
           type: ECOSYSTEM
       versions:
         - 1.26.2-1+deb13u2+dhi0
-        - 1.26.2-1+deb13u2+dhi1
-        - 1.26.2-1+deb13u2+dhi2
-        - 1.26.2-1+deb13u2+dhi3
-        - 1.26.2-1+deb13u2+dhi4
-        - 1.26.2-1+deb13u2+dhi5
 details: A flaw was found in GStreamer's gst-plugins-good isomp4 plugin. When processing a specially crafted MP4 or MOV file containing CEA-608 closed-caption data, an integer overflow in 32-bit unsigned arithmetic can bypass a bounds check in the caption parser. This leads to an out-of-bounds heap read of up to 244 bytes, which is then included in the downstream caption output. An attacker could exploit this by tricking a user into opening a malicious media file, potentially resulting in disclosure of adjacent heap memory or application crash.
 id: DHI-zyf6-g2lm-g7mq-62dz
-modified: "2026-12-13T13:55:21Z"
+modified: "2026-12-23T17:07:45Z"
 published: "2026-12-13T13:55:21Z"
 references:
     - type: ADVISORY

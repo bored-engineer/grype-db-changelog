@@ -7,8 +7,15 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-21"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi3
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi3
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
@@ -16,10 +23,9 @@ affected:
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi2
-        - 7:7.1.6-0+deb13u1+dhi3
 details: FFmpeg 5.1 through 9.1 contains a heap buffer overflow vulnerability in audio_frame() in libavfilter/src_avsynctest.c that allocates the audio for one video frame with a 64-bit sample count narrowed to int, while the write loop runs to the full count. Attackers who can set a very low framerate option on the avsynctest source, for example in a filtergraph built from untrusted text, can make the filter write far past the allocated audio buffer, corrupting heap memory and crashing the process.
 id: DHI-lezu-xbne-7osw-ac43
-modified: "2026-12-22T14:06:59Z"
+modified: "2026-12-23T06:11:52Z"
 published: "2026-12-21T13:56:23Z"
 references:
     - type: ADVISORY

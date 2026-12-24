@@ -1,7 +1,22 @@
 # schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: libyang
+        purl: pkg:deb/dhi/libyang
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 3.12.2-1+deb13u0+dhi0
+        - 3.12.2-1+deb13u0+dhi1
+        - 3.12.2-1+dhi0
 details: libyang before 5.4.3 contains a heap use-after-free write vulnerability in lyd_parser_set_data_flags that incorrectly updates metadata list pointers when freeing non-head default metadata entries. Attackers can trigger this vulnerability by submitting crafted YANG XML documents with specific metadata attributes to applications parsing untrusted XML data, causing process crashes or potential code execution.
 id: DHI-vvwc-5uzc-fnrk-fgrx
-modified: "2026-12-01T02:26:34Z"
+modified: "2026-12-23T03:46:45Z"
 published: "2026-12-01T02:25:02Z"
 references:
     - type: ADVISORY
@@ -25,4 +40,3 @@ severity:
 summary: libyang before 5.4.3 contains a heap use-after-free write vulnerability in lyd_parser_set_data_flags that incorrectly…
 upstream:
     - CVE-2026-41401
-withdrawn: "2026-12-01T02:26:34Z"

@@ -7,8 +7,15 @@ affected:
         name: ffmpeg
         purl: pkg:deb/dhi/ffmpeg
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-21"
+                      kind: advisory
+                      version: 7:7.1.6-0+deb13u1+dhi3
+          events:
             - introduced: "0"
+            - fixed: 7:7.1.6-0+deb13u1+dhi3
           type: ECOSYSTEM
       versions:
         - 7:7.1.5-0+deb13u1+dhi0
@@ -16,10 +23,9 @@ affected:
         - 7:7.1.6-0+deb13u1+dhi0
         - 7:7.1.6-0+deb13u1+dhi1
         - 7:7.1.6-0+deb13u1+dhi2
-        - 7:7.1.6-0+deb13u1+dhi3
 details: FFmpeg 4.2 through 9.1 contains a use-after-free vulnerability in libavfilter/vf_nlmeans_opencl.c, where the CL_RELEASE_*() macros in libavfilter/opencl.h release OpenCL objects without clearing their handles, so after nlmeans_opencl_init() fails, filter_frame() calls clFinish() on the released command queue and uninit() releases the objects again. In builds with OpenCL support, attackers who supply video large enough to make a buffer allocation fail during initialization can trigger the use-after-free and double release inside the OpenCL driver, crashing the process.
 id: DHI-qkl4-jqtn-dbhi-ldql
-modified: "2026-12-22T14:06:59Z"
+modified: "2026-12-23T06:12:14Z"
 published: "2026-12-21T13:56:23Z"
 references:
     - type: ADVISORY

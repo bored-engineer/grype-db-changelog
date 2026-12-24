@@ -6,6 +6,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: azure-cli
         purl: pkg:apk/dhi/azure-cli
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.90.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.90.0-r1
+          type: ECOSYSTEM
       versions:
         - 2.88.0-r0
         - 2.89.1-r0
@@ -366,6 +377,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: azure-cli
         purl: pkg:apk/dhi/azure-cli
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.90.0-r1
+          events:
+            - introduced: "0"
+            - fixed: 2.90.0-r1
+          type: ECOSYSTEM
       versions:
         - 2.88.0-r0
         - 2.89.1-r0
@@ -768,6 +790,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: azure-cli
         purl: pkg:deb/dhi/azure-cli
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 2.90.0-3
+          events:
+            - introduced: "0"
+            - fixed: 2.90.0-3
+          type: ECOSYSTEM
       versions:
         - 2.88.0-0
         - 2.89.1-0
@@ -1459,7 +1492,7 @@ affected:
         - 0.15.4-9
 details: PyJWT is a Python implementation of JSON Web Token standards. From 2.0.0a1 until 2.15.0, PyJWT PyJWKClient.get_signing_key_from_jwt is affected because payload parser catches ValueError but not RecursionError. This occurs when an attacker-controlled recursively nested payload reaches json.loads. As a result, documented PyJWT exception handling does not contain the failure. Consequently, an unauthenticated request can raise an exception that may produce an HTTP 500 response. The advisory-defined affected implementation also includes jwt/api_jwt.py, verify_signature=False. This issue is fixed in version 2.15.0.
 id: DHI-r3bo-744s-qj5i-sutc
-modified: "2026-12-22T00:14:17Z"
+modified: "2026-12-23T13:11:23Z"
 published: "2026-11-20T16:49:49Z"
 references:
     - type: ADVISORY

@@ -1,25 +1,7 @@
 # schema: vulnerability/osv/schema-1.8.0.json
-affected:
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: ffmpeg
-        purl: pkg:deb/dhi/ffmpeg
-      ranges:
-        - events:
-            - introduced: 7:7.1.5-0+deb13u1+dhi0
-          type: ECOSYSTEM
-      versions:
-        - 7:7.1.5-0+deb13u1+dhi0
-        - 7:7.1.5-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi0
-        - 7:7.1.6-0+deb13u1+dhi1
-        - 7:7.1.6-0+deb13u1+dhi2
-        - 7:7.1.6-0+deb13u1+dhi3
 details: FFmpeg 6.0 through 9.1 contains an out-of-bounds write vulnerability in conv_cuda_convert() in libavfilter/vf_colorspace_cuda.c that launches the range conversion kernel with the input linesize as the pitch of both the source and the destination rows. In builds with CUDA support, attackers who supply video whose CUDA frames have a larger pitch than the filter's output frames to a colorspace_cuda filter that converts the color range can make the kernel write past the output allocation in GPU memory, corrupting other GPU allocations or faulting the CUDA context and crashing the process.
 id: DHI-im32-cklt-7zrp-agf5
-modified: "2026-12-22T14:06:04Z"
+modified: "2026-12-23T00:30:16Z"
 published: "2026-12-21T13:56:23Z"
 references:
     - type: ADVISORY
@@ -39,3 +21,4 @@ severity:
 summary: FFmpeg 6.0 through 9.1 contains an out-of-bounds write vulnerability in conv_cuda_convert() in…
 upstream:
     - CVE-2026-156400
+withdrawn: "2026-12-23T00:30:16Z"

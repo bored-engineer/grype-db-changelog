@@ -7,19 +7,21 @@ affected:
         name: gst-plugins-good1.0
         purl: pkg:deb/dhi/gst-plugins-good1.0
       ranges:
-        - events:
-            - introduced: 1.26.2-1+deb13u2+dhi0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-23"
+                      kind: advisory
+                      version: 1.26.2-1+deb13u2+dhi1
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2-1+deb13u2+dhi1
           type: ECOSYSTEM
       versions:
         - 1.26.2-1+deb13u2+dhi0
-        - 1.26.2-1+deb13u2+dhi1
-        - 1.26.2-1+deb13u2+dhi2
-        - 1.26.2-1+deb13u2+dhi3
-        - 1.26.2-1+deb13u2+dhi4
-        - 1.26.2-1+deb13u2+dhi5
 details: A flaw was found in GStreamer gst-plugins-good (avidemux). In the Nikon metadata tag parser, a pointer can be dereferenced without verifying that data remains in the buffer, causing out-of-bounds reads. Because avidemux is auto-plugged by playbin, decodebin, and gst-discoverer, opening or previewing a crafted AVI is sufficient to trigger the issue. Fixed upstream in gst-plugins-good 1.28.6 (GStreamer-SA-2026-0072).
 id: DHI-tujg-2g2q-exkn-473p
-modified: "2026-12-04T21:49:41Z"
+modified: "2026-12-23T23:54:24Z"
 published: "2026-11-23T22:07:32Z"
 references:
     - type: ADVISORY

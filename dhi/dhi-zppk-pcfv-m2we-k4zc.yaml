@@ -20,12 +20,18 @@ affected:
         name: libnet-ssleay-perl
         purl: pkg:deb/dhi/libnet-ssleay-perl
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-19"
+                      kind: advisory
+                      version: 1.94-3+deb13u0+dhi1
+          events:
             - introduced: "0"
+            - fixed: 1.94-3+deb13u0+dhi1
           type: ECOSYSTEM
       versions:
         - 1.94-3+deb13u0+dhi0
-        - 1.94-3+deb13u0+dhi1
 details: |-
     Net::SSLeay::Handle versions before 2.00 for Perl allow CRLF injection into the proxy CONNECT request via the host name in make_socket.
 
@@ -33,7 +39,7 @@ details: |-
 
     An attacker who controls the host name can make the proxy connect to arbitrary hosts and ports and send arbitrary data to them.
 id: DHI-zppk-pcfv-m2we-k4zc
-modified: "2026-12-22T18:49:34Z"
+modified: "2026-12-23T06:41:42Z"
 published: "2026-12-19T09:25:46Z"
 references:
     - type: ADVISORY
