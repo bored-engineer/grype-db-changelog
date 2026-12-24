@@ -1,0 +1,32 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    Description: LibVNCServer through 0.9.15 contains a heap-based buffer overflow in the Tight encoder that allows connected VNC clients to read and write past buffer bounds via an inconsistent pixel format. Attackers can send SetPixelFormat with 8 or 16 bits per pixel and depth 24, select Tight or TightPNG encoding, and request framebuffer updates to leak heap memory, crash the server, or execute code. (CVE-2026-157866)
+    FixedIn:
+        - Available:
+            Date: "2026-12-23"
+            Kind: advisory
+          Name: libvncserver
+          NamespaceName: amzn:2
+          Version: 0.9.9-14.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-23"
+            Kind: advisory
+          Name: libvncserver-debuginfo
+          NamespaceName: amzn:2
+          Version: 0.9.9-14.amzn2.0.5
+          VersionFormat: rpm
+        - Available:
+            Date: "2026-12-23"
+            Kind: advisory
+          Name: libvncserver-devel
+          NamespaceName: amzn:2
+          Version: 0.9.9-14.amzn2.0.5
+          VersionFormat: rpm
+    Link: https://alas.aws.amazon.com/AL2/ALAS2-2026-4253.html
+    Metadata:
+        CVE:
+            - Name: CVE-2026-157866
+    Name: ALAS2-2026-4253
+    NamespaceName: amzn:2
+    Severity: Critical
