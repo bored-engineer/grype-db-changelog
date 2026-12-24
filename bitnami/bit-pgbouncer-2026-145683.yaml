@@ -1,0 +1,37 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: pgbouncer
+        purl: pkg:bitnami/pgbouncer
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 1.26.2
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-145683
+database_specific:
+    cpes:
+        - cpe:2.3:a:pgbouncer:pgbouncer:*:*:*:*:*:*:*:*
+    severity: Critical
+details: In transaction and statement pooling mode, PgBouncer before 1.26.2 can release a server connection back to the pool while its client is still forwarding a packet to it. The rest of that packet is then sent to whichever server connection next reuses the same slot, including one in another pool authenticated as a different user. An authenticated client can use this to execute SQL as another user, in another database.
+id: BIT-pgbouncer-2026-145683
+modified: "2026-12-23T13:45:39.890Z"
+published: "2026-12-23T13:25:32.605Z"
+references:
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-145683
+    - type: WEB
+      url: https://www.pgbouncer.org/changelog.html#pgbouncer-126x
+schema_version: 1.6.2
+summary: PgBouncer releases server connection mid-packet, allowing SQL execution as another user

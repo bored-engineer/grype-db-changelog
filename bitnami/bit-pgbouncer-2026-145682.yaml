@@ -1,0 +1,37 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: pgbouncer
+        purl: pkg:bitnami/pgbouncer
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 1.26.2
+          events:
+            - introduced: "0"
+            - fixed: 1.26.2
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-145682
+database_specific:
+    cpes:
+        - cpe:2.3:a:pgbouncer:pgbouncer:*:*:*:*:*:*:*:*
+    severity: High
+details: When auth_query is used, PgBouncer before 1.26.2 resumes a client's login before unlinking it from the auth_user server connection that ran the query. A client that has already sent the rest of its login can finish logging in while still holding that connection, and its queries then run with the privileges of auth_user. This affects plain, trust, cert, and peer authentication.
+id: BIT-pgbouncer-2026-145682
+modified: "2026-12-23T13:45:39.890Z"
+published: "2026-12-23T13:25:31.685Z"
+references:
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-145682
+    - type: WEB
+      url: https://www.pgbouncer.org/changelog.html#pgbouncer-126x
+schema_version: 1.6.2
+summary: PgBouncer client queries can run as auth_user

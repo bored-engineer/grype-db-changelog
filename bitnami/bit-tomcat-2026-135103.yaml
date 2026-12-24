@@ -1,0 +1,70 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: tomcat
+        purl: pkg:bitnami/tomcat
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 10.1.63
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 11.0.30
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 9.0.125
+          events:
+            - introduced: 9.0.20
+            - fixed: 9.0.125
+            - introduced: 10.1.0
+            - fixed: 10.1.63
+            - introduced: 11.0.0
+            - fixed: 11.0.30
+          type: SEMVER
+      severity:
+        - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+          type: CVSS_V3
+aliases:
+    - CVE-2026-135103
+database_specific:
+    cpes:
+        - cpe:2.3:a:apache:tomcat:*:*:*:*:*:maven:*:*
+    severity: High
+details: |-
+    Uncontrolled Resource Consumption vulnerability in Apache Tomcat during parsing of h2c connection preface can lead to a DoS.
+
+
+
+    This issue affects Apache Tomcat: from 11.0.0 through 11.0.29, from 10.1.0 through 10.1.62, from 9.0.20 through 9.0.124.
+
+
+
+    Users are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125, which fix the issue.
+id: BIT-tomcat-2026-135103
+modified: "2026-12-23T13:45:39.890Z"
+published: "2026-12-23T13:30:07.601Z"
+references:
+    - type: WEB
+      url: http://www.openwall.com/lists/oss-security/2026/12/15/32
+    - type: WEB
+      url: https://github.com/apache/tomcat/commit/1969a244fc9991a5a82536cf76d4258773cac045
+    - type: WEB
+      url: https://github.com/apache/tomcat/commit/95cf339ffaf192a74afb397baf4bd5a4e938c7bc
+    - type: WEB
+      url: https://github.com/apache/tomcat/commit/ad7a5f829ea8d067a85e5160df844b66b410bd83
+    - type: WEB
+      url: https://lists.apache.org/thread.html/m3zfvg73h3s9sofy50mgzrm7kk0jtyld
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-135103
+    - type: WEB
+      url: https://tomcat.apache.org/security-10.html#Fixed_in_Apache_Tomcat_10.1.63
+    - type: WEB
+      url: https://tomcat.apache.org/security-11.html#Fixed_in_Apache_Tomcat_11.0.30
+    - type: WEB
+      url: https://tomcat.apache.org/security-9.html#Fixed_in_Apache_Tomcat_9.0.125
+schema_version: 1.6.2
+summary: 'Apache Tomcat: No timeout while waiting for h2c connection preface leads to DoS'
