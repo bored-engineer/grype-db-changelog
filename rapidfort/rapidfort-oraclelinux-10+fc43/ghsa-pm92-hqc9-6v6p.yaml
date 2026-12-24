@@ -1,0 +1,23 @@
+# schema: vulnerability/os/schema-1.1.0.json
+Vulnerability:
+    CVSS: []
+    Description: '### Summary GitHub CLI''s `gh extension upgrade` trusted a `manifest.yml` file committed to a script extension''s repository to decide which repository to download from and which extension directory to write into. The author of a script extension could use it to make an upgrade of their extension replace the executable of a different installed extension with a release binary of their choosing. The replacement runs the next time the user runs that other extension. ### Details `gh` installs a script extension by cloning its repository. It treats any installed extension whose directory contains a `manifest.yml` file as a precompiled binary extension, and it reads the repository owner, name and host from that file. For a script extension, that directory is the clone, so the extension''s author controls the file''s contents. When the user upgraded such an extension with `gh extension upgrade`, by name or with `--all`, `gh` fetched the latest release of the repository named in the manifest. It then wrote the downloaded binary and an updated manifest into the install directory for that repository''s extension name, not the directory of the extension being upgraded. The checks `gh extension install` makes against conflicting extension names didn''t run on upgrade. If another extension with that name was installed, its executable and manifest were overwritten. If none was, a new extension appeared that the user never installed. The upgrade output named only the extension being upgraded. Removing the attacker''s extension with `gh extension remove` didn''t undo the replacement. Installing a script extension didn''t trigger the behavior, and neither did running it. `gh extension upgrade` now upgrades an extension only within its own install directory and from its own repository, and no longer treats a manifest committed to a script extension''s repository as describing a binary extension. ### Impact Users who install a script extension from an attacker and later upgrade it are affected. The attacker only needs to publish the extension and a repository with release binaries. They can replace, or add, an extension under a name the user trusts, so the user runs the attacker''s code under that name. The replacement stays after the user removes the attacker''s extension. ### Remediation and Mitigation 1. Upgrade `gh` to the patched release. 2. If you''ve upgraded extensions from publishers you don''t trust, reinstall your other extensions with `gh extension remove` and `gh extension install`. 3. Be cautious installing extensions from publishers you don''t trust.'
+    FixedIn:
+        - Available:
+            Date: "2026-12-24"
+            Kind: first-observed
+          Name: gh
+          NamespaceName: rapidfort-oraclelinux:10+fc43
+          VendorAdvisory:
+            AdvisorySummary:
+                - ID: gh
+                  Link: https://github.com/rapidfort/security-advisories/blob/main/OS/oracle/gh_advisory.json
+            NoAdvisory: false
+          Version: 2.87.3-2.fc43
+          VersionFormat: rpm
+          VulnerableRange: '>= 2.79.0-1.fc43, < 2.87.3-2.fc43'
+    Link: https://github.com/advisories/GHSA-pm92-hqc9-6v6p
+    Metadata: {}
+    Name: GHSA-pm92-hqc9-6v6p
+    NamespaceName: rapidfort-oraclelinux:10+fc43
+    Severity: Unknown
