@@ -1,0 +1,47 @@
+# schema: vulnerability/os/schema-1.1.1.json
+Vulnerability:
+    CVSS: []
+    Description: |-
+        [0.15.0-5]
+        - CVE-2026-128242 trustee: actix-http and actix-web: Denial of Service via
+          unbounded payload decompression
+
+        [0.15.0-4]
+        - Resolve CVE-2026-124851 in the vendored libzstd
+        - Backport the libzstd 1.6.0 fix (meta/zstd#5023) to the C sources vendored
+          in zstd-sys 2.0.15 (libzstd 1.5.7): zero the wildcopy padding after
+          decoder-owned literals and clip the external history to the frame window
+          in ZSTD_checkContinuity, so malformed offsets can no longer expose
+          uninitialized bytes or literals from earlier decompressions on a reused
+          streaming context
+
+        [0.15.0-3]
+        - Resolve CVE-2026-134341 in vendored brotli-decompressor
+        - Backport the actix-http large-window Brotli DoS fix (GHSA-7p9w-p5qm-5gc5,
+          RUSTSEC-2026-0455) to the vendored brotli-decompressor 5.0.0: reject
+          large-window Brotli streams in DecompressorWriter so a crafted ~28-byte
+          request body can no longer force a ~1 GiB ring buffer allocation per
+          unauthenticated request
+    FixedIn:
+        - Available:
+            Date: "2026-12-22"
+            Kind: advisory
+          Module: null
+          Name: trustee-kbs
+          NamespaceName: ol:10
+          Version: 0:0.15.0-4.el10_3.5
+          VersionFormat: rpm
+    Link: https://linux.oracle.com/errata/ELSA-2026-120435.html
+    Metadata:
+        CVE:
+            - Link: https://linux.oracle.com/cve/CVE-2026-124851.html
+              Name: CVE-2026-124851
+            - Link: https://linux.oracle.com/cve/CVE-2026-128242.html
+              Name: CVE-2026-128242
+            - Link: https://linux.oracle.com/cve/CVE-2026-134341.html
+              Name: CVE-2026-134341
+        Issued: "2026-12-22"
+        RefId: ELSA-2026-120435
+    Name: ELSA-2026-120435
+    NamespaceName: ol:10
+    Severity: High
