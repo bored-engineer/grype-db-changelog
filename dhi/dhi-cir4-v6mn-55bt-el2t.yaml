@@ -338,7 +338,7 @@ affected:
         - 26.9.0-1
 details: 'An incomplete fix for CVE-2026-123867 in Node.js TLS lets a client authorized for the default hostname complete mutual TLS to a protected hostname that is configured to trust no client CA. The documentation states that a supplied ca option replaces the default CA list, so server.addContext(host, { ca: [] }) on an SNI context without a server certificate is meant to trust no client certificate at all. Because the list is empty, no CA certificate is added and the context is never marked as having its own trust store, so the handshake keeps the default context''s client CA. A remote client holding a certificate signed by the default CA can select the protected hostname through SNI, is reported as authorized even with requestCert and rejectUnauthorized enabled, and can reach data meant for that host. Exploitation requires a server configured with an empty ca list on a certificate-less SNI context. This vulnerability affects Node.js 26.x, 24.x, and 22.x.'
 id: DHI-cir4-v6mn-55bt-el2t
-modified: "2026-12-23T03:07:55Z"
+modified: "2026-12-24T01:15:21Z"
 published: "2026-12-10T18:13:18Z"
 references:
     - type: ADVISORY
@@ -358,9 +358,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-117811.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-117812.html
+    - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-117813.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-117811.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-117812.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-117813.html
     - type: ADVISORY

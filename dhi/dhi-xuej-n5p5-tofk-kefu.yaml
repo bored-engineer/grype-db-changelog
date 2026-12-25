@@ -7,16 +7,16 @@ affected:
         name: cpio
         purl: pkg:deb/dhi/cpio
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-07"
+                      kind: advisory
+                      version: 2.15+dfsg-2+deb13u0+dhi1
+          events:
             - introduced: "0"
+            - fixed: 2.15+dfsg-2+deb13u0+dhi1
           type: ECOSYSTEM
-      versions:
-        - 2.15+dfsg-2+deb13u0+dhi1
-        - 2.15+dfsg-2+deb13u0+dhi2
-        - 2.15+dfsg-2+deb13u0+dhi3
-        - 2.15+dfsg-2+deb13u0+dhi4
-        - 2.15+dfsg-2+dhi0
-        - 2.15+dfsg-2+dhi1
 details: |-
     GNU cpio is vulnerable to improper encoding or escaping of output in its archive member listing functionality. When listing archive members via cpio -it, member names are printed directly to output without quoting or escaping. An attacker can craft a cpio archive containing member names with embedded newline characters or ANSI escape sequences, causing forged listing entries or terminal control sequence injection when the listing is displayed.
 
@@ -25,7 +25,7 @@ details: |-
 
     This issue has been fixed in commit 2ff9600c9ef32e88759843cdbde74c8db5ae9b30
 id: DHI-xuej-n5p5-tofk-kefu
-modified: "2026-12-23T21:04:33Z"
+modified: "2026-12-24T04:18:00Z"
 published: "2026-12-07T19:33:08Z"
 references:
     - type: ADVISORY

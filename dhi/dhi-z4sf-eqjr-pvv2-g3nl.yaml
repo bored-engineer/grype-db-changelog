@@ -338,7 +338,7 @@ affected:
         - 26.9.0-1
 details: An authorization bypass in Node.js HTTPS and HTTP/2 servers lets a client that the application refuses during the TLS handshake still have its requests processed. The server's own 'secureConnection' listener attaches the HTTP parser or the HTTP/2 session to the TLS socket before listeners added by the application run, and socket.destroy() only closes the native handle later, so requests that arrive in the same read as the end of the handshake are still parsed and delivered to the 'request' or 'stream' handler, request bodies included. An application that rejects unauthorized clients by calling socket.destroy() in a 'secureConnection' listener, for example when rejectUnauthorized is false or to refuse a client certificate by name, therefore runs request handlers for clients it intended to block. The same missing check lets a request pipelined in the same read run after a request handler destroys the socket. This vulnerability affects Node.js 26.x, 24.x, and 22.x.
 id: DHI-z4sf-eqjr-pvv2-g3nl
-modified: "2026-12-23T03:10:14Z"
+modified: "2026-12-24T01:15:52Z"
 published: "2026-12-10T18:13:18Z"
 references:
     - type: ADVISORY
@@ -358,9 +358,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-117811.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-117812.html
+    - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-117813.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-117811.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-117812.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-117813.html
     - type: ADVISORY

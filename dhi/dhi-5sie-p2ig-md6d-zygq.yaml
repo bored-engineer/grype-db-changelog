@@ -476,6 +476,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: directus-12
         purl: pkg:apk/dhi/directus-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 12.7.0-r5
+          events:
+            - introduced: "0"
+            - fixed: 12.7.0-r5
+          type: ECOSYSTEM
       versions:
         - 12.4.1-r0
         - 12.4.1-r1
@@ -591,6 +602,8 @@ affected:
         - 4.4.5-r9
         - 4.5.0-r0
         - 4.5.0-r1
+        - 4.5.0-r2
+        - 4.5.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -614,6 +627,8 @@ affected:
         - 4.4.5-r9
         - 4.5.0-r0
         - 4.5.0-r1
+        - 4.5.0-r2
+        - 4.5.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -863,6 +878,7 @@ affected:
         - 1.47.0-r6
         - 1.47.0-r7
         - 1.47.0-r8
+        - 1.47.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -1696,6 +1712,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: directus-12
         purl: pkg:apk/dhi/directus-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 12.7.0-r5
+          events:
+            - introduced: "0"
+            - fixed: 12.7.0-r5
+          type: ECOSYSTEM
       versions:
         - 12.4.1-r0
         - 12.4.1-r1
@@ -1811,6 +1838,8 @@ affected:
         - 4.4.5-r9
         - 4.5.0-r0
         - 4.5.0-r1
+        - 4.5.0-r2
+        - 4.5.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -1834,6 +1863,8 @@ affected:
         - 4.4.5-r9
         - 4.5.0-r0
         - 4.5.0-r1
+        - 4.5.0-r2
+        - 4.5.0-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -2083,6 +2114,7 @@ affected:
         - 1.47.0-r6
         - 1.47.0-r7
         - 1.47.0-r8
+        - 1.47.0-r9
     - database_specific:
         owner_kind: HSP
       package:
@@ -3017,6 +3049,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: directus-12
         purl: pkg:deb/dhi/directus-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 12.7.0-6
+          events:
+            - introduced: "0"
+            - fixed: 12.7.0-6
+          type: ECOSYSTEM
       versions:
         - 12.4.1-0
         - 12.4.1-1
@@ -3129,6 +3172,7 @@ affected:
         - 1.7.23-1
         - 1.7.23-10
         - 1.7.23-11
+        - 1.7.23-12
         - 1.7.23-2
         - 1.7.23-3
         - 1.7.23-4
@@ -3225,6 +3269,8 @@ affected:
         - 4.4.5-8
         - 4.5.0-0
         - 4.5.0-1
+        - 4.5.0-2
+        - 4.5.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -3247,6 +3293,8 @@ affected:
         - 4.4.5-8
         - 4.5.0-0
         - 4.5.0-1
+        - 4.5.0-2
+        - 4.5.0-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -3660,6 +3708,7 @@ affected:
         - 1.47.0-6
         - 1.47.0-7
         - 1.47.0-8
+        - 1.47.0-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -3722,6 +3771,7 @@ affected:
         - 11.21.3-5
         - 11.21.3-6
         - 11.21.3-7
+        - 11.21.3-8
         - 12.0.2-0
         - 12.1.0-0
     - database_specific:
@@ -3750,12 +3800,24 @@ affected:
         - 12.2.3-5
         - 12.2.3-6
         - 12.2.3-7
+        - 12.2.3-8
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: opensearch-dashboards
         purl: pkg:deb/dhi/opensearch-dashboards
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 3.10.0-10
+          events:
+            - introduced: "0"
+            - fixed: 3.10.0-10
+          type: ECOSYSTEM
       versions:
         - 3.10.0-0
         - 3.10.0-1
@@ -3767,6 +3829,10 @@ affected:
         - 3.10.0-7
         - 3.10.0-8
         - 3.10.0-9
+        - 3.8.0-0
+        - 3.8.0-1
+        - 3.8.0-2
+        - 3.8.0-3
         - 3.9.0-0
         - 3.9.0-1
         - 3.9.0-2
@@ -4237,7 +4303,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'minimatch is a minimal matching utility for converting glob expressions into JavaScript RegExp objects. From 7.4.0 until 11.0.8, minimatch.escape() can produce patterns that do not exclusively match the supplied literal input: leading ! can become negation, leading # can become a comment, braceExpand() can collapse an escaped backslash and reactivate a following magic character when an expanded brace group is present and the installed brace-expansion release has the affected behavior (2.x or 5.0.4 through 5.0.12), and windowsPathsNoEscape combined with magicalBraces can leave braces active. Applications that escape attacker-controlled text and then use the result as an authorization, filtering, or path-selection pattern may match unintended strings or fail to match the intended literal. This issue is fixed in version 11.0.8.'
 id: DHI-5sie-p2ig-md6d-zygq
-modified: "2026-12-23T17:41:35Z"
+modified: "2026-12-24T22:56:38Z"
 published: "2026-12-01T21:53:49Z"
 references:
     - type: ADVISORY

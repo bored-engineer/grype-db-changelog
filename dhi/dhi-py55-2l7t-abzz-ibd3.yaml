@@ -338,7 +338,7 @@ affected:
         - 26.9.0-1
 details: A TLS session resumption flaw in Node.js lets a client authenticated with one TLS-PSK identity resume its session on a different server socket that would reject that identity. The hardening for CVE-2026-123872 disables session resumption on direct server TLSSocket instances that share a SecureContext without a sessionIdContext only when peer certificates are verified, so servers that authenticate clients through a pskCallback were not covered. When several server sockets share one SecureContext, and therefore its ticket keys, but apply different pskCallback policies, a remote client holding a low-privilege PSK for one service can obtain a session ticket there and resume it on another service, skipping that service's PSK check and reaching data and operations it was not authorized for. Exploitation requires this specific deployment, with a shared SecureContext, per-socket PSK policies and no sessionIdContext. This vulnerability affects Node.js 26.x, 24.x, and 22.x.
 id: DHI-py55-2l7t-abzz-ibd3
-modified: "2026-12-23T03:09:30Z"
+modified: "2026-12-24T01:15:52Z"
 published: "2026-12-10T18:13:18Z"
 references:
     - type: ADVISORY
@@ -358,9 +358,13 @@ references:
     - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-117811.html
     - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-117812.html
+    - type: ADVISORY
       url: https://linux.oracle.com/cve/ELSA-2026-117813.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-117811.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-117812.html
     - type: ADVISORY
       url: https://linux.oracle.com/errata/ELSA-2026-117813.html
     - type: ADVISORY

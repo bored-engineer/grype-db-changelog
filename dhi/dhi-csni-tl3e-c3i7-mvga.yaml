@@ -7,8 +7,15 @@ affected:
         name: qemu
         purl: pkg:deb/dhi/qemu
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 1:10.0.13+ds-0+deb13u1+dhi9
+          events:
             - introduced: "0"
+            - fixed: 1:10.0.13+ds-0+deb13u1+dhi9
           type: ECOSYSTEM
       versions:
         - 1:10.0.11+ds-0+deb13u1+dhi0
@@ -22,14 +29,13 @@ affected:
         - 1:10.0.13+ds-0+deb13u1+dhi6
         - 1:10.0.13+ds-0+deb13u1+dhi7
         - 1:10.0.13+ds-0+deb13u1+dhi8
-        - 1:10.0.13+ds-0+deb13u1+dhi9
         - 1:10.0.8+ds-0+deb13u1+dhi0
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
 details: A use-after-free was found in QEMU's virtio-crypto frontend. When a virtio-crypto device with a throttled backend is hot-unplugged, the unrealize path does not drain queued operations before freeing the frontend object. When the throttle timer later fires, it invokes the completion callback on the freed state. A management action with a throttled cryptodev backend could cause a denial of service.
 id: DHI-csni-tl3e-c3i7-mvga
-modified: "2026-12-23T17:11:46Z"
+modified: "2026-12-24T03:47:58Z"
 published: "2026-12-01T12:49:05Z"
 references:
     - type: ADVISORY

@@ -28,9 +28,22 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: codecov-api
         purl: pkg:apk/dhi/codecov-api
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 26.9.10-r12
+          events:
+            - introduced: "0"
+            - fixed: 26.9.10-r12
+          type: ECOSYSTEM
       versions:
         - 26.9.10-r0
         - 26.9.10-r1
+        - 26.9.10-r10
+        - 26.9.10-r11
         - 26.9.10-r2
         - 26.9.10-r3
         - 26.9.10-r4
@@ -399,9 +412,22 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: codecov-api
         purl: pkg:apk/dhi/codecov-api
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 26.9.10-r12
+          events:
+            - introduced: "0"
+            - fixed: 26.9.10-r12
+          type: ECOSYSTEM
       versions:
         - 26.9.10-r0
         - 26.9.10-r1
+        - 26.9.10-r10
+        - 26.9.10-r11
         - 26.9.10-r2
         - 26.9.10-r3
         - 26.9.10-r4
@@ -814,6 +840,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: codecov-api
         purl: pkg:deb/dhi/codecov-api
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 26.9.10-6
+          events:
+            - introduced: "0"
+            - fixed: 26.9.10-6
+          type: ECOSYSTEM
       versions:
         - 26.9.10-0
         - 26.9.10-1
@@ -1492,7 +1529,7 @@ affected:
         - 0.15.4-9
 details: PyJWT is a Python implementation of JSON Web Token standards. From 2.0.0a1 until 2.15.0, PyJWT PyJWKClient.get_signing_key_from_jwt is affected because payload parser catches ValueError but not RecursionError. This occurs when an attacker-controlled recursively nested payload reaches json.loads. As a result, documented PyJWT exception handling does not contain the failure. Consequently, an unauthenticated request can raise an exception that may produce an HTTP 500 response. The advisory-defined affected implementation also includes jwt/api_jwt.py, verify_signature=False. This issue is fixed in version 2.15.0.
 id: DHI-r3bo-744s-qj5i-sutc
-modified: "2026-12-23T13:11:23Z"
+modified: "2026-12-24T00:32:37Z"
 published: "2026-11-20T16:49:49Z"
 references:
     - type: ADVISORY

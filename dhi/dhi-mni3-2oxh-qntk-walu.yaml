@@ -475,6 +475,7 @@ affected:
         - 1.7.23-1
         - 1.7.23-10
         - 1.7.23-11
+        - 1.7.23-12
         - 1.7.23-2
         - 1.7.23-3
         - 1.7.23-4
@@ -489,7 +490,25 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: homepage
         purl: pkg:deb/dhi/homepage
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 1.13.2-21
+                    - date: "2026-12-02"
+                      kind: advisory
+                      version: 2.9.1-1
+          events:
+            - introduced: "0"
+            - fixed: 1.13.2-21
+            - introduced: 2.0.0-0
+            - fixed: 2.9.1-1
+          type: ECOSYSTEM
       versions:
+        - 1.13.2-0
+        - 1.13.2-1
         - 1.13.2-10
         - 1.13.2-11
         - 1.13.2-12
@@ -500,8 +519,27 @@ affected:
         - 1.13.2-17
         - 1.13.2-18
         - 1.13.2-19
+        - 1.13.2-2
         - 1.13.2-20
+        - 1.13.2-3
+        - 1.13.2-4
+        - 1.13.2-5
+        - 1.13.2-6
+        - 1.13.2-7
+        - 1.13.2-8
         - 1.13.2-9
+        - 2.0.0-0
+        - 2.0.0-1
+        - 2.1.0-0
+        - 2.1.2-0
+        - 2.1.2-1
+        - 2.2.0-0
+        - 2.3.0-0
+        - 2.4.0-0
+        - 2.4.0-1
+        - 2.5.0-0
+        - 2.5.0-1
+        - 2.6.0-0
         - 2.6.0-1
         - 2.6.0-2
         - 2.7.0-0
@@ -624,6 +662,7 @@ affected:
         - 4.103.0-0
         - 4.103.0-1
         - 4.104.0-0
+        - 4.105.0-0
         - 4.67.0-0
         - 4.69.0-0
         - 4.70.0-0
@@ -1037,6 +1076,7 @@ affected:
         - 1.23.17-13
         - 1.23.17-14
         - 1.23.17-15
+        - 1.23.17-16
         - 1.23.17-2
         - 1.23.17-3
         - 1.23.17-4
@@ -1070,6 +1110,7 @@ affected:
         - 2.5.13-2
         - 2.5.13-3
         - 2.5.13-4
+        - 2.5.13-5
         - 2.5.3-0
         - 2.5.3-1
         - 2.5.4-0
@@ -1082,7 +1123,7 @@ affected:
         - 2.5.9-1
 details: fast-xml-parser allows users to process XML from JS object without C/C++ based libraries or callbacks. Prior to version 5.12.1, scanAttributeTokens in src/validator.js resets its cursor to one position after the token start when a leading-whitespace run ends in a stray equals sign. Each loop iteration rescans most of the remaining whitespace, producing quadratic processing time for attacker-controlled XML. The default path is reachable through XMLValidator.validate(xml) and through new XMLParser().parse(xml, true) when validation is enabled, allowing a document of a few hundred kilobytes to block the Node.js event loop for tens of seconds and deny service. This issue affects availability only. This issue is fixed in version 5.12.1.
 id: DHI-mni3-2oxh-qntk-walu
-modified: "2026-12-23T21:23:05Z"
+modified: "2026-12-24T18:33:41Z"
 published: "2026-12-02T01:45:16Z"
 references:
     - type: ADVISORY

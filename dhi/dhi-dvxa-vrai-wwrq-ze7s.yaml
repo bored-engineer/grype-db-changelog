@@ -7,19 +7,22 @@ affected:
         name: lmdb
         purl: pkg:deb/dhi/lmdb
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-09"
+                      kind: advisory
+                      version: 0.9.31-1+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 0.9.31-1+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 0.9.31-1+deb13u0+dhi2
-        - 0.9.31-1+deb13u0+dhi3
-        - 0.9.31-1+dhi0
-        - 0.9.31-1+dhi1
-        - 0.9.31-1+dhi2
         - 0.9.31-1dhi0
 details: OpenLDAP Lightning Memory-Mapped Database (LMDB) versions 0.9.14 before 0.9.34, prior to commit 8e1fda8, contain a heap buffer underflow in the readline() function of mdb_load. When processing malformed input containing an embedded NUL byte, an unsigned offset calculation can underflow and cause an out-of-bounds read of one byte before the allocated heap buffer. This can cause mdb_load to crash, leading to a limited denial-of-service condition.
 id: DHI-dvxa-vrai-wwrq-ze7s
-modified: "2026-12-23T15:20:11Z"
+modified: "2026-12-24T08:28:27Z"
 published: "2026-11-09T23:21:05Z"
 references:
     - type: ADVISORY

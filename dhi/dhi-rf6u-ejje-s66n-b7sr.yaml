@@ -6,8 +6,20 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: codecov-api
         purl: pkg:apk/dhi/codecov-api
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 26.9.10-r2
+          events:
+            - introduced: "0"
+            - fixed: 26.9.10-r2
+          type: ECOSYSTEM
       versions:
         - 26.9.10-r0
+        - 26.9.10-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -128,8 +140,20 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: codecov-api
         purl: pkg:apk/dhi/codecov-api
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 26.9.10-r2
+          events:
+            - introduced: "0"
+            - fixed: 26.9.10-r2
+          type: ECOSYSTEM
       versions:
         - 26.9.10-r0
+        - 26.9.10-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -272,6 +296,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: codecov-api
         purl: pkg:deb/dhi/codecov-api
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 26.9.10-1
+          events:
+            - introduced: "0"
+            - fixed: 26.9.10-1
+          type: ECOSYSTEM
       versions:
         - 26.9.10-0
     - database_specific:
@@ -471,7 +506,7 @@ affected:
         - 3.0.0-1
 details: AnyIO is a high level asynchronous concurrency and networking framework that works on top of either Trio or asyncio. Prior to 4.14.2, AnyIO starts process-pool workers with standard error connected to a pipe that the parent never drains, even though the documented behavior redirects all three standard streams. Worker code that writes enough attacker-influenced data to sys.stderr can fill the pipe and block before returning the standard-output protocol response, causing the awaiting process-pool call to remain blocked indefinitely. Applications that run untrusted or faulty worker code capable of producing substantial standard-error output are affected. This issue is fixed in version 4.14.2.
 id: DHI-rf6u-ejje-s66n-b7sr
-modified: "2026-12-23T04:16:59Z"
+modified: "2026-12-24T12:19:46Z"
 published: "2026-11-11T20:58:19Z"
 references:
     - type: ADVISORY

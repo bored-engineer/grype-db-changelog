@@ -6,6 +6,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: airflow
         purl: pkg:deb/dhi/airflow
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 3.4.1-0
+          events:
+            - introduced: "0"
+            - fixed: 3.4.1-0
+          type: ECOSYSTEM
       versions:
         - 3.3.0-0
         - 3.3.0-1
@@ -76,11 +87,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: airflow-compat
         purl: pkg:deb/dhi/airflow-compat
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-23"
+                      kind: advisory
+                      version: 3.4.1-0
+          events:
+            - introduced: "0"
+            - fixed: 3.4.1-0
+          type: ECOSYSTEM
       versions:
         - 3.4.0-0
 details: The Apache Airflow connections API masked secrets in Connection `extra` fields by matching field names against a fixed list, which did not cover several credential fields that providers declare as secrets (for example `kube_config`, `keytab`, `certificate`, `oauth`, `routing_key` and `write_key`). A user with permission to read connections could retrieve these credentials in cleartext through the connections API, although Airflow 3 treats connection credentials as write-only. This is a further incomplete fix for CVE-2026-25219 and CVE-2026-45192; users who upgraded for those must upgrade again. Users are advised to upgrade to apache-airflow 3.4.1 or later.
 id: DHI-nvzm-5int-qxby-lsat
-modified: "2026-12-23T22:30:52Z"
+modified: "2026-12-24T03:04:02Z"
 published: "2026-12-23T22:30:52Z"
 references:
     - type: ADVISORY

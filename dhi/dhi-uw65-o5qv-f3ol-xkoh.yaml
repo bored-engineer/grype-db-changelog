@@ -222,7 +222,28 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: homepage
         purl: pkg:deb/dhi/homepage
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-14"
+                      kind: advisory
+                      version: 1.13.2-0
+                    - date: "2026-11-14"
+                      kind: advisory
+                      version: 1.13.2-10
+          events:
+            - introduced: "0"
+            - fixed: 1.13.2-0
+            - introduced: 1.13.2-4
+            - fixed: 1.13.2-10
+          type: ECOSYSTEM
       versions:
+        - 1.13.2-4
+        - 1.13.2-5
+        - 1.13.2-6
+        - 1.13.2-7
+        - 1.13.2-8
         - 1.13.2-9
     - database_specific:
         owner_kind: HSP
@@ -377,7 +398,7 @@ affected:
         - 3.13.199-1
 details: baseline-browser-mapping 2.x before 2.11.0 calls process.exit() instead of throwing on invalid or conflicting input parameters, and can trigger immediate process termination, causing denial of service.
 id: DHI-uw65-o5qv-f3ol-xkoh
-modified: "2026-12-21T22:59:04Z"
+modified: "2026-12-24T17:25:55Z"
 published: "2026-11-14T00:12:48Z"
 references:
     - type: ADVISORY

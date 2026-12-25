@@ -270,6 +270,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: druid-36
         purl: pkg:deb/dhi/druid-36
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 36.0.0-0
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 36.0.0-38
+          events:
+            - introduced: "0"
+            - fixed: 36.0.0-0
+            - introduced: 36.0.0-20
+            - fixed: 36.0.0-38
+          type: ECOSYSTEM
       versions:
         - 36.0.0-20
         - 36.0.0-21
@@ -294,6 +310,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: druid-36-fips
         purl: pkg:deb/dhi/druid-36-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 36.0.0-1
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 36.0.0-38
+          events:
+            - introduced: "0"
+            - fixed: 36.0.0-1
+            - introduced: 36.0.0-20
+            - fixed: 36.0.0-38
+          type: ECOSYSTEM
       versions:
         - 36.0.0-20
         - 36.0.0-21
@@ -318,6 +350,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: druid-37
         purl: pkg:deb/dhi/druid-37
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 37.0.0-0
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 37.0.0-38
+          events:
+            - introduced: "0"
+            - fixed: 37.0.0-0
+            - introduced: 37.0.0-20
+            - fixed: 37.0.0-38
+          type: ECOSYSTEM
       versions:
         - 37.0.0-20
         - 37.0.0-21
@@ -341,6 +389,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: druid-37-fips
         purl: pkg:deb/dhi/druid-37-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 37.0.0-1
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 37.0.0-38
+          events:
+            - introduced: "0"
+            - fixed: 37.0.0-1
+            - introduced: 37.0.0-20
+            - fixed: 37.0.0-38
+          type: ECOSYSTEM
       versions:
         - 37.0.0-20
         - 37.0.0-21
@@ -364,6 +428,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: druid-38
         purl: pkg:deb/dhi/druid-38
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 38.0.0-0
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 38.0.0-21
+          events:
+            - introduced: "0"
+            - fixed: 38.0.0-0
+            - introduced: 38.0.0-3
+            - fixed: 38.0.0-21
+          type: ECOSYSTEM
       versions:
         - 38.0.0-10
         - 38.0.0-11
@@ -388,6 +468,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: druid-38-fips
         purl: pkg:deb/dhi/druid-38-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 38.0.0-0
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 38.0.0-21
+          events:
+            - introduced: "0"
+            - fixed: 38.0.0-0
+            - introduced: 38.0.0-3
+            - fixed: 38.0.0-21
+          type: ECOSYSTEM
       versions:
         - 38.0.0-10
         - 38.0.0-11
@@ -592,7 +688,7 @@ database_specific:
         - legacy_package_image_owner
 details: jackson-databind contains the general-purpose data-binding functionality and tree-model for Jackson Data Processor. From 2.10.0 until 2.18.8, 2.21.4, and 3.1.4, jackson-databind's PolymorphicTypeValidator (PTV) is the primary safety mechanism guarding polymorphic deserialization. When polymorphic typing is enabled and a type identifier contains generic parameters (i.e. the type ID string contains <), DatabindContext._resolveAndValidateGeneric() validates only the raw container class name (the substring before <) against the configured PTV. If the container type is approved, the method parses the full canonical type string via TypeFactory.constructFromCanonical() and returns the fully parameterized type without ever validating the nested type arguments against the PTV. The nested type arguments are then resolved, instantiated, and populated as beans during deserialization. An attacker who controls the type ID can therefore place a denied class as a generic type parameter of an allowed container — for example java.util.ArrayList<com.evil.Gadget> when only java.util.ArrayList is allow-listed. The container passes the PTV check; com.evil.Gadget is loaded via Class.forName(name, true, loader), instantiated, and its properties are set from attacker-controlled JSON. This completely bypasses an explicitly configured PTV allow-list. This vulnerability is fixed in 2.18.8, 2.21.4, and 3.1.4.
 id: DHI-s7rc-bmv4-rxcd-ljvb
-modified: "2026-12-22T10:43:03Z"
+modified: "2026-12-24T22:42:50Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

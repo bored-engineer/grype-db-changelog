@@ -7,8 +7,15 @@ affected:
         name: qemu
         purl: pkg:deb/dhi/qemu
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-17"
+                      kind: advisory
+                      version: 1:10.0.13+ds-0+deb13u1+dhi9
+          events:
             - introduced: "0"
+            - fixed: 1:10.0.13+ds-0+deb13u1+dhi9
           type: ECOSYSTEM
       versions:
         - 1:10.0.11+ds-0+deb13u1+dhi0
@@ -22,14 +29,13 @@ affected:
         - 1:10.0.13+ds-0+deb13u1+dhi6
         - 1:10.0.13+ds-0+deb13u1+dhi7
         - 1:10.0.13+ds-0+deb13u1+dhi8
-        - 1:10.0.13+ds-0+deb13u1+dhi9
         - 1:10.0.8+ds-0+deb13u1+dhi0
         - 1:10.0.8+ds-0+deb13u1+dhi1
         - 1:10.0.8+ds-0+deb13u1+dhi3
         - 1:10.0.8+ds-0+deb13u1dhi0
 details: A use-after-free vulnerability was found in QEMU's KVM split-irqchip resamplefd handling. The kvm_resample_fd_list is accessed without locking, allowing a race between VFIO irqfd add/remove and KVM IOAPIC EOI handling that can free a list entry still in use by kvm_resample_fd_notify().
 id: DHI-ubmi-f56w-wbra-v3or
-modified: "2026-12-23T17:09:48Z"
+modified: "2026-12-24T07:59:13Z"
 published: "2026-12-17T13:08:04Z"
 references:
     - type: ADVISORY

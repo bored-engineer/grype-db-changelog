@@ -6,6 +6,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: apicurio-registry-ui-3.2
         purl: pkg:apk/dhi/apicurio-registry-ui-3.2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 3.2.6-r1
+          events:
+            - introduced: "0"
+            - fixed: 3.2.6-r1
+          type: ECOSYSTEM
       versions:
         - 3.2.6-r0
     - database_specific:
@@ -14,6 +25,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: apicurio-registry-ui-3.2
         purl: pkg:apk/dhi/apicurio-registry-ui-3.2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 3.2.6-r1
+          events:
+            - introduced: "0"
+            - fixed: 3.2.6-r1
+          type: ECOSYSTEM
       versions:
         - 3.2.6-r0
     - database_specific:
@@ -22,11 +44,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: apicurio-registry-ui-3.2
         purl: pkg:deb/dhi/apicurio-registry-ui-3.2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 3.2.6-1
+          events:
+            - introduced: "0"
+            - fixed: 3.2.6-1
+          type: ECOSYSTEM
       versions:
         - 3.2.6-0
 details: '@microsoft/kiota-http-fetchlibrary provides TypeScript libraries for Kiota-generated API clients. In versions 1.0.0-preview.97 through 1.0.0-preview.101, `@microsoft/kiota-http-fetchlibrary`''s `RedirectHandler` is documented as stripping `Authorization` and `Cookie` from cross-origin redirect targets, but the default `scrubSensitiveHeaders` callback in `RedirectHandlerOptions` uses case-sensitive property deletion (`delete headers.Authorization`, `delete headers.Cookie`) on a headers object that `FetchRequestAdapter.getRequestFromRequestInformation` has already lower-cased. The delete therefore targets keys that do not exist, the scrub is a no-op, and any Bearer token or Cookie attached by a kiota-generated SDK is forwarded to an attacker-controlled host across a 30x redirect. This is reachable in the default middleware chain (`MiddlewareFactory.getDefaultMiddlewares`) with no custom configuration, and applies to every kiota-generated TypeScript SDK that uses `BaseBearerTokenAuthenticationProvider` or any other authentication provider that sets the `Authorization` request header. Version 1.0.0-preview.102 patches the issue.'
 id: DHI-6btz-iois-mhzl-e44v
-modified: "2026-12-23T07:19:17Z"
+modified: "2026-12-24T03:31:56Z"
 published: "2026-11-18T19:45:51Z"
 references:
     - type: ADVISORY

@@ -26,11 +26,23 @@ affected:
         - 2:4.22.11+dfsg-0+deb13u2+dhi0
 details: A **heap-based buffer over-read** vulnerability has been found in the _svcctl_QueryServiceStatusEx function in srv_svcctl_nt.c of the svcctl service in the **Samba** package. The server stores the service status in a short internal buffer, and the reply sends the full length the client requested from that buffer. A network attacker or user can connect to the server without an account and request the status of a built-in service. When that request asks for more than 36 bytes, up to 8192 bytes, the reply includes the service status and a limited amount of other memory from the process that handled the request. This discloses that memory to the attacker which may include sensitive data.
 id: DHI-grk5-xshf-zrdb-k7jz
-modified: "2026-12-22T19:23:47Z"
+modified: "2026-12-24T22:55:56Z"
 published: "2026-12-17T13:07:24Z"
 references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-125632
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-500766.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-500767.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/cve/ELSA-2026-500768.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-500766.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-500767.html
+    - type: ADVISORY
+      url: https://linux.oracle.com/errata/ELSA-2026-500768.html
     - type: ADVISORY
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-125632
     - type: ADVISORY

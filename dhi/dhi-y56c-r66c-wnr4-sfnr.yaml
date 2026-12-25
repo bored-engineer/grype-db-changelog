@@ -22,12 +22,9 @@ affected:
         - 11.3.0-3+deb13u2+dhi2
         - 11.3.0-3+deb13u3+dhi0
         - 11.3.0-3+deb13u3+dhi1
-details: |-
-    - libvirt 12.10.0-1
-    https://gitlab.com/libvirt/libvirt/-/work_items/940
-    Fixed by: https://gitlab.com/libvirt/libvirt/-/commit/4ed73304c42c22f7d6233d1577281515ff04b369 (v12.10.0-rc1)
+details: A flaw was found in libvirt's SASL authentication handling. The SASL authentication RPCs are dispatched before client authentication is completed, and the SASL step handler does not verify that the SASL start step has been performed first. By sending an out-of-order sequence of SASL RPCs (SASL_INIT followed by SASL_STEP, skipping SASL_START), an unauthenticated client connected to a socket that is configured to use SASL authentication (for example listen_tcp or listen_tls with auth_tcp/auth_tls set to "sasl") causes libvirtd or virtproxyd to dereference an uninitialized session structure and crash with a NULL pointer dereference, resulting in a denial of service.
 id: DHI-y56c-r66c-wnr4-sfnr
-modified: "2026-12-16T07:14:07Z"
+modified: "2026-12-24T10:18:05Z"
 published: "2026-12-06T07:05:58Z"
 references:
     - type: ADVISORY
@@ -37,7 +34,11 @@ references:
     - type: ADVISORY
       url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-119151
     - type: ADVISORY
+      url: https://alas.aws.amazon.com/AL2/ALAS-2026-4246.html
+    - type: ADVISORY
       url: https://alas.aws.amazon.com/AL2023/ALAS-2026-3620.html
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-119151
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-y56c-r66c-wnr4-sfnr
     - type: ADVISORY
@@ -45,6 +46,9 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-119151
 schema_version: 1.8.0
-summary: '- libvirt 12.10.0-1'
+severity:
+    - score: CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H
+      type: CVSS_V3
+summary: A flaw was found in libvirt's SASL authentication handling. The SASL authentication RPCs are dispatched before client…
 upstream:
     - CVE-2026-119151
