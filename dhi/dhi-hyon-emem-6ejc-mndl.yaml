@@ -112,10 +112,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: trigger-dev-4
         purl: pkg:apk/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-r0
-          type: ECOSYSTEM
       versions:
         - 4.8.5-r0
         - 4.9.10-r0
@@ -255,10 +251,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: trigger-dev-4
         purl: pkg:apk/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-r0
-          type: ECOSYSTEM
       versions:
         - 4.8.5-r0
         - 4.9.10-r0
@@ -380,7 +372,24 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: hub-mcp
         purl: pkg:deb/dhi/hub-mcp
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-22"
+                      kind: advisory
+                      version: 0.19.0-10
+          events:
+            - introduced: "0"
+            - fixed: 0.19.0-10
+          type: ECOSYSTEM
       versions:
+        - 0.18.0-0
+        - 0.18.0-1
+        - 0.18.0-2
+        - 0.18.0-3
+        - 0.18.0-4
+        - 0.19.0-0
         - 0.19.0-1
         - 0.19.0-2
         - 0.19.0-3
@@ -488,6 +497,7 @@ affected:
         - 3.227.1-4
         - 3.227.1-5
         - 3.227.1-6
+        - 3.227.1-7
     - database_specific:
         owner_kind: HSP
       package:
@@ -506,6 +516,8 @@ affected:
         - 4.103.0-1
         - 4.104.0-0
         - 4.105.0-0
+        - 4.105.0-1
+        - 4.105.0-2
         - 4.67.0-0
         - 4.69.0-0
         - 4.70.0-0
@@ -553,6 +565,7 @@ affected:
         - 4.103.0-0
         - 4.104.0-0
         - 4.105.0-0
+        - 4.105.0-1
         - 4.13.0-0
         - 4.14.0-0
         - 4.15.0-0
@@ -679,6 +692,8 @@ affected:
         - 0.9.0-19
         - 0.9.0-2
         - 0.9.0-20
+        - 0.9.0-21
+        - 0.9.0-22
         - 0.9.0-3
         - 0.9.0-4
         - 0.9.0-5
@@ -716,6 +731,8 @@ affected:
         - 1.2.0-2
         - 1.2.0-3
         - 1.2.0-4
+        - 1.2.0-5
+        - 1.2.0-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -830,10 +847,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: trigger-dev-4
         purl: pkg:deb/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-0
-          type: ECOSYSTEM
       versions:
         - 4.8.5-0
         - 4.9.10-0
@@ -862,7 +875,7 @@ affected:
         - 1.0.0-9
 details: Hono before 4.13.26, and @hono/aws-lambda and @hono/lambda-edge before 1.0.3, contain a path confusion vulnerability that allows remote unauthenticated attackers to alter request routing by injecting characters into the Host header. Attackers can send a Host value like x/admin# through an Application Load Balancer so requests are routed to /admin, bypassing path-based access restrictions.
 id: DHI-hyon-emem-6ejc-mndl
-modified: "2026-12-24T21:21:49Z"
+modified: "2026-12-25T23:34:32Z"
 published: "2026-12-22T21:44:56Z"
 references:
     - type: ADVISORY

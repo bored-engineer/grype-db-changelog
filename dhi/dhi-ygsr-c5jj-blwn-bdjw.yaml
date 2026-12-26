@@ -16,9 +16,10 @@ affected:
         - 11.3.0-3+deb13u3+dhi0
         - 11.3.0-3+deb13u3+dhi1
         - 11.3.0-3+deb13u3+dhi2
+        - 11.3.0-3+deb13u3+dhi3
 details: A flaw was found in libvirt's handling of qemu-guest-agent replies. When the guest agent's guest-get-disks reply contains an array element missing the mandatory "partition" field, qemuAgentGetDisks() frees the output array on its error path without clearing the caller's pointer, and qemuDomainGetGuestInfo() frees the same memory again during cleanup, causing a double free in the libvirt daemon. A root-level attacker inside a guest VM can therefore crash the root-privileged libvirtd daemon when a host-side guest-info query that includes disks runs.
 id: DHI-ygsr-c5jj-blwn-bdjw
-modified: "2026-12-24T12:43:15Z"
+modified: "2026-12-25T14:10:12Z"
 published: "2026-12-24T10:18:05Z"
 references:
     - type: ADVISORY

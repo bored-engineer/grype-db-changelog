@@ -666,6 +666,7 @@ affected:
         - 0.62.0-2
         - 0.64.0-0
         - 0.64.0-1
+        - 0.64.0-2
 details: |-
     A client kept the token from a Retry packet without any length limit and put it into the header of every Initial packet it sent afterwards. Initial datagrams are 1200 bytes. When the token and connection IDs left no room for the minimum payload, `PacketBuilder::new` computed a minimum packet size larger than the maximum, which only a debug assertion checked. On the next `poll_transmit`, debug builds panic, and release builds try to allocate more than 10 GiB in one call. With longer tokens the allocation fails and the process aborts.
 
@@ -673,7 +674,7 @@ details: |-
 
     The fix closes the connection with `PROTOCOL_VIOLATION` when an Initial token leaves too little room for frames. That covers Retry tokens and cached address-validation tokens, since both come from the peer. It also reserves room for CONNECTION_CLOSE after large Initial headers. Both changes are in 0.11.19.
 id: DHI-hfib-4jwq-35kl-qjdv
-modified: "2026-12-25T00:08:33Z"
+modified: "2026-12-25T01:51:50Z"
 published: "2026-11-14T02:01:31Z"
 references:
     - type: ADVISORY

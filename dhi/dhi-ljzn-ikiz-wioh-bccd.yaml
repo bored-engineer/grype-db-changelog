@@ -15,6 +15,7 @@ affected:
         - 1:10.0.11+ds-0+deb13u1+dhi1
         - 1:10.0.11+ds-0+deb13u1+dhi2
         - 1:10.0.13+ds-0+deb13u1
+        - 1:10.0.13+ds-0+deb13u1+dhi10
         - 1:10.0.13+ds-0+deb13u1+dhi2
         - 1:10.0.13+ds-0+deb13u1+dhi3
         - 1:10.0.13+ds-0+deb13u1+dhi4
@@ -29,7 +30,7 @@ affected:
         - 1:10.0.8+ds-0+deb13u1dhi0
 details: A use-after-free flaw was found in QEMU's KVM Xen emulation. The per-vCPU timers allocated by kvm_xen_init_vcpu() retain the owning CPUState pointer as their callback opaque, but no teardown path frees or cancels them on vCPU destruction. A guest can arm the periodic timer for a vCPU via VCPUOP_set_periodic_timer and then eject that vCPU via ACPI hotplug, leaving the armed timer pointing at a freed X86CPU object.
 id: DHI-ljzn-ikiz-wioh-bccd
-modified: "2026-12-23T17:11:46Z"
+modified: "2026-12-25T14:17:28Z"
 published: "2026-12-18T11:25:47Z"
 references:
     - type: ADVISORY

@@ -15,6 +15,7 @@ affected:
         - 1:10.0.11+ds-0+deb13u1+dhi1
         - 1:10.0.11+ds-0+deb13u1+dhi2
         - 1:10.0.13+ds-0+deb13u1
+        - 1:10.0.13+ds-0+deb13u1+dhi10
         - 1:10.0.13+ds-0+deb13u1+dhi2
         - 1:10.0.13+ds-0+deb13u1+dhi3
         - 1:10.0.13+ds-0+deb13u1+dhi4
@@ -29,9 +30,11 @@ affected:
         - 1:10.0.8+ds-0+deb13u1dhi0
 details: A flaw was found in QEMU's e1000 network device. In PHY loopback mode a transmitted frame is received synchronously, and the receive path writes the payload to a guest-chosen address. A privileged guest can point the receive descriptor at the PCIe root port's Slot Control register, which unplugs and frees the e1000 device while the receive path is still running, resulting in a use-after-free.
 id: DHI-wl2w-xv4l-uxxy-prn5
-modified: "2026-12-23T17:11:03Z"
+modified: "2026-12-25T14:17:28Z"
 published: "2026-12-23T00:29:38Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-144214
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-144214
     - type: ADVISORY
@@ -40,6 +43,8 @@ references:
       url: https://scout.docker.com/v/DHI-wl2w-xv4l-uxxy-prn5
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-144214
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-144214
 schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H

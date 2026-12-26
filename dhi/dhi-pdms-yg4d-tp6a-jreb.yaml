@@ -218,6 +218,7 @@ affected:
         - 0.62.0-2
         - 0.64.0-0
         - 0.64.0-1
+        - 0.64.0-2
 details: |-
     Some targets read one datagram per `recvmsg` call instead of using `recvmmsg`: Apple platforms without the `fast-apple-datapath` feature, OpenBSD, NetBSD, Solaris and illumos, and from 0.6 also DragonFly BSD, Redox and GNU/Hurd. On these targets the receive loop set up its `msghdr` only once and looked at the `MSG_TRUNC` flag before checking whether `recvmsg` had failed. After a datagram larger than the receive buffer was dropped, a following `EAGAIN` still saw the old truncation flag. The loop then kept issuing non-blocking receives instead of returning `WouldBlock`.
 
@@ -225,7 +226,7 @@ details: |-
 
     The fix rebuilds the header before every `recvmsg` call and returns receive errors before checking the truncation flag. It is in 0.5.16 and 0.6.3.
 id: DHI-pdms-yg4d-tp6a-jreb
-modified: "2026-12-25T00:08:33Z"
+modified: "2026-12-25T01:51:50Z"
 published: "2026-11-14T02:01:31Z"
 references:
     - type: ADVISORY

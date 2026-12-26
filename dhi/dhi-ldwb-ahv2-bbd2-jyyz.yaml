@@ -1863,39 +1863,6 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
-        name: harbor-db-2.13
-        purl: pkg:deb/dhi/harbor-db-2.13
-      versions:
-        - 2.13.5-0
-        - 2.13.5-1
-        - 2.13.6-0
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: harbor-db-2.14
-        purl: pkg:deb/dhi/harbor-db-2.14
-      versions:
-        - 2.14.4-0
-        - 2.14.4-1
-        - 2.14.5-0
-        - 2.14.6-0
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: harbor-db-2.15
-        purl: pkg:deb/dhi/harbor-db-2.15
-      versions:
-        - 2.15.2-0
-        - 2.15.2-1
-        - 2.15.3-0
-        - 2.15.4-0
-        - 2.15.5-0
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
         name: harbor-redis-2.13
         purl: pkg:deb/dhi/harbor-redis-2.13
       versions:
@@ -1938,38 +1905,6 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
-        name: janusgraph-1.1
-        purl: pkg:deb/dhi/janusgraph-1.1
-      versions:
-        - 1.1.0-0
-        - 1.1.0-1
-        - 1.1.0-2
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: jenkins
-        purl: pkg:deb/dhi/jenkins
-      versions:
-        - 2.568.2-0
-        - 2.568.2-1
-        - 2.568.3-0
-        - 2.568.3-1
-        - 2.568.3-2
-        - 2.568.3-3
-        - 2.568.3-4
-        - 2.568.3-5
-        - 2.568.3-6
-        - 2.580.1-0
-        - 2.580.1-1
-        - 2.580.2-0
-        - 2.580.2-1
-        - 2.580.2-2
-        - 2.580.2-3
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
         name: jenkins-agent
         purl: pkg:deb/dhi/jenkins-agent
       versions:
@@ -1983,39 +1918,6 @@ affected:
         - 3390.v3381cf39b.501-5
         - 3390.v3381cf39b.501-6
         - 3390.v3381cf39b.501-7
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: jmx-exporter
-        purl: pkg:deb/dhi/jmx-exporter
-      versions:
-        - 1.6.0-0
-        - 1.6.0-1
-        - 1.6.0-2
-        - 1.6.0-3
-        - 1.7.0-0
-        - 1.7.0-1
-        - 1.7.0-2
-        - 1.7.0-3
-        - 1.7.0-4
-        - 1.7.0-5
-        - 1.7.0-6
-        - 1.7.0-7
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: jupyterhub
-        purl: pkg:deb/dhi/jupyterhub
-      versions:
-        - 5.5.0-0
-        - 5.5.0-1
-        - 5.5.1-0
-        - 5.5.2-0
-        - 5.5.2-1
-        - 5.5.2-2
-        - 5.5.2-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -6186,7 +6088,7 @@ database_specific:
         - legacy_package_image_owner
 details: "The nscd service in the GNU C Library 2.3.4 onwards may crash due to a \nstack overflow when a malicious DNS server returns too large a response \nfor a DNS query, resulting in degraded DNS resolution for the system.\n\n\n\nExploitation of this bug needs a system that has nscd enabled and using \nan untrusted DNS server for name resolution, with the compromised DNS \nserver being capable of processing records large enough to result in a \nstack overflow in an nscd thread stack.  During experimentation, bind 9 \nwas unable to handle large records, but that could change in future or \nwith a different name server.  In typical installations, nscd is \nexecuted in an isolated context as its own user without a shell, due to \nwhich any compromise of that service is isolated.\n\n\n\nThere is a remote possibility of nscd cache corruption if an attacker \nmanages to get the stack pointer into a desired point in the heap, \npotentially resulting in other caches in nscd being overwritten with \ncorrupt data through the stack overflow, until the buggy code path \neventually results in a crash.\n\n\n\nFinally, a crash in nscd may result in performance degradation when \nresolving names, but it does not result in a denial of service."
 id: DHI-ldwb-ahv2-bbd2-jyyz
-modified: "2026-12-23T22:45:55Z"
+modified: "2026-12-25T17:46:51Z"
 published: "2026-11-21T12:48:22Z"
 references:
     - type: ADVISORY

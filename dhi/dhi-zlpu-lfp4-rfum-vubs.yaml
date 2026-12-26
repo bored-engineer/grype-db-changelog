@@ -1,0 +1,30 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: SQLite before 3.55.0 built with SQLITE_ENABLE_RBU contains an integer underflow in rbuEditErrmsg() that causes a heap buffer over-read on short SQLITE_CONSTRAINT error messages. Attackers supplying a crafted RBU update database with a trigger raising a one-character error can make sqlite3rbu_close() read heap memory or crash the application.
+id: DHI-zlpu-lfp4-rfum-vubs
+modified: "2026-12-25T14:58:27Z"
+published: "2026-12-25T09:05:21Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-159456
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-159456
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-zlpu-lfp4-rfum-vubs
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-159456
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-159456
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/commit/5f41e81ce3ad3ce5997c0242049aac333e7e4b9a
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: SQLite before 3.55.0 built with SQLITE_ENABLE_RBU contains an integer underflow in rbuEditErrmsg() that causes a heap…
+upstream:
+    - CVE-2026-159456
+withdrawn: "2026-12-25T12:07:19Z"

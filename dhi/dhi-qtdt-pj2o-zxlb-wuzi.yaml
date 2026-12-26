@@ -1,0 +1,30 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: SQLite 3.54.0 before 3.55.0 contains a NULL pointer dereference in diskusedError() in ext/misc/diskused.c, used by the diskused() SQL function in the sqlite3 shell. Attackers able to execute SQL in the shell can set a low PRAGMA hard_heap_limit and call diskused() on long table names to crash the process.
+id: DHI-qtdt-pj2o-zxlb-wuzi
+modified: "2026-12-25T14:58:27Z"
+published: "2026-12-25T09:05:21Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-159460
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-159460
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-qtdt-pj2o-zxlb-wuzi
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-159460
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-159460
+    - type: FIX
+      url: https://github.com/sqlite/sqlite/commit/6e28cec1f458d45202b8017e8cdb1788e1067896
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: SQLite 3.54.0 before 3.55.0 contains a NULL pointer dereference in diskusedError() in ext/misc/diskused.c, used by the…
+upstream:
+    - CVE-2026-159460
+withdrawn: "2026-12-25T12:13:19Z"

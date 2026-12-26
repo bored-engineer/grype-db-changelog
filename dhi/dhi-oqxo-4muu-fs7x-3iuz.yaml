@@ -109,9 +109,10 @@ affected:
         - 0.62.0-2
         - 0.64.0-0
         - 0.64.0-1
+        - 0.64.0-2
 details: Git diffs with binary file changes do not always include the raw data of such changes, but sometimes just report *that* a change was made (e.g. with a line `Binary files /dev/null and b/binary.pdf differ` for a new file addition). When examining such a diff, `DiffBinaryFile::data()` caused git2 to pass a null pointer to the unsafe function `slice::from_raw_parts()`. Based on the safety section documentation of function, data must be non-null even for slices of length zero. Thus, the use of a null pointer leads to undefined behavior.
 id: DHI-oqxo-4muu-fs7x-3iuz
-modified: "2026-12-24T23:32:56Z"
+modified: "2026-12-25T01:51:50Z"
 published: "2026-12-22T09:40:17Z"
 references:
     - type: ADVISORY

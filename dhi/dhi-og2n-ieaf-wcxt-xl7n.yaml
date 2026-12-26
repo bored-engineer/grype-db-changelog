@@ -24,12 +24,9 @@ affected:
         - 2:4.22.11+dfsg-0+deb13u1+dhi0
         - 2:4.22.11+dfsg-0+deb13u1+dhi1
         - 2:4.22.11+dfsg-0+deb13u2+dhi0
-details: |-
-    - samba 2:4.25.4+dfsg-1
-    https://bugzilla.samba.org/show_bug.cgi?id=16358
-    https://www.samba.org/samba/security/CVE-2026-135112.html
+details: Samba AD DC checks only the first of several primaryGroupID values in a modify request, allowing a domain takeover. An LDAP modify request with several replace operations on primaryGroupID is checked with the first value, but the last value is stored. A user who can write primaryGroupID of an account can make it a member of Domain Admins.
 id: DHI-og2n-ieaf-wcxt-xl7n
-modified: "2026-12-21T18:28:34Z"
+modified: "2026-12-26T00:02:03Z"
 published: "2026-12-17T13:07:24Z"
 references:
     - type: ADVISORY
@@ -43,6 +40,6 @@ references:
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-135112
 schema_version: 1.8.0
-summary: '- samba 2:4.25.4+dfsg-1'
+summary: Samba AD DC checks only the first of several primaryGroupID values in a modify request, allowing a domain takeover. An…
 upstream:
     - CVE-2026-135112
