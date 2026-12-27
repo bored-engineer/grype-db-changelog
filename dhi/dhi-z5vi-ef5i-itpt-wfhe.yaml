@@ -6,10 +6,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: libpng
         purl: pkg:apk/dhi/libpng
-      ranges:
-        - events:
-            - introduced: 1.6.53
-          type: ECOSYSTEM
       versions:
         - 1.6.53
         - 1.6.53-r0
@@ -17,9 +13,6 @@ affected:
         - 1.6.54-r0
         - 1.6.55-r0
         - 1.6.56-r0
-        - 1.6.57-r0
-        - 1.6.58-r1
-        - 1.6.59-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -48,7 +41,7 @@ affected:
         - 1.6.48-1+deb13u5dhi1
 details: LIBPNG is a reference library for use in applications that read, create, and manipulate PNG (Portable Network Graphics) raster image files. From 1.0.9 to before 1.6.57, passing a pointer obtained from png_get_PLTE, png_get_tRNS, or png_get_hIST back into the corresponding setter on the same png_struct/png_info pair causes the setter to read from freed memory and copy its contents into the replacement buffer. The setter frees the internal buffer before copying from the caller-supplied pointer, which now dangles. The freed region may contain stale data (producing silently corrupted chunk metadata) or data from subsequent heap allocations (leaking unrelated heap contents into the chunk struct). This vulnerability is fixed in 1.6.57.
 id: DHI-z5vi-ef5i-itpt-wfhe
-modified: "2026-11-27T03:39:35Z"
+modified: "2026-12-26T02:24:33Z"
 published: "2026-11-12T23:23:21Z"
 references:
     - type: ADVISORY

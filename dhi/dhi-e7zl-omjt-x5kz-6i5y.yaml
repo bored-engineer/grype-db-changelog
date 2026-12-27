@@ -30,6 +30,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: dependencytrack-frontend-5
         purl: pkg:apk/dhi/dependencytrack-frontend-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 5.2.0-r7
+          events:
+            - introduced: "0"
+            - fixed: 5.2.0-r7
+          type: ECOSYSTEM
       versions:
         - 5.1.1-r0
         - 5.1.2-r0
@@ -387,6 +398,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dependencytrack-frontend-5
         purl: pkg:apk/dhi/dependencytrack-frontend-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 5.2.0-r7
+          events:
+            - introduced: "0"
+            - fixed: 5.2.0-r7
+          type: ECOSYSTEM
       versions:
         - 5.1.1-r0
         - 5.1.2-r0
@@ -804,6 +826,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: dependencytrack-frontend-5
         purl: pkg:deb/dhi/dependencytrack-frontend-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 5.2.0-7
+          events:
+            - introduced: "0"
+            - fixed: 5.2.0-7
+          type: ECOSYSTEM
       versions:
         - 5.1.1-0
         - 5.1.2-0
@@ -1646,7 +1679,7 @@ affected:
         - 1.0.0-7
 details: fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0 through 3.1.8, and from 4.0.0 through 4.2.2, fast-uri percent-decodes the scheme component with the legacy global unescape() function before validating it, so an input whose decoded scheme is a dangerous token is emitted as a live scheme even though RFC 3986 does not allow percent-encoding in a scheme and no other parser accepts it. An application that screens dangerous schemes on the raw input and then stores or renders the normalized or resolved result can turn an inert string into an executable javascript, data, or vbscript URL, producing a stored or reflected cross-site scripting vector, and the equal() comparison treats an encoded and a plain scheme as the same, which can bypass equality-based allowlists. The issue is fixed in fast-uri 2.4.8, 3.1.9, and 4.2.3, and users should upgrade to one of these versions or later. As a workaround, reject input whose scheme part contains a percent sign, or check the parsed scheme against an allowlist after normalization and use that same parsed result rather than the raw string.
 id: DHI-e7zl-omjt-x5kz-6i5y
-modified: "2026-12-24T05:24:43Z"
+modified: "2026-12-26T08:47:39Z"
 published: "2026-11-11T16:09:28Z"
 references:
     - type: ADVISORY

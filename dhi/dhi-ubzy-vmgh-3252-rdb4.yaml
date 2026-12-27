@@ -6,6 +6,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: dependencytrack-apiserver-4
         purl: pkg:apk/dhi/dependencytrack-apiserver-4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 4.14.4-r1
+          events:
+            - introduced: "0"
+            - fixed: 4.14.4-r1
+          type: ECOSYSTEM
       versions:
         - 4.14.4-r0
     - database_specific:
@@ -14,6 +25,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: dependencytrack-apiserver-5
         purl: pkg:apk/dhi/dependencytrack-apiserver-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 5.1.1-r1
+          events:
+            - introduced: "0"
+            - fixed: 5.1.1-r1
+          type: ECOSYSTEM
       versions:
         - 5.1.1-r0
     - database_specific:
@@ -626,6 +648,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dependencytrack-apiserver-4
         purl: pkg:apk/dhi/dependencytrack-apiserver-4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 4.14.4-r1
+          events:
+            - introduced: "0"
+            - fixed: 4.14.4-r1
+          type: ECOSYSTEM
       versions:
         - 4.14.4-r0
     - database_specific:
@@ -634,6 +667,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dependencytrack-apiserver-5
         purl: pkg:apk/dhi/dependencytrack-apiserver-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 5.1.1-r1
+          events:
+            - introduced: "0"
+            - fixed: 5.1.1-r1
+          type: ECOSYSTEM
       versions:
         - 5.1.1-r0
     - database_specific:
@@ -1851,6 +1895,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: dependencytrack-apiserver-4
         purl: pkg:deb/dhi/dependencytrack-apiserver-4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 4.14.4-1
+          events:
+            - introduced: "0"
+            - fixed: 4.14.4-1
+          type: ECOSYSTEM
       versions:
         - 4.14.4-0
     - database_specific:
@@ -1859,6 +1914,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: dependencytrack-apiserver-5
         purl: pkg:deb/dhi/dependencytrack-apiserver-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 5.1.1-1
+          events:
+            - introduced: "0"
+            - fixed: 5.1.1-1
+          type: ECOSYSTEM
       versions:
         - 5.1.1-0
     - database_specific:
@@ -3164,7 +3230,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'UTF8DataInputJsonParser._reportInvalidToken() in FasterXML jackson-core builds the offending-token text for its error message by appending Java identifier characters to a StringBuilder in a loop that has no upper bound. Unlike the three sibling parser implementations, including UTF8StreamJsonParser, it never consults ErrorReportConfiguration.getMaxErrorTokenLength() (default 256). A malformed token supplied to a parser created through JsonFactory.createParser(DataInput) is therefore accumulated in full. No StreamReadConstraints setting mitigates this: maxDocumentLength cannot be applied to DataInput sources at all, and maxStringLength does not cover this path because the accumulation bypasses ReadConstrainedTextBuffer. The reporter measured a 20,000,109-character exception message from a 20-million-character malformed token on the DataInput path, against 367 characters for identical input on the InputStream path. Scaling the payload drives the StringBuilder, which also incurs byte-to-char expansion and internal array doubling, to many times the raw payload size and can trigger OutOfMemoryError for the whole JVM. UTF8DataInputJsonParser was introduced in 2.8.0 together with createParser(DataInput); releases before 2.8.0 do not contain the affected class.'
 id: DHI-ubzy-vmgh-3252-rdb4
-modified: "2026-12-25T21:43:32Z"
+modified: "2026-12-26T09:03:41Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

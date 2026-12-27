@@ -31,15 +31,15 @@ database_specific:
     coverage: partial
     coverage_exclusions:
         - legacy_package_image_owner
-details: |-
-    - krb5 <unfixed>
-    https://bugzilla.redhat.com/show_bug.cgi?id=2601850
+details: In KDB in MIT krb5 (aka Kerberos 5) before 1.22.4, an attacker can possibly cause KDC or kadmind memory corruption when a database entry contains an oversized long-term key (which might exist if the set-key privilege were used to created it).
 id: DHI-t2pl-e5m5-6x54-5lcj
-modified: "2026-12-25T01:43:06Z"
+modified: "2026-12-26T02:33:02Z"
 published: "2026-12-23T00:30:16Z"
 references:
     - type: ADVISORY
       url: https://access.redhat.com/security/cve/CVE-2026-144715
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-144715
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-t2pl-e5m5-6x54-5lcj
     - type: ADVISORY
@@ -47,13 +47,11 @@ references:
     - type: FIX
       url: https://github.com/krb5/krb5/commit/a9f9349f2f8080913d7f26db047754fbb7e7ec5b
     - type: FIX
-      url: https://nvd.nist.gov/vuln/detail/CVE-2026-144715
-    - type: FIX
       url: https://www.cve.org/CVERecord?id=CVE-2026-144715
 schema_version: 1.8.0
 severity:
-    - score: CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H
+    - score: CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:H
       type: CVSS_V3
-summary: '- krb5 <unfixed>'
+summary: In KDB in MIT krb5 (aka Kerberos 5) before 1.22.4, an attacker can possibly cause KDC or kadmind memory corruption when…
 upstream:
     - CVE-2026-144715

@@ -30,6 +30,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: dependencytrack-frontend-5
         purl: pkg:apk/dhi/dependencytrack-frontend-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 5.2.0-r7
+          events:
+            - introduced: "0"
+            - fixed: 5.2.0-r7
+          type: ECOSYSTEM
       versions:
         - 5.1.1-r0
         - 5.1.2-r0
@@ -387,6 +398,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dependencytrack-frontend-5
         purl: pkg:apk/dhi/dependencytrack-frontend-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 5.2.0-r7
+          events:
+            - introduced: "0"
+            - fixed: 5.2.0-r7
+          type: ECOSYSTEM
       versions:
         - 5.1.1-r0
         - 5.1.2-r0
@@ -804,6 +826,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: dependencytrack-frontend-5
         purl: pkg:deb/dhi/dependencytrack-frontend-5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 5.2.0-7
+          events:
+            - introduced: "0"
+            - fixed: 5.2.0-7
+          type: ECOSYSTEM
       versions:
         - 5.1.1-0
         - 5.1.2-0
@@ -1653,7 +1686,7 @@ affected:
         - 1.0.0-7
 details: fast-uri is a dependency-free RFC 3986 URI parser and serializer for Node.js. In versions before 2.4.8, from 3.0.0 through 3.1.8, and from 4.0.0 through 4.2.2, when serialize(), normalize(), or resolve() are called with the non-default option reference set to suffix on a reference that has no authority, the emitted relative reference can contain a bare colon in its first path segment without escaping it, even though RFC 3986 forbids that because it makes the string reparse as an absolute URI with a scheme. An application that serializes or normalizes a relative reference with the suffix option and then treats the result as a URI can turn inert input into a live javascript, data, or vbscript URL, a cross-site scripting vector, and the equal() comparison can conflate a scheme-bearing reference with a relative one. Exposure is limited to applications using the non-default suffix reference option. The issue is fixed in fast-uri 2.4.8, 3.1.9, and 4.2.3, and users should upgrade to one of these versions or later. As a workaround, avoid the suffix reference option on untrusted input, or percent-encode a colon in the first path segment of the result before treating it as a URI.
 id: DHI-xekd-dv56-loob-dk4r
-modified: "2026-12-24T05:24:43Z"
+modified: "2026-12-26T08:57:37Z"
 published: "2026-11-11T16:09:28Z"
 references:
     - type: ADVISORY

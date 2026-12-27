@@ -15,9 +15,10 @@ affected:
         - 2:4.22.11+dfsg-0+deb13u1+dhi1
         - 2:4.22.11+dfsg-0+deb13u2+dhi0
         - 2:4.22.11+dfsg-0+deb13u3+dhi0
+        - 2:4.22.11+dfsg-0+deb13u3+dhi1
 details: A **Type Confusion** has been found in the dns_to_dnsp_convert() function in dnsdata.c of the DNS server RPC module in the **Samba** package. The function copies an HINFO record from the management request into the stored DNS record without converting the request name into the two strings the stored record uses. A low-privileged network attacker or user in the DnsAdmins group adds an HINFO record through the DNS management interface. The directory process that handles the add also serves the directory's other remote calls. That process exits, which disconnects the clients that were using it, and the directory service starts a replacement process. Another add of the same kind crashes the process that accepts it, and each further crash waits longer before that process is replaced, so repeating the add keeps the directory remote-call service from staying available.
 id: DHI-vlgx-azwp-dciu-aqwp
-modified: "2026-12-23T02:48:02Z"
+modified: "2026-12-26T20:28:52Z"
 published: "2026-12-23T02:55:46Z"
 references:
     - type: ADVISORY
