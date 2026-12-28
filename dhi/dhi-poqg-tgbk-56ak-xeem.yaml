@@ -638,11 +638,27 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.4
         purl: pkg:deb/dhi/kibana-9.4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.4.9-3
+          events:
+            - introduced: "0"
+            - fixed: 9.4.9-3
+          type: ECOSYSTEM
       versions:
+        - 9.4.5-1
+        - 9.4.7-0
+        - 9.4.8-0
+        - 9.4.8-1
         - 9.4.8-11
         - 9.4.8-12
         - 9.4.8-13
         - 9.4.8-14
+        - 9.4.8-2
         - 9.4.8-3
         - 9.4.8-4
         - 9.4.8-5
@@ -659,7 +675,19 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.5
         purl: pkg:deb/dhi/kibana-9.5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.5.6-3
+          events:
+            - introduced: "0"
+            - fixed: 9.5.6-3
+          type: ECOSYSTEM
       versions:
+        - 9.5.5-0
         - 9.5.5-1
         - 9.5.5-10
         - 9.5.5-11
@@ -1046,7 +1074,7 @@ affected:
         - 1.0.0-8
 details: '@hono/node-server allows running the Hono application on Node.js. Prior to 1.19.18 and from 2.0.0 until 2.1.6, the server passes a raw request-target containing a backslash in its path to the WHATWG URL parser, which treats the backslash as a path separator and resolves dot segments. A reverse proxy, load balancer, or web application firewall that preserves the backslash and applies path-based rules to the original request can therefore permit a request that the application normalizes to a blocked route. This lets an unauthenticated client reach route content that the upstream component was intended to deny, while Hono application access controls are unaffected because they operate on the normalized path. This issue is fixed in versions 1.19.18 and 2.1.6.'
 id: DHI-poqg-tgbk-56ak-xeem
-modified: "2026-12-26T09:05:39Z"
+modified: "2026-12-27T11:56:20Z"
 published: "2026-11-13T17:09:20Z"
 references:
     - type: ADVISORY

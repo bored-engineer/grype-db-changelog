@@ -112,11 +112,27 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.4
         purl: pkg:deb/dhi/kibana-9.4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 9.4.9-3
+          events:
+            - introduced: "0"
+            - fixed: 9.4.9-3
+          type: ECOSYSTEM
       versions:
+        - 9.4.5-1
+        - 9.4.7-0
+        - 9.4.8-0
+        - 9.4.8-1
         - 9.4.8-11
         - 9.4.8-12
         - 9.4.8-13
         - 9.4.8-14
+        - 9.4.8-2
         - 9.4.8-3
         - 9.4.8-4
         - 9.4.8-5
@@ -133,7 +149,19 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.5
         purl: pkg:deb/dhi/kibana-9.5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-18"
+                      kind: advisory
+                      version: 9.5.6-3
+          events:
+            - introduced: "0"
+            - fixed: 9.5.6-3
+          type: ECOSYSTEM
       versions:
+        - 9.5.5-0
         - 9.5.5-1
         - 9.5.5-10
         - 9.5.5-11
@@ -246,7 +274,7 @@ affected:
         - 1.97.2-0
 details: OpenTelemetry JavaScript is the OpenTelemetry JavaScript client. From 0.204.0 until 0.222.0, @opentelemetry/instrumentation-http writes the raw query string from incoming HTTP requests to the url.query server-span attribute without applying the redactedQueryParams protection used for outgoing spans. Services receiving signed URLs or other credentials in query parameters can therefore export still-valid secrets to tracing backends, where observability infrastructure and users with span-read access may read them. The redactedQueryParams option does not protect incoming spans in affected versions. This issue is fixed in version 0.222.0.
 id: DHI-ig4g-zrhb-ka44-d4ct
-modified: "2026-12-22T18:38:50Z"
+modified: "2026-12-27T12:06:25Z"
 published: "2026-11-18T09:50:14Z"
 references:
     - type: ADVISORY

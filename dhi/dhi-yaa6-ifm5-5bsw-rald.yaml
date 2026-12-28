@@ -7,19 +7,22 @@ affected:
         name: icu
         purl: pkg:deb/dhi/icu
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-26"
+                      kind: advisory
+                      version: 76.1-4+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 76.1-4+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 76.1-4+deb13u0+dhi2
-        - 76.1-4+deb13u0+dhi3
-        - 76.1-4+dhi0
-        - 76.1-4+dhi1
-        - 76.1-4+dhi2
         - 76.1-4dhi0
 details: ICU4C through 79.1 contains a use-after-free and double free vulnerability in the x11-compound-text converter because cloning shares the extraInfo block without a safeClone handler. Attackers who control the charset name passed to ucnv_open() in applications calling ucnv_setSubstString() or cloning converters can corrupt the heap, causing crashes and potentially code execution.
 id: DHI-yaa6-ifm5-5bsw-rald
-modified: "2026-12-26T20:41:23Z"
+modified: "2026-12-27T15:46:52Z"
 published: "2026-12-26T14:50:55Z"
 references:
     - type: ADVISORY

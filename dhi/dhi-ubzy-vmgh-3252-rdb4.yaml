@@ -178,6 +178,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: janusgraph-1.1
         purl: pkg:apk/dhi/janusgraph-1.1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.1.0-r21
+          events:
+            - introduced: "0"
+            - fixed: 1.1.0-r21
+          type: ECOSYSTEM
       versions:
         - 1.1.0-r0
         - 1.1.0-r1
@@ -203,6 +214,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: janusgraph-1.2
         purl: pkg:apk/dhi/janusgraph-1.2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.2.0-r14
+          events:
+            - introduced: "0"
+            - fixed: 1.2.0-r14
+          type: ECOSYSTEM
       versions:
         - 1.2.0-r0
         - 1.2.0-r1
@@ -300,6 +322,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: kafka-4.3
         purl: pkg:apk/dhi/kafka-4.3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 4.3.1-r4
+          events:
+            - introduced: "0"
+            - fixed: 4.3.1-r4
+          type: ECOSYSTEM
       versions:
         - 4.3.1-r2
         - 4.3.1-r3
@@ -809,6 +842,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: janusgraph-1.1
         purl: pkg:apk/dhi/janusgraph-1.1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.1.0-r21
+          events:
+            - introduced: "0"
+            - fixed: 1.1.0-r21
+          type: ECOSYSTEM
       versions:
         - 1.1.0-r0
         - 1.1.0-r1
@@ -834,6 +878,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: janusgraph-1.2
         purl: pkg:apk/dhi/janusgraph-1.2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.2.0-r14
+          events:
+            - introduced: "0"
+            - fixed: 1.2.0-r14
+          type: ECOSYSTEM
       versions:
         - 1.2.0-r0
         - 1.2.0-r1
@@ -931,6 +986,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: kafka-4.3
         purl: pkg:apk/dhi/kafka-4.3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 4.3.1-r4
+          events:
+            - introduced: "0"
+            - fixed: 4.3.1-r4
+          type: ECOSYSTEM
       versions:
         - 4.3.1-r2
         - 4.3.1-r3
@@ -2420,6 +2486,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: janusgraph-1.1
         purl: pkg:deb/dhi/janusgraph-1.1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.1.0-21
+          events:
+            - introduced: "0"
+            - fixed: 1.1.0-21
+          type: ECOSYSTEM
       versions:
         - 1.1.0-0
         - 1.1.0-1
@@ -2448,6 +2525,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: janusgraph-1.2
         purl: pkg:deb/dhi/janusgraph-1.2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 1.2.0-14
+          events:
+            - introduced: "0"
+            - fixed: 1.2.0-14
+          type: ECOSYSTEM
       versions:
         - 1.2.0-0
         - 1.2.0-1
@@ -2570,6 +2658,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kafka-4.3
         purl: pkg:deb/dhi/kafka-4.3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-19"
+                      kind: advisory
+                      version: 4.3.1-4
+          events:
+            - introduced: "0"
+            - fixed: 4.3.1-4
+          type: ECOSYSTEM
       versions:
         - 4.3.1-0
         - 4.3.1-1
@@ -3230,7 +3329,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'UTF8DataInputJsonParser._reportInvalidToken() in FasterXML jackson-core builds the offending-token text for its error message by appending Java identifier characters to a StringBuilder in a loop that has no upper bound. Unlike the three sibling parser implementations, including UTF8StreamJsonParser, it never consults ErrorReportConfiguration.getMaxErrorTokenLength() (default 256). A malformed token supplied to a parser created through JsonFactory.createParser(DataInput) is therefore accumulated in full. No StreamReadConstraints setting mitigates this: maxDocumentLength cannot be applied to DataInput sources at all, and maxStringLength does not cover this path because the accumulation bypasses ReadConstrainedTextBuffer. The reporter measured a 20,000,109-character exception message from a 20-million-character malformed token on the DataInput path, against 367 characters for identical input on the InputStream path. Scaling the payload drives the StringBuilder, which also incurs byte-to-char expansion and internal array doubling, to many times the raw payload size and can trigger OutOfMemoryError for the whole JVM. UTF8DataInputJsonParser was introduced in 2.8.0 together with createParser(DataInput); releases before 2.8.0 do not contain the affected class.'
 id: DHI-ubzy-vmgh-3252-rdb4
-modified: "2026-12-26T09:03:41Z"
+modified: "2026-12-27T07:26:57Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

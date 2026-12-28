@@ -632,6 +632,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.4
         purl: pkg:deb/dhi/kibana-9.4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.4.5-1
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.4.9-3
+          events:
+            - introduced: "0"
+            - fixed: 9.4.5-1
+            - introduced: 9.4.8-11
+            - fixed: 9.4.9-3
+          type: ECOSYSTEM
       versions:
         - 9.4.8-11
         - 9.4.8-12
@@ -646,6 +662,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.5
         purl: pkg:deb/dhi/kibana-9.5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.5.5-0
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.5.6-3
+          events:
+            - introduced: "0"
+            - fixed: 9.5.5-0
+            - introduced: 9.5.5-9
+            - fixed: 9.5.6-3
+          type: ECOSYSTEM
       versions:
         - 9.5.5-10
         - 9.5.5-11
@@ -993,7 +1025,7 @@ affected:
         - 1.0.0-8
 details: '@hono/node-server allows running the Hono application on Node.js. From 2.0.0 until 2.1.6, the WebSocket upgrade handler waits for the Hono application to finish asynchronous middleware or handler work without first attaching an error listener to the socket. If an unauthenticated client resets the TCP connection during that window, the socket emits an unhandled ECONNRESET error and terminates the Node.js process. If a global uncaughtException handler suppresses termination, the pending upgrade waiter is not released and repeated requests can grow the heap. This affects applications that enable WebSocket support and perform asynchronous work on the upgrade path. This issue is fixed in version 2.1.6.'
 id: DHI-zoi6-iljg-pydz-g2rf
-modified: "2026-12-26T09:09:51Z"
+modified: "2026-12-27T12:02:23Z"
 published: "2026-11-13T17:05:28Z"
 references:
     - type: ADVISORY

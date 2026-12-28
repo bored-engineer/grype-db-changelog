@@ -166,11 +166,27 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.4
         purl: pkg:deb/dhi/kibana-9.4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 9.4.9-3
+          events:
+            - introduced: "0"
+            - fixed: 9.4.9-3
+          type: ECOSYSTEM
       versions:
+        - 9.4.5-1
+        - 9.4.7-0
+        - 9.4.8-0
+        - 9.4.8-1
         - 9.4.8-11
         - 9.4.8-12
         - 9.4.8-13
         - 9.4.8-14
+        - 9.4.8-2
         - 9.4.8-3
         - 9.4.8-4
         - 9.4.8-5
@@ -187,7 +203,19 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.5
         purl: pkg:deb/dhi/kibana-9.5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 9.5.6-3
+          events:
+            - introduced: "0"
+            - fixed: 9.5.6-3
+          type: ECOSYSTEM
       versions:
+        - 9.5.5-0
         - 9.5.5-1
         - 9.5.5-10
         - 9.5.5-11
@@ -297,7 +325,7 @@ affected:
         - 3.9.0-1
 details: basic-ftp is an FTP client for Node.js. Prior to 6.2.3, FTPContext.send() throws when a command contains carriage return, line feed, or NUL characters, but calls made from response handlers execute synchronously inside the control socket's data event without an exception boundary. In Client.login(), an attacker-influenced password reaches the PASS command after a server sends a 331 response, and in a resumed download an attacker-influenced remote path reaches the RETR command after a 350 response to REST. The resulting exception does not reject client.access() or downloadTo(), escapes ordinary promise error handling, and terminates the Node.js process, while the validation guard still prevents command injection. This issue is fixed in version 6.2.3.
 id: DHI-nyrq-k3f6-aioo-m726
-modified: "2026-12-22T09:51:13Z"
+modified: "2026-12-27T12:02:18Z"
 published: "2026-11-20T01:06:36Z"
 references:
     - type: ADVISORY

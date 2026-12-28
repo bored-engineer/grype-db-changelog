@@ -26179,18 +26179,6 @@ affected:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.23
-        name: gops
-        purl: pkg:apk/dhi/gops
-      versions:
-        - 0.3.29-r1
-        - 0.3.29-r2
-        - 0.3.29-r3
-        - 0.3.29-r4
-        - 0.3.29-r5
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Alpine:3.23
         name: gops-dev
         purl: pkg:apk/dhi/gops-dev
       versions:
@@ -82144,18 +82132,6 @@ affected:
         - 4.16.2-r0
         - 4.16.2-r1
         - 4.16.2-r2
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Alpine:3.24
-        name: gops
-        purl: pkg:apk/dhi/gops
-      versions:
-        - 0.3.29-r1
-        - 0.3.29-r2
-        - 0.3.29-r3
-        - 0.3.29-r4
-        - 0.3.29-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -138475,26 +138451,46 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: golang-msft-fips-1.27
         purl: pkg:deb/dhi/golang-msft-fips-1.27
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-18"
+                      kind: advisory
+                      version: 1.27.2-1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.27.2-1+dhi0
+          type: ECOSYSTEM
       versions:
         - 1.27.0-1+dhi1
         - 1.27.0-1+dhi2
         - 1.27.0-1+dhi3
         - 1.27.1-1+dhi0
         - 1.27.1-2+dhi0
-        - 1.27.2-1+dhi0
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: golang-msft-fips-1.27-dev
         purl: pkg:deb/dhi/golang-msft-fips-1.27-dev
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-18"
+                      kind: advisory
+                      version: 1.27.2-1+dhi0
+          events:
+            - introduced: "0"
+            - fixed: 1.27.2-1+dhi0
+          type: ECOSYSTEM
       versions:
         - 1.27.0-1+dhi1
         - 1.27.0-1+dhi2
         - 1.27.0-1+dhi3
         - 1.27.1-1+dhi0
         - 1.27.1-2+dhi0
-        - 1.27.2-1+dhi0
     - database_specific:
         owner_kind: HSP
       package:
@@ -138671,18 +138667,6 @@ affected:
         - 4.16.2-0
         - 4.16.2-1
         - 4.16.2-2
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: gops
-        purl: pkg:deb/dhi/gops
-      versions:
-        - 0.3.29-1
-        - 0.3.29-2
-        - 0.3.29-3
-        - 0.3.29-4
-        - 0.3.29-5
     - database_specific:
         owner_kind: HSP
       package:
@@ -171619,7 +171603,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'HTTP/2 servers could end up crashing due to inadvertently modifying its HPACK encoder concurrently. This happens because the server modifies the HPACK encoder from two goroutines without synchronization: one uses the encoder to encode a HEADERS frame as part of a response sent to a client and the other modifies the encoder''s table size when handling a SETTINGS frame containing SETTINGS_HEADER_TABLE_SIZE that a client sends. A malicious client can repeatedly send a request while changing the header table size to crash the server.'
 id: DHI-5lns-gzlv-hp2l-5hql
-modified: "2026-12-25T23:56:44Z"
+modified: "2026-12-28T00:06:43Z"
 published: "2026-12-18T18:27:09Z"
 references:
     - type: ADVISORY

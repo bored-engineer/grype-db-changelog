@@ -629,11 +629,27 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.4
         purl: pkg:deb/dhi/kibana-9.4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.4.9-3
+          events:
+            - introduced: "0"
+            - fixed: 9.4.9-3
+          type: ECOSYSTEM
       versions:
+        - 9.4.5-1
+        - 9.4.7-0
+        - 9.4.8-0
+        - 9.4.8-1
         - 9.4.8-11
         - 9.4.8-12
         - 9.4.8-13
         - 9.4.8-14
+        - 9.4.8-2
         - 9.4.8-3
         - 9.4.8-4
         - 9.4.8-5
@@ -650,7 +666,19 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kibana-9.5
         purl: pkg:deb/dhi/kibana-9.5
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 9.5.6-3
+          events:
+            - introduced: "0"
+            - fixed: 9.5.6-3
+          type: ECOSYSTEM
       versions:
+        - 9.5.5-0
         - 9.5.5-1
         - 9.5.5-10
         - 9.5.5-11
@@ -1037,7 +1065,7 @@ affected:
         - 1.0.0-8
 details: 'Hono is a Web application framework that provides support for any JavaScript runtime. From 4.1.4 until 4.13.16, RegExpRouter can omit wildcard middleware in three version-specific cases: since 4.13.0, middleware using the explicit default parameter pattern in /api/:tenant{[^/]+}/admin/* is not applied to a route written as /api/:tenant/admin/:id; since 4.1.4, middleware on /admin/* is not applied to a route registered as /admin* for paths under /admin/; and since 4.4.0, a request path containing an encoded line terminator can reach the not-found handler without wildcard middleware. The default SmartRouter selects RegExpRouter for most applications, and the router''s registration-time coverage calculation treated the first two matching pattern pairs as different while its compiled wildcard did not match line terminators in the third case. An unauthenticated client can reach a route handler or the not-found handler without authentication or authorization middleware registered on the wildcard path. TrieRouter, LinearRouter, and PatternRouter apply the middleware in the three described cases. This issue is fixed in version 4.13.16.'
 id: DHI-xvkl-jsdt-rnij-bz5a
-modified: "2026-12-26T09:11:35Z"
+modified: "2026-12-27T12:06:21Z"
 published: "2026-11-13T17:05:28Z"
 references:
     - type: ADVISORY

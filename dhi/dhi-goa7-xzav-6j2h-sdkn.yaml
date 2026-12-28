@@ -128250,10 +128250,10 @@ affected:
                 fixes:
                     - date: "2026-11-24"
                       kind: advisory
-                      version: 1.20.4-1
+                      version: 1.20.4-2
           events:
             - introduced: "0"
-            - fixed: 1.20.4-1
+            - fixed: 1.20.4-2
           type: ECOSYSTEM
       versions:
         - 1.20.3-0
@@ -128269,6 +128269,7 @@ affected:
         - 1.20.3-8
         - 1.20.3-9
         - 1.20.4-0
+        - 1.20.4-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -128312,10 +128313,10 @@ affected:
                 fixes:
                     - date: "2026-11-24"
                       kind: advisory
-                      version: 1.20.4-1
+                      version: 1.20.4-2
           events:
             - introduced: "0"
-            - fixed: 1.20.4-1
+            - fixed: 1.20.4-2
           type: ECOSYSTEM
       versions:
         - 1.20.3-0
@@ -128331,6 +128332,7 @@ affected:
         - 1.20.3-8
         - 1.20.3-9
         - 1.20.4-0
+        - 1.20.4-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -128362,6 +128364,72 @@ affected:
         - 1.20.3-8
         - 1.20.3-9
         - 1.20.4-0
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: cert-manager-1.21
+        purl: pkg:deb/dhi/cert-manager-1.21
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-24"
+                      kind: advisory
+                      version: 1.21.2-2
+          events:
+            - introduced: "0"
+            - fixed: 1.21.2-2
+          type: ECOSYSTEM
+      versions:
+        - 1.21.0-0
+        - 1.21.1-0
+        - 1.21.1-1
+        - 1.21.1-10
+        - 1.21.1-11
+        - 1.21.1-2
+        - 1.21.1-3
+        - 1.21.1-4
+        - 1.21.1-5
+        - 1.21.1-6
+        - 1.21.1-7
+        - 1.21.1-8
+        - 1.21.1-9
+        - 1.21.2-0
+        - 1.21.2-1
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: cert-manager-1.21-fips
+        purl: pkg:deb/dhi/cert-manager-1.21-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-24"
+                      kind: advisory
+                      version: 1.21.2-2
+          events:
+            - introduced: "0"
+            - fixed: 1.21.2-2
+          type: ECOSYSTEM
+      versions:
+        - 1.21.0-0
+        - 1.21.1-0
+        - 1.21.1-1
+        - 1.21.1-10
+        - 1.21.1-11
+        - 1.21.1-2
+        - 1.21.1-3
+        - 1.21.1-4
+        - 1.21.1-5
+        - 1.21.1-6
+        - 1.21.1-7
+        - 1.21.1-8
+        - 1.21.1-9
+        - 1.21.2-0
+        - 1.21.2-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -186597,7 +186665,7 @@ database_specific:
         - legacy_package_image_owner
 details: OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.
 id: DHI-goa7-xzav-6j2h-sdkn
-modified: "2026-12-25T02:20:39Z"
+modified: "2026-12-27T05:45:57Z"
 published: "2026-11-24T19:48:50Z"
 references:
     - type: ADVISORY
