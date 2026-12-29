@@ -35,6 +35,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
         - 2.4.4-r0
         - 2.6.4-r0
     - database_specific:
@@ -79,6 +80,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
         - 2.6.4-r0
         - 2.6.4-r1
         - 2.6.5-r1
@@ -132,6 +134,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
         - 2.6.4-r0
     - database_specific:
         owner_kind: HSP
@@ -175,6 +178,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
         - 2.6.4-r0
         - 2.6.4-r1
         - 2.6.5-r1
@@ -214,10 +218,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: uv
         purl: pkg:apk/dhi/uv
-      ranges:
-        - events:
-            - introduced: 0.13.8-r0
-          type: ECOSYSTEM
       versions:
         - 0.13.10-r0
         - 0.13.10-r1
@@ -238,10 +238,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: uv-fips
         purl: pkg:apk/dhi/uv-fips
-      ranges:
-        - events:
-            - introduced: 0.13.9-r1
-          type: ECOSYSTEM
       versions:
         - 0.13.10-r0
         - 0.13.10-r1
@@ -289,6 +285,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -324,6 +321,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -359,6 +357,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -394,6 +393,7 @@ affected:
         - 2.33.0-r3
         - 2.33.0-r4
         - 2.33.0-r5
+        - 2.33.0-r6
     - database_specific:
         owner_kind: HSP
       package:
@@ -415,10 +415,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: uv
         purl: pkg:apk/dhi/uv
-      ranges:
-        - events:
-            - introduced: 0.13.8-r0
-          type: ECOSYSTEM
       versions:
         - 0.13.10-r0
         - 0.13.10-r1
@@ -439,10 +435,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: uv-fips
         purl: pkg:apk/dhi/uv-fips
-      ranges:
-        - events:
-            - introduced: 0.13.9-r1
-          type: ECOSYSTEM
       versions:
         - 0.13.10-r0
         - 0.13.10-r1
@@ -490,6 +482,7 @@ affected:
         - 2.33.0-3
         - 2.33.0-4
         - 2.33.0-5
+        - 2.33.0-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -525,6 +518,7 @@ affected:
         - 2.33.0-3
         - 2.33.0-4
         - 2.33.0-5
+        - 2.33.0-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -560,6 +554,7 @@ affected:
         - 2.33.0-3
         - 2.33.0-4
         - 2.33.0-5
+        - 2.33.0-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -595,6 +590,7 @@ affected:
         - 2.33.0-3
         - 2.33.0-4
         - 2.33.0-5
+        - 2.33.0-6
     - database_specific:
         owner_kind: HSP
       package:
@@ -707,16 +703,13 @@ affected:
         - 0.13.9-2
         - 0.14.0-0
         - 0.14.0-1
+        - 0.14.0-2
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Debian:13
         name: uv-fips
         purl: pkg:deb/dhi/uv-fips
-      ranges:
-        - events:
-            - introduced: 0.13.9-2
-          type: ECOSYSTEM
       versions:
         - 0.13.10-0
         - 0.13.10-1
@@ -742,13 +735,13 @@ details: |-
     runs as root.
 
     The bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13
-    do. Versions before 6.0 also stop reading at a header with an unknown flag, which current versions
-    of dbus-daemon pass on too.
+    do. Versions before 5.19.1 also stop reading at a header with an unknown flag, which current
+    versions of dbus-daemon pass on too.
 
     The flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when
     `zbus::Connection::closed()` (available since zbus 5.18) returns, so that systemd restarts it.
 id: DHI-mhvt-7ecg-dpz6-lizf
-modified: "2026-12-27T12:46:45Z"
+modified: "2026-12-28T22:01:13Z"
 published: "2026-12-27T12:46:45Z"
 references:
     - type: ADVISORY
@@ -759,6 +752,8 @@ references:
       url: https://scout.docker.com/v/DHI-mhvt-7ecg-dpz6-lizf
     - type: FIX
       url: https://github.com/z-galaxy/zbus/pull/2251
+    - type: FIX
+      url: https://github.com/z-galaxy/zbus/pull/2267
     - type: WEB
       url: https://github.com/z-galaxy/zbus/issues/2123
 schema_version: 1.8.0
