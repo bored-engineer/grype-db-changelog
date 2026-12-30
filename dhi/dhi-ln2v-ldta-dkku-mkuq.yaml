@@ -76,6 +76,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: litellm
         purl: pkg:deb/dhi/litellm
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.104.1-0
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.95.0-0
+          events:
+            - introduced: "0"
+            - fixed: 1.95.0-0
+            - introduced: 1.102.0-0
+            - fixed: 1.104.1-0
+          type: ECOSYSTEM
       versions:
         - 1.102.0-0
         - 1.103.0-0
@@ -116,7 +132,7 @@ affected:
         - 0.15.4-19
 details: filelock is a platform-independent file lock for Python. From 4.0.0 until 4.2.1, SoftReadWriteLock refreshes holder records by name, allowing another local user with rename access to the lock directory to replace a record with a named pipe and stall the lock, or under a permissive hard-link policy to link a reachable target file and cause the lock user to write through it. This issue is fixed in version 4.2.1.
 id: DHI-ln2v-ldta-dkku-mkuq
-modified: "2026-12-27T19:06:41Z"
+modified: "2026-12-29T15:44:09Z"
 published: "2026-11-20T16:52:06Z"
 references:
     - type: ADVISORY

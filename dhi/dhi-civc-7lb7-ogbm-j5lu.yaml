@@ -7,8 +7,15 @@ affected:
         name: sqlite3
         purl: pkg:deb/dhi/sqlite3
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-25"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi11
+          events:
             - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi11
           type: ECOSYSTEM
       versions:
         - 3.46.1-7+deb13u1+dhi0
@@ -18,7 +25,6 @@ affected:
         - 3.46.1-7+deb13u2+dhi0
         - 3.46.1-7+deb13u2+dhi1
         - 3.46.1-7+deb13u2+dhi10
-        - 3.46.1-7+deb13u2+dhi11
         - 3.46.1-7+deb13u2+dhi2
         - 3.46.1-7+deb13u2+dhi3
         - 3.46.1-7+deb13u2+dhi4
@@ -33,7 +39,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite before 3.55.0 contains a NULL pointer dereference vulnerability in decimal_new() in the decimal extension that allows attackers to crash the process by passing an unexpanded zeroblob. Attackers able to execute SQL can lower PRAGMA hard_heap_limit and pass zeroblob(8) to decimal() to trigger an invalid read and crash the host process.
 id: DHI-civc-7lb7-ogbm-j5lu
-modified: "2026-12-28T21:33:49Z"
+modified: "2026-12-29T11:44:07Z"
 published: "2026-12-25T09:05:21Z"
 references:
     - type: ADVISORY

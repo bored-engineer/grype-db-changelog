@@ -8,7 +8,7 @@ affected:
         purl: pkg:deb/dhi/openssh
       ranges:
         - events:
-            - introduced: 1:10.0p1-7+deb13u2dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1:10.0p1-7+deb13u2dhi0
@@ -18,19 +18,25 @@ affected:
         - 1:10.0p1-7+deb13u4+dhi3
         - 1:10.0p1-7+deb13u4+dhi4
         - 1:10.0p1-7+deb13u4dhi0
-details: |-
-    - openssh <unfixed>
-    - openssh-gssapi <unfixed>
-    https://www.openssh.org/releasenotes.html#10.7
+details: sshd in OpenSSH before 10.7, when host-based authentication is used, lacks a revocation check associated with known_hosts2 (aka legacy alternate hostfiles).
 id: DHI-vfwy-de4i-n4xp-cgkw
-modified: "2026-12-28T22:44:04Z"
+modified: "2026-12-29T19:03:09Z"
 published: "2026-12-28T21:16:08Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-161204
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-161204
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-vfwy-de4i-n4xp-cgkw
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-161204
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-161204
 schema_version: 1.8.0
-summary: '- openssh <unfixed>'
+severity:
+    - score: CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N
+      type: CVSS_V3
+summary: sshd in OpenSSH before 10.7, when host-based authentication is used, lacks a revocation check associated with…
 upstream:
     - CVE-2026-161204

@@ -110,6 +110,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: dockge-1
         purl: pkg:apk/dhi/dockge-1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.5.0-r5
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0-r5
+          type: ECOSYSTEM
       versions:
         - 1.5.0-r0
         - 1.5.0-r1
@@ -122,6 +133,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: dockge-1-fips
         purl: pkg:apk/dhi/dockge-1-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.5.0-r5
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0-r5
+          type: ECOSYSTEM
       versions:
         - 1.5.0-r0
         - 1.5.0-r1
@@ -150,6 +172,7 @@ affected:
         - 12.11.5-r12
         - 12.11.5-r13
         - 12.11.5-r14
+        - 12.11.5-r15
         - 12.11.5-r2
         - 12.11.5-r3
         - 12.11.5-r4
@@ -180,6 +203,7 @@ affected:
         - 12.11.5-r12
         - 12.11.5-r13
         - 12.11.5-r14
+        - 12.11.5-r15
         - 12.11.5-r2
         - 12.11.5-r3
         - 12.11.5-r4
@@ -1596,6 +1620,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dockge-1
         purl: pkg:apk/dhi/dockge-1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.5.0-r5
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0-r5
+          type: ECOSYSTEM
       versions:
         - 1.5.0-r0
         - 1.5.0-r1
@@ -1608,6 +1643,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: dockge-1-fips
         purl: pkg:apk/dhi/dockge-1-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.5.0-r5
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0-r5
+          type: ECOSYSTEM
       versions:
         - 1.5.0-r0
         - 1.5.0-r1
@@ -1636,6 +1682,7 @@ affected:
         - 12.11.5-r12
         - 12.11.5-r13
         - 12.11.5-r14
+        - 12.11.5-r15
         - 12.11.5-r2
         - 12.11.5-r3
         - 12.11.5-r4
@@ -1666,6 +1713,7 @@ affected:
         - 12.11.5-r12
         - 12.11.5-r13
         - 12.11.5-r14
+        - 12.11.5-r15
         - 12.11.5-r2
         - 12.11.5-r3
         - 12.11.5-r4
@@ -3213,6 +3261,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: dockge-1
         purl: pkg:deb/dhi/dockge-1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.5.0-6
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0-6
+          type: ECOSYSTEM
       versions:
         - 1.5.0-0
         - 1.5.0-1
@@ -3226,6 +3285,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: dockge-1-fips
         purl: pkg:deb/dhi/dockge-1-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-16"
+                      kind: advisory
+                      version: 1.5.0-6
+          events:
+            - introduced: "0"
+            - fixed: 1.5.0-6
+          type: ECOSYSTEM
       versions:
         - 1.5.0-0
         - 1.5.0-1
@@ -3470,6 +3540,7 @@ affected:
         - 12.11.5-12
         - 12.11.5-13
         - 12.11.5-14
+        - 12.11.5-15
         - 12.11.5-2
         - 12.11.5-3
         - 12.11.5-4
@@ -3500,6 +3571,7 @@ affected:
         - 12.11.5-12
         - 12.11.5-13
         - 12.11.5-14
+        - 12.11.5-15
         - 12.11.5-2
         - 12.11.5-3
         - 12.11.5-4
@@ -4290,6 +4362,7 @@ affected:
         - 1.11.1-14
         - 1.11.1-15
         - 1.11.1-16
+        - 1.11.1-17
         - 1.11.1-2
         - 1.11.1-3
         - 1.11.1-4
@@ -6167,7 +6240,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'node-semver is the semver parser for node. Prior to versions 5.7.3, 6.3.2, and 7.8.6, parsing a crafted version range containing a long sequence of `v` or `=` characters can cause excessive CPU use in `semver`. Processing time grows quadratically with input length: doubling the input length takes approximately four times as long to process. The impact is denial of service only. Range parsing is synchronous, so a slow parse can block the Node.js event loop and delay other work in the same process. Applications are affected if they pass untrusted range strings to a range-parsing API, such as `new Range()`, `validRange()`, `satisfies()`, `maxSatisfying()`, or `minSatisfying()`, without an appropriate input-length limit. This issue concerns range parsing, not APIs that only parse or compare individual versions. The reported tests showed substantial delays for crafted strings longer than approximately 16,000 characters, including about 1.3 seconds for 32,000 characters and 5 seconds for 64,000 characters. These measurements depend on the runtime and hardware; 16,000 characters is not a guaranteed safe cutoff. Applications that only process trusted ranges, or enforce a sufficiently small range-length limit before parsing, are not exposed to this attack. The fixes in versions 5.7.3, 6.3.2, and 7.8.6 replace the affected regex-based comparator whitespace normalization with a scanner. The existing exported regular expressions are unchanged. As a workaround, reject untrusted range strings that exceed an application-appropriate length limit before calling any range-parsing API. For applications that only need short ranges, a limit of 256 characters is one option. Choose a limit that accommodates legitimate inputs; do not truncate ranges, because truncation can change their meaning.'
 id: DHI-yqkb-hhm5-co25-tlb3
-modified: "2026-12-28T23:33:58Z"
+modified: "2026-12-29T16:08:05Z"
 published: "2026-12-16T00:20:59Z"
 references:
     - type: ADVISORY

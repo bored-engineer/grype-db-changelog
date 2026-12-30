@@ -8,7 +8,7 @@ affected:
         purl: pkg:deb/dhi/openssh
       ranges:
         - events:
-            - introduced: 1:10.0p1-7+deb13u2dhi0
+            - introduced: "0"
           type: ECOSYSTEM
       versions:
         - 1:10.0p1-7+deb13u2dhi0
@@ -18,19 +18,25 @@ affected:
         - 1:10.0p1-7+deb13u4+dhi3
         - 1:10.0p1-7+deb13u4+dhi4
         - 1:10.0p1-7+deb13u4dhi0
-details: |-
-    - openssh <unfixed>
-    - openssh-gssapi <unfixed>
-    https://www.openssh.org/releasenotes.html#10.7
+details: sshd in OpenSSH before 10.7, when KerberosAuthentication is used, allows login spoofing because it mishandles a missing host keytab or one that lacks the server principal.
 id: DHI-iyuh-7j42-2fkd-dskc
-modified: "2026-12-28T22:44:04Z"
+modified: "2026-12-29T19:03:09Z"
 published: "2026-12-28T21:16:08Z"
 references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-161187
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-161187
     - type: ADVISORY
       url: https://scout.docker.com/v/DHI-iyuh-7j42-2fkd-dskc
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-161187
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-161187
 schema_version: 1.8.0
-summary: '- openssh <unfixed>'
+severity:
+    - score: CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N
+      type: CVSS_V3
+summary: sshd in OpenSSH before 10.7, when KerberosAuthentication is used, allows login spoofing because it mishandles a missing…
 upstream:
     - CVE-2026-161187

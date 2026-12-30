@@ -576,6 +576,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: linstor-gui-1
         purl: pkg:deb/dhi/linstor-gui-1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.9.10-5
+          events:
+            - introduced: "0"
+            - fixed: 1.9.10-5
+          type: ECOSYSTEM
       versions:
         - 1.9.10-1
         - 1.9.10-2
@@ -788,7 +799,7 @@ affected:
         - 2.5.9-1
 details: fast-xml-parser allows users to process XML from JS object without C/C++ based libraries or callbacks. Prior to 5.12.0, when the non-default stopNodes option is enabled, readStopNodeData() in OrderedObjParser.js calls readTagExp() for each less-than character in an unterminated stop-node body and repeatedly rescans the remaining input while looking for a closing greater-than character. An attacker who supplies XML containing many tag fragments without a later closing character can cause quadratic rescanning before parsing fails, blocking a Node.js event loop and causing CPU-exhaustion denial of service. This issue is fixed in version 5.12.0.
 id: DHI-sgvi-7hly-wruy-cl6d
-modified: "2026-12-26T20:06:12Z"
+modified: "2026-12-29T02:24:00Z"
 published: "2026-11-11T18:19:51Z"
 references:
     - type: ADVISORY

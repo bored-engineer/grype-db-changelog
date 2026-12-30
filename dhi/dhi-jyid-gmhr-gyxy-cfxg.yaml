@@ -31,6 +31,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: litellm
         purl: pkg:deb/dhi/litellm
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.106.0-1
+          events:
+            - introduced: "0"
+            - fixed: 1.106.0-1
+          type: ECOSYSTEM
       versions:
         - 1.100.0-0
         - 1.100.1-0
@@ -45,6 +56,7 @@ affected:
         - 1.104.2-0
         - 1.104.3-0
         - 1.105.1-0
+        - 1.106.0-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -261,7 +273,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. From 5.1.0 until 13.0.0, Pillow's PdfParser.get_value() can recurse without a limit while reading nested PDF objects. The parser follows attacker-controlled arrays and dictionaries when an existing PDF is opened for append. An attacker can provide a deeply nested PDF to an application that saves an image with PDF append enabled. This can raise an uncaught RecursionError or terminate the worker, causing denial of service. This issue is fixed in version 13.0.0.
 id: DHI-jyid-gmhr-gyxy-cfxg
-modified: "2026-12-22T03:05:22Z"
+modified: "2026-12-29T15:32:26Z"
 published: "2026-11-20T16:49:34Z"
 references:
     - type: ADVISORY

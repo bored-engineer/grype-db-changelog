@@ -7,8 +7,15 @@ affected:
         name: sqlite3
         purl: pkg:deb/dhi/sqlite3
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-25"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi11
+          events:
             - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi11
           type: ECOSYSTEM
       versions:
         - 3.46.1-7+deb13u1+dhi0
@@ -18,7 +25,6 @@ affected:
         - 3.46.1-7+deb13u2+dhi0
         - 3.46.1-7+deb13u2+dhi1
         - 3.46.1-7+deb13u2+dhi10
-        - 3.46.1-7+deb13u2+dhi11
         - 3.46.1-7+deb13u2+dhi2
         - 3.46.1-7+deb13u2+dhi3
         - 3.46.1-7+deb13u2+dhi4
@@ -33,7 +39,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite 3.40.0 before 3.55.0 contains a NULL pointer dereference in recoverPageIsUsed() that allows attackers to cause crashes by supplying crafted database files. Attackers can embed page_is_used() calls in sqlite_schema SQL, such as CREATE TABLE AS SELECT or DEFAULT clauses, to crash the shell or applications running recovery.
 id: DHI-74np-l6bg-zrcy-wh7c
-modified: "2026-12-28T21:33:49Z"
+modified: "2026-12-29T10:57:52Z"
 published: "2026-12-25T09:06:50Z"
 references:
     - type: ADVISORY

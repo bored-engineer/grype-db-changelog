@@ -7,8 +7,15 @@ affected:
         name: sqlite3
         purl: pkg:deb/dhi/sqlite3
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-25"
+                      kind: advisory
+                      version: 3.46.1-7+deb13u2+dhi11
+          events:
             - introduced: "0"
+            - fixed: 3.46.1-7+deb13u2+dhi11
           type: ECOSYSTEM
       versions:
         - 3.46.1-7+deb13u1+dhi0
@@ -18,7 +25,6 @@ affected:
         - 3.46.1-7+deb13u2+dhi0
         - 3.46.1-7+deb13u2+dhi1
         - 3.46.1-7+deb13u2+dhi10
-        - 3.46.1-7+deb13u2+dhi11
         - 3.46.1-7+deb13u2+dhi2
         - 3.46.1-7+deb13u2+dhi3
         - 3.46.1-7+deb13u2+dhi4
@@ -33,7 +39,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite 3.31.0 before 3.55.0 contains an uncontrolled recursion vulnerability in sqlite3ExprCodeGeneratedColumn() that allows attackers to exhaust the call stack via chained generated columns. Attackers can supply a database file or SQL defining long chains of dependent VIRTUAL generated columns and a trigger, causing the next UPDATE to crash the host process.
 id: DHI-ywq6-pl7x-n4qe-2t53
-modified: "2026-12-28T21:33:49Z"
+modified: "2026-12-29T11:26:56Z"
 published: "2026-12-25T09:05:21Z"
 references:
     - type: ADVISORY

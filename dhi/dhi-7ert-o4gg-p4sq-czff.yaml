@@ -521,6 +521,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: litellm
         purl: pkg:deb/dhi/litellm
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.110.2-2
+          events:
+            - introduced: "0"
+            - fixed: 1.110.2-2
+          type: ECOSYSTEM
       versions:
         - 1.100.0-0
         - 1.100.1-0
@@ -1225,7 +1236,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. Prior to 4.3.0, an async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local account sharing the application’s process and thread quota could trigger the submission failure. This issue is fixed in version 4.3.0.
 id: DHI-7ert-o4gg-p4sq-czff
-modified: "2026-12-25T00:23:41Z"
+modified: "2026-12-29T17:52:35Z"
 published: "2026-12-05T20:09:57Z"
 references:
     - type: ADVISORY

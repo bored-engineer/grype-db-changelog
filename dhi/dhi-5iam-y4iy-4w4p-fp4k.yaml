@@ -20,10 +20,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: openmetadata-server-1.12
         purl: pkg:apk/dhi/openmetadata-server-1.12
-      ranges:
-        - events:
-            - introduced: 1.12.13-r3
-          type: ECOSYSTEM
       versions:
         - 1.12.13-r3
         - 1.12.13-r4
@@ -139,10 +135,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: openmetadata-server-1.12
         purl: pkg:apk/dhi/openmetadata-server-1.12
-      ranges:
-        - events:
-            - introduced: 1.12.13-r3
-          type: ECOSYSTEM
       versions:
         - 1.12.13-r3
         - 1.12.13-r4
@@ -245,8 +237,15 @@ affected:
         name: data-prepper
         purl: pkg:deb/dhi/data-prepper
       ranges:
-        - events:
-            - introduced: 2.16.0-1
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-28"
+                      kind: advisory
+                      version: 2.17.1-5
+          events:
+            - introduced: "0"
+            - fixed: 2.17.1-5
           type: ECOSYSTEM
       versions:
         - 2.16.0-1
@@ -278,8 +277,15 @@ affected:
         name: datahub-frontend-react
         purl: pkg:deb/dhi/datahub-frontend-react
       ranges:
-        - events:
-            - introduced: 1.6.0.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-28"
+                      kind: advisory
+                      version: 1.7.0.1-38
+          events:
+            - introduced: "0"
+            - fixed: 1.7.0.1-38
           type: ECOSYSTEM
       versions:
         - 1.6.0.1-0
@@ -331,8 +337,15 @@ affected:
         name: datahub-gms
         purl: pkg:deb/dhi/datahub-gms
       ranges:
-        - events:
-            - introduced: 1.6.0.1-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-28"
+                      kind: advisory
+                      version: 1.7.0.1-54
+          events:
+            - introduced: "0"
+            - fixed: 1.7.0.1-54
           type: ECOSYSTEM
       versions:
         - 1.6.0.1-0
@@ -404,8 +417,15 @@ affected:
         name: datahub-gms-fips
         purl: pkg:deb/dhi/datahub-gms-fips
       ranges:
-        - events:
-            - introduced: 1.7.0.1-21
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-28"
+                      kind: advisory
+                      version: 1.7.0.1-54
+          events:
+            - introduced: "0"
+            - fixed: 1.7.0.1-54
           type: ECOSYSTEM
       versions:
         - 1.7.0.1-21
@@ -447,10 +467,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: datahub-mae-consumer
         purl: pkg:deb/dhi/datahub-mae-consumer
-      ranges:
-        - events:
-            - introduced: 1.6.0.1-0
-          type: ECOSYSTEM
       versions:
         - 1.6.0.1-0
         - 1.6.0.1-1
@@ -518,10 +534,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: datahub-mae-consumer-fips
         purl: pkg:deb/dhi/datahub-mae-consumer-fips
-      ranges:
-        - events:
-            - introduced: 1.7.0.1-0
-          type: ECOSYSTEM
       versions:
         - 1.7.0.1-0
         - 1.7.0.1-1
@@ -559,10 +571,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: datahub-mce-consumer
         purl: pkg:deb/dhi/datahub-mce-consumer
-      ranges:
-        - events:
-            - introduced: 1.7.0-1
-          type: ECOSYSTEM
       versions:
         - 1.10.0-0
         - 1.10.0-1
@@ -601,10 +609,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: datahub-mce-consumer-fips
         purl: pkg:deb/dhi/datahub-mce-consumer-fips
-      ranges:
-        - events:
-            - introduced: 1.7.0-1
-          type: ECOSYSTEM
       versions:
         - 1.10.0-0
         - 1.10.0-1
@@ -644,8 +648,15 @@ affected:
         name: datahub-upgrade
         purl: pkg:deb/dhi/datahub-upgrade
       ranges:
-        - events:
-            - introduced: 1.7.0-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-28"
+                      kind: advisory
+                      version: 1.10.0-2
+          events:
+            - introduced: "0"
+            - fixed: 1.10.0-2
           type: ECOSYSTEM
       versions:
         - 1.10.0-0
@@ -748,10 +759,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: openmetadata-server-1.12
         purl: pkg:deb/dhi/openmetadata-server-1.12
-      ranges:
-        - events:
-            - introduced: 1.12.13-3
-          type: ECOSYSTEM
       versions:
         - 1.12.13-3
         - 1.12.13-4
@@ -818,10 +825,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: opensearch
         purl: pkg:deb/dhi/opensearch
-      ranges:
-        - events:
-            - introduced: 3.8.0-3
-          type: ECOSYSTEM
       versions:
         - 3.10.0-0
         - 3.10.0-1
@@ -903,7 +906,7 @@ database_specific:
         - legacy_package_image_owner
 details: In Eclipse Parsson published Maven Central artifacts before version 1.1.8, the JSON parser did not enforce a default maximum on the number of characters consumed while parsing a single JSON document. Applications that parse attacker- controlled JSON can be forced to consume excessive CPU and memory by processing very large documents, including large arrays, objects, strings, numbers, whitespace, or nested structures, resulting in a denial of service. Eclipse Parsson 1.1.8 introduces a configurable maximum parsing limit with a default limit of 15 million parser-consumed characters.
 id: DHI-5iam-y4iy-4w4p-fp4k
-modified: "2026-12-28T21:41:59Z"
+modified: "2026-12-29T09:52:27Z"
 published: "2026-12-28T21:41:59Z"
 references:
     - type: ADVISORY

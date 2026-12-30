@@ -291,6 +291,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: litellm
         purl: pkg:deb/dhi/litellm
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.110.2-2
+                    - date: "2026-12-05"
+                      kind: advisory
+                      version: 1.95.0-0
+          events:
+            - introduced: "0"
+            - fixed: 1.95.0-0
+            - introduced: 1.108.3-0
+            - fixed: 1.110.2-2
+          type: ECOSYSTEM
       versions:
         - 1.108.3-0
         - 1.108.3-1
@@ -690,7 +706,7 @@ database_specific:
         - legacy_package_image_owner
 details: filelock is a platform-independent file lock for Python. From 4.2.1 until 4.3.0, on POSIX, ReadWriteLock can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit where another local account can rename directories. The confirmed impact is confined to empty directories. This issue is fixed in version 4.3.0.
 id: DHI-vsjv-yrpq-ux7a-g75t
-modified: "2026-12-25T00:25:17Z"
+modified: "2026-12-29T17:26:19Z"
 published: "2026-12-05T20:09:57Z"
 references:
     - type: ADVISORY
