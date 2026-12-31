@@ -7,17 +7,23 @@ affected:
         name: nmap
         purl: pkg:deb/dhi/nmap
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-26"
+                      kind: advisory
+                      version: 7.95+dfsg-3+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 7.95+dfsg-3+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 7.95+dfsg-3+deb13u0+dhi0
         - 7.95+dfsg-3+deb13u0+dhi1
         - 7.95+dfsg-3+deb13u0+dhi2
-        - 7.95+dfsg-3+deb13u0+dhi3
 details: Nmap before 7.992 contains a hardcoded cryptographic key vulnerability in the DHCAST128 login of the NSE afp.lua library, which uses a fixed, publicly known Diffie-Hellman private exponent. A passive observer of the network traffic between Nmap and an Apple Filing Protocol server can compute the shared secret from the hardcoded exponent and the server's public value and decrypt the password supplied to scripts such as afp-showmount.nse and afp-brute.nse through the afp.username and afp.password arguments, without man-in-the-middle access or cryptanalysis.
 id: DHI-d7db-a32u-2g7n-y4uc
-modified: "2026-12-29T05:14:05Z"
+modified: "2026-12-30T09:58:53Z"
 published: "2026-11-26T01:24:41Z"
 references:
     - type: ADVISORY

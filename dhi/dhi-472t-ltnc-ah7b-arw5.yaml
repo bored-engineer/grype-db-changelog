@@ -1,0 +1,34 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+details: |-
+    IO::Socket::SSL versions from 2.091 before 2.100 for Perl leak memory when a TLS handshake error occurs in start_SSL.
+
+    IO::Socket::SSL provides TLS sockets with the IO::Socket interface.
+
+    A handshake error sets the socket's open state to -1, which stop_SSL treats as an open connection. It returns before freeing the TLS object, and start_SSL then restores the socket's original class, so the destructor that would free it never runs.
+
+    A remote client can exhaust the memory of a server that upgrades accepted sockets with start_SSL by repeatedly sending data that is not TLS.
+id: DHI-472t-ltnc-ah7b-arw5
+modified: "2026-12-30T21:43:06Z"
+published: "2026-12-30T02:56:23Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-161326
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-161326
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-472t-ltnc-ah7b-arw5
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-161326
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-161326
+    - type: FIX
+      url: https://github.com/noxxi/p5-io-socket-ssl/commit/0397bf283eb0ec1c48bfd5c2e87deeede502ec7f
+    - type: FIX
+      url: https://github.com/noxxi/p5-io-socket-ssl/pull/189
+    - type: WEB
+      url: https://github.com/noxxi/p5-io-socket-ssl/issues/187
+schema_version: 1.8.0
+summary: IO::Socket::SSL versions from 2.091 before 2.100 for Perl leak memory when a TLS handshake error occurs in start_SSL.
+upstream:
+    - CVE-2026-161326
+withdrawn: "2026-12-30T13:42:38Z"

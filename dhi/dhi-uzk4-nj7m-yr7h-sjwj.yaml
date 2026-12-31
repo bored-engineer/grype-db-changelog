@@ -288,6 +288,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: mlflow
         purl: pkg:deb/dhi/mlflow
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-22"
+                      kind: advisory
+                      version: 3.17.2-5
+          events:
+            - introduced: "0"
+            - fixed: 3.17.2-5
+          type: ECOSYSTEM
       versions:
         - 3.15.1-0
         - 3.15.2-0
@@ -347,7 +358,7 @@ affected:
         - 4.7.4-1
 details: sqlparse through 0.6.0 contains a PHP code injection vulnerability that allows attackers to inject PHP expressions by supplying SQL text containing unescaped dollar signs. Attackers can embed ${expr} or {${expr}} sequences that OutputPHPFilter places in double-quoted strings, executing arbitrary PHP code when the generated snippet runs.
 id: DHI-uzk4-nj7m-yr7h-sjwj
-modified: "2026-12-25T03:57:05Z"
+modified: "2026-12-30T17:19:02Z"
 published: "2026-12-22T21:48:19Z"
 references:
     - type: ADVISORY

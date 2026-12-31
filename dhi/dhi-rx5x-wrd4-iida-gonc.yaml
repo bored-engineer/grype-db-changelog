@@ -1,0 +1,44 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: ffmpeg
+        purl: pkg:deb/dhi/ffmpeg
+      ranges:
+        - events:
+            - introduced: "0"
+          type: ECOSYSTEM
+      versions:
+        - 7:7.1.5-0+deb13u1+dhi0
+        - 7:7.1.5-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi0
+        - 7:7.1.6-0+deb13u1+dhi1
+        - 7:7.1.6-0+deb13u1+dhi2
+        - 7:7.1.6-0+deb13u1+dhi3
+        - 7:7.1.6-0+deb13u1+dhi4
+        - 7:7.1.6-0+deb13u1+dhi5
+        - 7:7.1.6-0+deb13u1+dhi6
+details: FFmpeg 0.11 through 9.1 contains a heap out-of-bounds read and write vulnerability in the YUV420P processing of the colormatrix filter in libavfilter/vf_colormatrix.c that handles luma lines in pairs without checking that the second line of the last pair exists. Attackers who supply YUV420P video with an odd height to the colormatrix filter can make it read a luma line outside the input frame and write a line outside the output frame, crashing the process or corrupting heap memory.
+id: DHI-rx5x-wrd4-iida-gonc
+modified: "2026-12-30T19:55:12Z"
+published: "2026-12-30T10:28:40Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-161865
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-161865
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-rx5x-wrd4-iida-gonc
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-161865
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-161865
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: FFmpeg 0.11 through 9.1 contains a heap out-of-bounds read and write vulnerability in the YUV420P processing of the…
+upstream:
+    - CVE-2026-161865

@@ -31,6 +31,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: litellm
         purl: pkg:deb/dhi/litellm
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 1.106.0-1
+          events:
+            - introduced: "0"
+            - fixed: 1.106.0-1
+          type: ECOSYSTEM
       versions:
         - 1.100.0-0
         - 1.100.1-0
@@ -45,6 +56,7 @@ affected:
         - 1.104.2-0
         - 1.104.3-0
         - 1.105.1-0
+        - 1.106.0-0
         - 1.95.0-0
         - 1.95.0-1
         - 1.96.0-0
@@ -62,6 +74,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: mlflow
         purl: pkg:deb/dhi/mlflow
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 3.17.2-1
+          events:
+            - introduced: "0"
+            - fixed: 3.17.2-1
+          type: ECOSYSTEM
       versions:
         - 3.15.1-0
         - 3.15.2-0
@@ -239,7 +262,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. From 9.1.0 until 13.0.0, BmpRleDecoder.decode() in src/PIL/BmpImagePlugin.py permits crafted RLE BMP delta escapes and absolute-mode runs to append beyond the remaining dest_length without a per-branch cap. A delta can add roughly 255 image rows in one iteration, so a kilobyte-sized file with a large but permitted width can expand the data bytearray to hundreds of megabytes or more, causing memory-exhaustion denial of service. This issue is fixed in version 13.0.0.
 id: DHI-enlw-4xr6-zspa-5d4h
-modified: "2026-12-22T03:04:06Z"
+modified: "2026-12-30T19:31:08Z"
 published: "2026-11-20T16:49:34Z"
 references:
     - type: ADVISORY

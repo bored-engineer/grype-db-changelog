@@ -282,6 +282,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: linstor-gui-1
         purl: pkg:deb/dhi/linstor-gui-1
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 1.9.10-3
+          events:
+            - introduced: "0"
+            - fixed: 1.9.10-3
+          type: ECOSYSTEM
       versions:
         - 1.9.10-1
         - 1.9.10-2
@@ -291,6 +302,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: linstor-gui-2
         purl: pkg:deb/dhi/linstor-gui-2
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-11"
+                      kind: advisory
+                      version: 2.6.0-0
+          events:
+            - introduced: "0"
+            - fixed: 2.6.0-0
+          type: ECOSYSTEM
       versions:
         - 2.5.0-1
         - 2.5.0-2
@@ -333,7 +355,7 @@ affected:
         - 3.8.0-0
 details: Axios is a promise-based HTTP client for the browser and Node.js. From 1.7.0 until 1.20.0, the fetch adapter constructs a Request with sanitized resolvedOptions but then calls fetch with the original fetchOptions. A separate same-process prototype-pollution flaw populates Object.prototype.headers so fetchOptions.headers resolves through inheritance. The inherited fetchOptions.headers value overrides the sanitized Request headers through the second argument to fetch after Request construction. Attacker-controlled request headers can alter authorization, caching, metadata-service access, or application-specific behavior. This issue is fixed in version 1.20.0.
 id: DHI-345w-g77r-snkr-3uxu
-modified: "2026-12-22T05:49:24Z"
+modified: "2026-12-30T05:37:13Z"
 published: "2026-11-11T19:32:50Z"
 references:
     - type: ADVISORY

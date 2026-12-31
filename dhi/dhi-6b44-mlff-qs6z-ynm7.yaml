@@ -33,13 +33,13 @@ affected:
       versions:
         - 2.089-1+deb13u0+dhi0
 details: |-
-    IO::Socket::SSL::PublicSuffix versions through 2.099 for Perl let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check.
+    IO::Socket::SSL::PublicSuffix versions before 2.100 for Perl let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check.
 
     Called with no argument, as the module's documentation shows, the updater fetches the list from the `http://` address in the URL constant and checks only that the request succeeded, with no signature or digest over the response. The lines that come back are written into the module's own source file as the built-in list.
 
     An attacker on the network path when the updater runs chooses the suffix boundary the module reports to every caller on the host, and that answer persists in the installed module until it is reinstalled. Dropping one rule makes the hostname check in IO::Socket::SSL accept a wildcard certificate that spans the whole public suffix that rule named.
 id: DHI-6b44-mlff-qs6z-ynm7
-modified: "2026-12-11T02:54:45Z"
+modified: "2026-12-30T05:16:36Z"
 published: "2026-11-18T20:42:12Z"
 references:
     - type: ADVISORY
@@ -64,6 +64,6 @@ schema_version: 1.8.0
 severity:
     - score: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
       type: CVSS_V3
-summary: IO::Socket::SSL::PublicSuffix versions through 2.099 for Perl let an on-path attacker choose the installed public…
+summary: IO::Socket::SSL::PublicSuffix versions before 2.100 for Perl let an on-path attacker choose the installed public suffix…
 upstream:
     - CVE-2026-129891

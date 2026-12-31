@@ -1,0 +1,24 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+details: FFmpeg 3.1 through 9.1 contains a heap out-of-bounds read and write vulnerability in filter_frame() in libavfilter/vf_fieldhint.c that copies the bottom field using a line count rounded up for odd plane heights, processing one line past the end of the plane. Attackers who supply video with an odd plane height to the fieldhint filter can make it read a line outside the input frame and write a line outside the output frame, crashing the process or corrupting heap memory.
+id: DHI-72do-ebgr-nnp7-mlxq
+modified: "2026-12-30T21:43:06Z"
+published: "2026-12-30T10:28:40Z"
+references:
+    - type: ADVISORY
+      url: http://people.ubuntu.com/~ubuntu-security/cve/CVE-2026-161866
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-161866
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-72do-ebgr-nnp7-mlxq
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-161866
+    - type: ADVISORY
+      url: https://ubuntu.com/security/CVE-2026-161866
+schema_version: 1.8.0
+severity:
+    - score: CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X
+      type: CVSS_V4
+summary: FFmpeg 3.1 through 9.1 contains a heap out-of-bounds read and write vulnerability in filter_frame() in…
+upstream:
+    - CVE-2026-161866
+withdrawn: "2026-12-30T21:43:06Z"

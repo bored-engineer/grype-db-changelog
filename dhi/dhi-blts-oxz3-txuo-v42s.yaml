@@ -45,6 +45,7 @@ affected:
         - 18.11.15-r15
         - 18.11.15-r16
         - 18.11.15-r17
+        - 18.11.15-r18
         - 18.11.15-r2
         - 18.11.15-r3
         - 18.11.15-r4
@@ -110,6 +111,7 @@ affected:
         - 19.7.0-r2
         - 19.7.0-r3
         - 19.7.0-r4
+        - 19.7.0-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -168,6 +170,7 @@ affected:
         - 18.11.15-r15
         - 18.11.15-r16
         - 18.11.15-r17
+        - 18.11.15-r18
         - 18.11.15-r2
         - 18.11.15-r3
         - 18.11.15-r4
@@ -233,6 +236,7 @@ affected:
         - 19.7.0-r2
         - 19.7.0-r3
         - 19.7.0-r4
+        - 19.7.0-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -348,6 +352,8 @@ affected:
         - 18.11.15-4
         - 18.11.15-40
         - 18.11.15-41
+        - 18.11.15-42
+        - 18.11.15-43
         - 18.11.15-5
         - 18.11.15-6
         - 18.11.15-7
@@ -436,6 +442,8 @@ affected:
         - 19.7.0-14
         - 19.7.0-15
         - 19.7.0-16
+        - 19.7.0-17
+        - 19.7.0-18
         - 19.7.0-2
         - 19.7.0-3
         - 19.7.0-4
@@ -705,7 +713,7 @@ details: |-
 
     `TryRng` (previously `RngCore`) methods for `ThreadRng` use `unsafe` code to cast `*mut BlockRng<ReseedingCore>` to `&mut BlockRng<ReseedingCore>`. When all the above conditions are met this results in an aliased mutable reference, violating the Stacked Borrows rules. Miri is able to detect this violation in sample code. Since construction of [aliased mutable references is Undefined Behaviour](https://doc.rust-lang.org/stable/nomicon/references.html), the behaviour of optimized builds is hard to predict.
 id: DHI-blts-oxz3-txuo-v42s
-modified: "2026-12-29T18:04:43Z"
+modified: "2026-12-30T20:00:13Z"
 published: "2026-11-11T23:08:47Z"
 references:
     - type: ADVISORY

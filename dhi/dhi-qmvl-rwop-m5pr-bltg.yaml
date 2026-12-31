@@ -108,6 +108,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: netbox
         purl: pkg:deb/dhi/netbox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 4.7.3-2
+          events:
+            - introduced: "0"
+            - fixed: 4.7.3-2
+          type: ECOSYSTEM
       versions:
         - 4.6.10-0
         - 4.6.10-1
@@ -273,7 +284,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. From 9.1.0 until 13.0.0, Pillow can disclose uninitialized stack memory when Image.quantize() uses an empty palette. ImagingPaletteCacheUpdate() leaves a local cache array uninitialized when the palette has zero entries, and the conversion path emits those bytes as output pixel indices. An attacker who controls the palette image can obtain stack contents from a returned PNG or GIF. This can disclose addresses and stack-canary data without an out-of-bounds access, memory corruption, or process crash. This issue is fixed in version 13.0.0.
 id: DHI-qmvl-rwop-m5pr-bltg
-modified: "2026-12-29T15:36:02Z"
+modified: "2026-12-30T23:38:49Z"
 published: "2026-11-20T16:49:49Z"
 references:
     - type: ADVISORY

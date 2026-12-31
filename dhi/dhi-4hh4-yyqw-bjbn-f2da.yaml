@@ -45,6 +45,7 @@ affected:
         - 18.11.15-r15
         - 18.11.15-r16
         - 18.11.15-r17
+        - 18.11.15-r18
         - 18.11.15-r2
         - 18.11.15-r3
         - 18.11.15-r4
@@ -110,6 +111,7 @@ affected:
         - 19.7.0-r2
         - 19.7.0-r3
         - 19.7.0-r4
+        - 19.7.0-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -184,6 +186,7 @@ affected:
         - 18.11.15-r15
         - 18.11.15-r16
         - 18.11.15-r17
+        - 18.11.15-r18
         - 18.11.15-r2
         - 18.11.15-r3
         - 18.11.15-r4
@@ -249,6 +252,7 @@ affected:
         - 19.7.0-r2
         - 19.7.0-r3
         - 19.7.0-r4
+        - 19.7.0-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -335,6 +339,8 @@ affected:
         - 18.11.15-4
         - 18.11.15-40
         - 18.11.15-41
+        - 18.11.15-42
+        - 18.11.15-43
         - 18.11.15-5
         - 18.11.15-6
         - 18.11.15-7
@@ -423,6 +429,8 @@ affected:
         - 19.7.0-14
         - 19.7.0-15
         - 19.7.0-16
+        - 19.7.0-17
+        - 19.7.0-18
         - 19.7.0-2
         - 19.7.0-3
         - 19.7.0-4
@@ -433,7 +441,7 @@ affected:
         - 19.7.0-9
 details: Bytes is a utility library for working with bytes. From version 1.2.1 to before 1.11.1, Bytes is vulnerable to integer overflow in BytesMut::reserve. In the unique reclaim path of BytesMut::reserve, if the condition "v_capacity >= new_cap + offset" uses an unchecked addition. When new_cap + offset overflows usize in release builds, this condition may incorrectly pass, causing self.cap to be set to a value that exceeds the actual allocated capacity. Subsequent APIs such as spare_capacity_mut() then trust this corrupted cap value and may create out-of-bounds slices, leading to UB. This behavior is observable in release builds (integer overflow wraps), whereas debug builds panic due to overflow checks. This issue has been patched in version 1.11.1.
 id: DHI-4hh4-yyqw-bjbn-f2da
-modified: "2026-12-29T18:04:43Z"
+modified: "2026-12-30T20:00:13Z"
 published: "2026-11-11T15:41:44Z"
 references:
     - type: ADVISORY

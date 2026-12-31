@@ -3,6 +3,19 @@ affected:
     - database_specific:
         owner_kind: HSP
       package:
+        ecosystem: Docker Hardened Images:Alpine:3.24
+        name: rabbitmq-c
+        purl: pkg:apk/dhi/rabbitmq-c
+      ranges:
+        - events:
+            - introduced: 0.15.0-r0
+          type: ECOSYSTEM
+      versions:
+        - 0.15.0-r0
+        - 0.15.0-r1
+    - database_specific:
+        owner_kind: HSP
+      package:
         ecosystem: Docker Hardened Images:Debian:13
         name: librabbitmq
         purl: pkg:deb/dhi/librabbitmq
@@ -23,7 +36,7 @@ affected:
         - 0.15.0-1+deb13u2+dhi0
 details: rabbitmq-c is a C-language AMQP client library for RabbitMQ. Prior to version 0.17.0, a heap buffer overflow exists in rabbitmq-c when the public amqp_send_frame() API is used to serialize an oversized AMQP_FRAME_BODY. The issue occurs because amqp_frame_to_bytes() copies frame.payload.body_fragment.len bytes into the connection outbound buffer without validating that the body fragment fits within the allocated frame buffer. An application that passes an oversized body frame to amqp_send_frame() can trigger a heap out-of-bounds write, resulting in process crash and memory corruption. This issue has been patched in version 0.17.0.
 id: DHI-uv22-j5po-nf4d-cjps
-modified: "2026-12-12T13:20:21Z"
+modified: "2026-12-30T14:52:45Z"
 published: "2026-11-12T20:23:00Z"
 references:
     - type: ADVISORY
@@ -62,6 +75,8 @@ references:
       url: https://scout.docker.com/v/DHI-uv22-j5po-nf4d-cjps
     - type: ADVISORY
       url: https://security-tracker.debian.org/tracker/CVE-2026-61547
+    - type: ADVISORY
+      url: https://security.alpinelinux.org/vuln/CVE-2026-61547
     - type: ADVISORY
       url: https://ubuntu.com/security/CVE-2026-61547
     - type: FIX
