@@ -275,8 +275,15 @@ affected:
         name: wiremock
         purl: pkg:apk/dhi/wiremock
       ranges:
-        - events:
-            - introduced: 3.13.2-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 3.13.2-r44
+          events:
+            - introduced: "0"
+            - fixed: 3.13.2-r44
           type: ECOSYSTEM
       versions:
         - 3.13.2-r0
@@ -318,14 +325,11 @@ affected:
         - 3.13.2-r41
         - 3.13.2-r42
         - 3.13.2-r43
-        - 3.13.2-r44
         - 3.13.2-r5
         - 3.13.2-r6
         - 3.13.2-r7
         - 3.13.2-r8
         - 3.13.2-r9
-        - 3.13.3-r0
-        - 3.13.3-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -657,8 +661,15 @@ affected:
         name: wiremock
         purl: pkg:apk/dhi/wiremock
       ranges:
-        - events:
-            - introduced: 3.13.2-r0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 3.13.2-r44
+          events:
+            - introduced: "0"
+            - fixed: 3.13.2-r44
           type: ECOSYSTEM
       versions:
         - 3.13.2-r0
@@ -700,14 +711,11 @@ affected:
         - 3.13.2-r41
         - 3.13.2-r42
         - 3.13.2-r43
-        - 3.13.2-r44
         - 3.13.2-r5
         - 3.13.2-r6
         - 3.13.2-r7
         - 3.13.2-r8
         - 3.13.2-r9
-        - 3.13.3-r0
-        - 3.13.3-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1005,6 +1013,7 @@ affected:
         - 4.0.5-0
         - 4.0.5-1
         - 4.0.5-10
+        - 4.0.5-11
         - 4.0.5-2
         - 4.0.5-3
         - 4.0.5-4
@@ -1037,6 +1046,7 @@ affected:
         - 4.1.4-0
         - 4.1.4-1
         - 4.1.4-10
+        - 4.1.4-11
         - 4.1.4-2
         - 4.1.4-3
         - 4.1.4-4
@@ -1214,6 +1224,7 @@ affected:
         - 4.0.5-0
         - 4.0.5-1
         - 4.0.5-10
+        - 4.0.5-11
         - 4.0.5-2
         - 4.0.5-3
         - 4.0.5-4
@@ -1246,6 +1257,7 @@ affected:
         - 4.1.4-0
         - 4.1.4-1
         - 4.1.4-10
+        - 4.1.4-11
         - 4.1.4-2
         - 4.1.4-3
         - 4.1.4-4
@@ -1261,8 +1273,15 @@ affected:
         name: wiremock
         purl: pkg:deb/dhi/wiremock
       ranges:
-        - events:
-            - introduced: 3.13.2-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 3.13.2-44
+          events:
+            - introduced: "0"
+            - fixed: 3.13.2-44
           type: ECOSYSTEM
       versions:
         - 3.13.2-0
@@ -1304,14 +1323,11 @@ affected:
         - 3.13.2-41
         - 3.13.2-42
         - 3.13.2-43
-        - 3.13.2-44
         - 3.13.2-5
         - 3.13.2-6
         - 3.13.2-7
         - 3.13.2-8
         - 3.13.2-9
-        - 3.13.3-0
-        - 3.13.3-1
     - database_specific:
         owner_kind: HSP
       package:
@@ -1339,6 +1355,8 @@ affected:
         - 3.13.219-4
         - 3.13.219-5
         - 3.13.219-6
+        - 3.13.219-7
+        - 3.13.219-8
     - database_specific:
         owner_kind: HSP
       package:
@@ -1401,7 +1419,7 @@ database_specific:
         - legacy_package_image_owner
 details: "In Eclipse Jetty, for HTTP/1, HTTP/2 and HTTP/3 requests, there is no strict check that the request authority (host and port) matches what provided in the Host header (if present).\n\n\n\n\nThis was not enforced in earlier HTTP RFC (for example, in RFC 2616), but it is in the latest RFC (9110 and 9112).\n\n\n\n\nThis mismatch can cause a number of problems that may be classified as vulnerabilities such as:\n\n\n\n  *  \n        \n      URI constructions (for example, for redirects -- this is typical for login pages)\n\n  *  \n        \n      Virtual host selection\n\n  *  \n        \n      Reverse proxying\n\n  *  \n        \n      Misleading logs\n\n  *  \n        \n      Etc.\n\n\n\n\n\n\nGiven that the latest RFCs require that request authority and Host header must match, Jetty should enforce this invariant."
 id: DHI-pyuk-uctx-vg5c-o4k2
-modified: "2026-12-30T06:25:24Z"
+modified: "2026-12-31T14:35:50Z"
 published: "2026-11-13T17:03:58Z"
 references:
     - type: ADVISORY

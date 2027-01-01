@@ -113,8 +113,20 @@ affected:
         name: npm
         purl: pkg:apk/dhi/npm
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 11.21.3-r8
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 11.8.0-r0
+          events:
+            - introduced: "0"
+            - fixed: 11.8.0-r0
             - introduced: 11.10.1-r0
+            - fixed: 11.21.3-r8
           type: ECOSYSTEM
       versions:
         - 11.10.1-r0
@@ -148,17 +160,29 @@ affected:
         - 11.21.3-r5
         - 11.21.3-r6
         - 11.21.3-r7
-        - 11.21.3-r8
-        - 11.21.3-r9
-        - 12.0.2-r0
-        - 12.1.0-r0
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: npm-12
         purl: pkg:apk/dhi/npm-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 12.2.3-r8
+          events:
+            - introduced: "0"
+            - fixed: 12.2.3-r8
+          type: ECOSYSTEM
       versions:
+        - 12.0.2-r0
+        - 12.1.0-r0
+        - 12.2.0-r0
+        - 12.2.1-r0
+        - 12.2.1-r1
         - 12.2.2-r0
         - 12.2.2-r1
         - 12.2.2-r2
@@ -409,8 +433,15 @@ affected:
         name: npm
         purl: pkg:apk/dhi/npm
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 11.21.3-r8
+          events:
             - introduced: "0"
+            - fixed: 11.21.3-r8
           type: ECOSYSTEM
       versions:
         - 11.16.0-r1
@@ -435,17 +466,29 @@ affected:
         - 11.21.3-r5
         - 11.21.3-r6
         - 11.21.3-r7
-        - 11.21.3-r8
-        - 11.21.3-r9
-        - 12.0.2-r0
-        - 12.1.0-r0
     - database_specific:
         owner_kind: HSP
       package:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: npm-12
         purl: pkg:apk/dhi/npm-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 12.2.3-r8
+          events:
+            - introduced: "0"
+            - fixed: 12.2.3-r8
+          type: ECOSYSTEM
       versions:
+        - 12.0.2-r0
+        - 12.1.0-r0
+        - 12.2.0-r0
+        - 12.2.1-r0
+        - 12.2.1-r1
         - 12.2.2-r0
         - 12.2.2-r1
         - 12.2.2-r2
@@ -842,8 +885,15 @@ affected:
         name: npm
         purl: pkg:deb/dhi/npm
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 11.21.3-8
+          events:
             - introduced: "0"
+            - fixed: 11.21.3-8
           type: ECOSYSTEM
       versions:
         - 11.16.0-0
@@ -863,18 +913,12 @@ affected:
         - 11.21.2-1
         - 11.21.3-0
         - 11.21.3-1
-        - 11.21.3-10
-        - 11.21.3-11
         - 11.21.3-2
         - 11.21.3-3
         - 11.21.3-4
         - 11.21.3-5
         - 11.21.3-6
         - 11.21.3-7
-        - 11.21.3-8
-        - 11.21.3-9
-        - 12.0.2-0
-        - 12.1.0-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -882,24 +926,32 @@ affected:
         name: npm-12
         purl: pkg:deb/dhi/npm-12
       ranges:
-        - events:
-            - introduced: 12.2.2-0
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-01"
+                      kind: advisory
+                      version: 12.2.3-8
+          events:
+            - introduced: "0"
+            - fixed: 12.2.3-8
           type: ECOSYSTEM
       versions:
+        - 12.0.2-0
+        - 12.1.0-0
+        - 12.2.0-0
+        - 12.2.1-0
+        - 12.2.1-1
         - 12.2.2-0
         - 12.2.2-1
         - 12.2.3-0
         - 12.2.3-1
-        - 12.2.3-10
-        - 12.2.3-11
         - 12.2.3-2
         - 12.2.3-3
         - 12.2.3-4
         - 12.2.3-5
         - 12.2.3-6
         - 12.2.3-7
-        - 12.2.3-8
-        - 12.2.3-9
     - database_specific:
         owner_kind: HSP
       package:
@@ -1099,7 +1151,7 @@ database_specific:
         - legacy_package_image_owner
 details: 'Glob matches files using patterns the shell uses. From 13.0.5 until 14.0.6, the Ignore class in src/ignore.ts does not pass braceExpandMax to minimatch while using optimizationLevel: 2, so attacker-influenced ignore patterns can amplify into more globparts than the regular pattern path permits and cause quadratic work in secondPhasePreProcess(). Applications that accept untrusted ignore patterns can therefore experience disproportionate event-loop CPU consumption and denial of service. This issue is fixed in version 14.0.6.'
 id: DHI-ibz3-f7bt-gzdp-74cq
-modified: "2026-12-30T04:55:31Z"
+modified: "2026-12-31T13:08:46Z"
 published: "2026-12-01T03:00:53Z"
 references:
     - type: ADVISORY

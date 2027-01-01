@@ -112,6 +112,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: langfuse-worker-3
         purl: pkg:deb/dhi/langfuse-worker-3
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 3.174.1-1
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 3.227.1-4
+          events:
+            - introduced: "0"
+            - fixed: 3.174.1-1
+            - introduced: 3.225.15-0
+            - fixed: 3.227.1-4
+          type: ECOSYSTEM
       versions:
         - 3.225.15-0
         - 3.225.15-2
@@ -128,6 +144,22 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: langfuse-worker-4
         purl: pkg:deb/dhi/langfuse-worker-4
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 4.13.0-0
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 4.75.0-0
+          events:
+            - introduced: "0"
+            - fixed: 4.13.0-0
+            - introduced: 4.71.0-0
+            - fixed: 4.75.0-0
+          type: ECOSYSTEM
       versions:
         - 4.71.0-0
         - 4.71.0-2
@@ -148,7 +180,7 @@ affected:
         - 2026.11.02-5
 details: Next.js is a React framework for building full-stack web applications. From 16.4.0 until 16.4.5, self-hosted Next.js applications served with next start can allow an unauthenticated request to poison a shared fallback shell when cacheComponents is true and partialPrefetching is unset or false. The affected dynamic route must have a prerenderable param declared by generateStaticParams whose requested value was not generated at build time, at least two never-prerenderable params below it, a layout that reads the shallower param inside a Suspense boundary, and a blocking fallback shell. A request-supplied placeholder route param whose path segment equals the percent-encoded bracketed name of its own deeper route param is incorrectly treated as unresolved, while the shallower concrete value is rendered into the shared shell and its HTTP status is persisted. Depending on application behavior, subsequent routes sharing that shell can receive a persistent 404 or attacker-selected substituted param text. Client hydration corrects substituted text, and the issue does not enable markup or script injection or disclose data. This issue is fixed in version 16.4.5.
 id: DHI-mnxx-tvxl-scob-2vgd
-modified: "2026-12-21T21:59:49Z"
+modified: "2027-01-01T00:05:55Z"
 published: "2026-11-20T00:26:33Z"
 references:
     - type: ADVISORY

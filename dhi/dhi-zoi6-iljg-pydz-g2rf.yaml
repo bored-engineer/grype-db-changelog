@@ -939,7 +939,25 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: notion-mcp
         purl: pkg:deb/dhi/notion-mcp
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 2.5.2-9
+          events:
+            - introduced: "0"
+            - fixed: 2.5.2-9
+          type: ECOSYSTEM
       versions:
+        - 2.5.0-0
+        - 2.5.0-1
+        - 2.5.0-2
+        - 2.5.2-0
+        - 2.5.2-1
+        - 2.5.2-2
+        - 2.5.2-3
         - 2.5.2-4
         - 2.5.2-5
         - 2.5.2-8
@@ -1054,7 +1072,7 @@ affected:
         - 1.0.0-8
 details: '@hono/node-server allows running the Hono application on Node.js. From 2.0.0 until 2.1.6, the WebSocket upgrade handler waits for the Hono application to finish asynchronous middleware or handler work without first attaching an error listener to the socket. If an unauthenticated client resets the TCP connection during that window, the socket emits an unhandled ECONNRESET error and terminates the Node.js process. If a global uncaughtException handler suppresses termination, the pending upgrade waiter is not released and repeated requests can grow the heap. This affects applications that enable WebSocket support and perform asynchronous work on the upgrade path. This issue is fixed in version 2.1.6.'
 id: DHI-zoi6-iljg-pydz-g2rf
-modified: "2026-12-29T04:19:38Z"
+modified: "2026-12-31T09:17:13Z"
 published: "2026-11-13T17:05:28Z"
 references:
     - type: ADVISORY

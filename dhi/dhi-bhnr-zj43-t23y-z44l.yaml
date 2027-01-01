@@ -108,6 +108,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: netbox
         purl: pkg:deb/dhi/netbox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 4.7.3-2
+          events:
+            - introduced: "0"
+            - fixed: 4.7.3-2
+          type: ECOSYSTEM
       versions:
         - 4.6.10-0
         - 4.6.10-1
@@ -273,7 +284,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. Prior to 13.0.0, SpiderImageFile.seek() in src/PIL/SpiderImagePlugin.py reparses a later SPIDER stack frame and replaces self._size without rerunning Image._decompression_bomb_check(). A tiny file can use a safe first frame to pass Image.open() and then declare very large dimensions in a later mode F frame. Loading that frame allocates approximately four bytes per attacker-declared pixel and can consume multiple gigabytes of memory. This issue is fixed in version 13.0.0.
 id: DHI-bhnr-zj43-t23y-z44l
-modified: "2026-12-30T00:56:06Z"
+modified: "2026-12-31T00:13:00Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

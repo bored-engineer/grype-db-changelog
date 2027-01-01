@@ -186,6 +186,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: netbox
         purl: pkg:deb/dhi/netbox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-17"
+                      kind: advisory
+                      version: 4.7.3-2
+          events:
+            - introduced: "0"
+            - fixed: 4.7.3-2
+          type: ECOSYSTEM
       versions:
         - 4.6.10-0
         - 4.6.10-1
@@ -209,13 +220,15 @@ affected:
         - 4.7.2-2
         - 4.7.2-3
         - 4.7.2-4
+        - 4.7.3-0
+        - 4.7.3-1
 details: |-
     An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.
     An incomplete fix for CVE-2026-15307 in Django spatial lookups allows an attacker who can supply `bytes` values to cause the Django process to make network requests via a crafted VRT document referencing an external raster source.
     Earlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.
     Django would like to thank sicksec for reporting this issue.
 id: DHI-4fhn-goyo-kby3-a6ev
-modified: "2026-12-24T12:26:25Z"
+modified: "2026-12-31T00:36:50Z"
 published: "2026-12-17T22:56:42Z"
 references:
     - type: ADVISORY

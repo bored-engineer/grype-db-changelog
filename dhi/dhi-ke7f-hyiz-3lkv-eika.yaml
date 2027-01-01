@@ -65,7 +65,23 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: npm-12
         purl: pkg:apk/dhi/npm-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 12.2.2-r1
+          events:
+            - introduced: "0"
+            - fixed: 12.2.2-r1
+          type: ECOSYSTEM
       versions:
+        - 12.0.2-r0
+        - 12.1.0-r0
+        - 12.2.0-r0
+        - 12.2.1-r0
+        - 12.2.1-r1
         - 12.2.2-r0
     - database_specific:
         owner_kind: HSP
@@ -137,7 +153,23 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: npm-12
         purl: pkg:apk/dhi/npm-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 12.2.2-r1
+          events:
+            - introduced: "0"
+            - fixed: 12.2.2-r1
+          type: ECOSYSTEM
       versions:
+        - 12.0.2-r0
+        - 12.1.0-r0
+        - 12.2.0-r0
+        - 12.2.1-r0
+        - 12.2.1-r1
         - 12.2.2-r0
     - database_specific:
         owner_kind: HSP
@@ -177,6 +209,7 @@ affected:
         - 2.339.1-0
         - 2.339.1-1
         - 2.339.1-2
+        - 2.339.1-3
     - database_specific:
         owner_kind: HSP
       package:
@@ -666,7 +699,23 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: npm-12
         purl: pkg:deb/dhi/npm-12
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 12.2.2-1
+          events:
+            - introduced: "0"
+            - fixed: 12.2.2-1
+          type: ECOSYSTEM
       versions:
+        - 12.0.2-0
+        - 12.1.0-0
+        - 12.2.0-0
+        - 12.2.1-0
+        - 12.2.1-1
         - 12.2.2-0
     - database_specific:
         owner_kind: HSP
@@ -799,7 +848,7 @@ database_specific:
         - legacy_package_image_owner
 details: undici is an HTTP client library for Node.js. In versions 6.23.0 through 6.29.0, 7.18.0 through 7.30.0, and 8.0.0 through 8.12.1, its fetch() implementation crashes the Node.js process when a malicious server returns a response with more than five content codings and closes the connection before sending the body. undici rejects such responses because of a content-encoding limit, but it created the internal response stream before that check and returned without attaching an error listener or aborting the request, so the early close surfaces a content-length mismatch on the orphaned stream, which Node.js treats as an unhandled error and terminates the process. A remote, unauthenticated server can trigger this with a single response, even when the application correctly catches the fetch() rejection, resulting in a denial of service. The issue is fixed in undici 6.29.1, 7.30.1, and 8.12.2, and users should upgrade to one of those versions or later. There is no workaround.
 id: DHI-ke7f-hyiz-3lkv-eika
-modified: "2026-12-30T08:01:11Z"
+modified: "2026-12-31T12:30:19Z"
 published: "2026-11-20T01:49:54Z"
 references:
     - type: ADVISORY

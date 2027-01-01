@@ -7,18 +7,23 @@ affected:
         name: libyang
         purl: pkg:deb/dhi/libyang
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-29"
+                      kind: advisory
+                      version: 3.12.2-1+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 3.12.2-1+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 3.12.2-1+deb13u0+dhi0
         - 3.12.2-1+deb13u0+dhi1
         - 3.12.2-1+deb13u0+dhi2
-        - 3.12.2-1+deb13u0+dhi3
-        - 3.12.2-1+dhi0
 details: CESNET libyang through 6.4.13 contains a return of wrong status code vulnerability in ly_in_filepath() in src/in.c that reports success when a new file cannot be opened or mapped. Attackers who make an application switch a reused input handler to a nonexistent or empty file cause it to parse the previously loaded file's data as the requested input.
 id: DHI-omrm-wo5b-lvs7-hmpj
-modified: "2026-12-29T20:10:22Z"
+modified: "2026-12-31T10:45:28Z"
 published: "2026-12-29T09:07:50Z"
 references:
     - type: ADVISORY

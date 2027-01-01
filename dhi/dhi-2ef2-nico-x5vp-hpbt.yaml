@@ -7,18 +7,23 @@ affected:
         name: libyang
         purl: pkg:deb/dhi/libyang
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-29"
+                      kind: advisory
+                      version: 3.12.2-1+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 3.12.2-1+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 3.12.2-1+deb13u0+dhi0
         - 3.12.2-1+deb13u0+dhi1
         - 3.12.2-1+deb13u0+dhi2
-        - 3.12.2-1+deb13u0+dhi3
-        - 3.12.2-1+dhi0
 details: libyang through 6.4.13 contains a release of invalid pointer vulnerability in ly_in_memory() and ly_in_memory_chunk() in src/in.c that return the current read position instead of the previous start address. Attackers supplying YANG data parsed from a heap buffer can cause applications freeing the returned pointer to pass an interior address to free(), aborting the process.
 id: DHI-2ef2-nico-x5vp-hpbt
-modified: "2026-12-29T20:10:22Z"
+modified: "2026-12-31T10:33:30Z"
 published: "2026-12-29T09:22:57Z"
 references:
     - type: ADVISORY

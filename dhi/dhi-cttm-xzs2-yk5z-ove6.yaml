@@ -7,18 +7,23 @@ affected:
         name: libyang
         purl: pkg:deb/dhi/libyang
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-29"
+                      kind: advisory
+                      version: 3.12.2-1+deb13u0+dhi3
+          events:
             - introduced: "0"
+            - fixed: 3.12.2-1+deb13u0+dhi3
           type: ECOSYSTEM
       versions:
         - 3.12.2-1+deb13u0+dhi0
         - 3.12.2-1+deb13u0+dhi1
         - 3.12.2-1+deb13u0+dhi2
-        - 3.12.2-1+deb13u0+dhi3
-        - 3.12.2-1+dhi0
 details: CESNET libyang through 6.4.13 contains an incomplete cleanup vulnerability in ly_out_reset() in src/out.c that tests a stale errno ESPIPE value after a successful seek. Applications reusing one output handler for different clients rewind but do not truncate the file, leaking leftover bytes of a previous client's output.
 id: DHI-cttm-xzs2-yk5z-ove6
-modified: "2026-12-29T20:10:22Z"
+modified: "2026-12-31T12:34:04Z"
 published: "2026-12-29T09:07:50Z"
 references:
     - type: ADVISORY

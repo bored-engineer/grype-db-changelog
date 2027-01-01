@@ -7,13 +7,18 @@ affected:
         name: dbus
         purl: pkg:apk/dhi/dbus
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-08"
+                      kind: advisory
+                      version: 1.16.2-r2
+          events:
             - introduced: "0"
+            - fixed: 1.16.2-r2
           type: ECOSYSTEM
       versions:
         - 1.16.2-r1
-        - 1.16.2-r2
-        - 1.16.6-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -21,13 +26,18 @@ affected:
         name: dbus
         purl: pkg:apk/dhi/dbus
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-08"
+                      kind: advisory
+                      version: 1.16.2-r3
+          events:
             - introduced: "0"
+            - fixed: 1.16.2-r3
           type: ECOSYSTEM
       versions:
         - 1.16.2-r2
-        - 1.16.2-r3
-        - 1.16.6-r1
     - database_specific:
         owner_kind: HSP
       package:
@@ -52,7 +62,7 @@ affected:
         - 1.16.6-0+deb13u1
 details: A flaw was found in libdbus. When a system service uses libdbus as its D-Bus client library and makes a method call, a local attacker can predict the serial number of that call and send a forged reply as a unicast signal message with a REPLY_SERIAL header. libdbus may treat that forged message as a legitimate reply. Depending on the service, this can allow bypass of authorization checks such as polkit and lead to privilege escalation or loss of confidentiality and integrity.
 id: DHI-xvh2-2opv-ggdn-zt7y
-modified: "2026-12-26T01:00:46Z"
+modified: "2026-12-31T11:48:29Z"
 published: "2026-12-08T19:52:58Z"
 references:
     - type: ADVISORY

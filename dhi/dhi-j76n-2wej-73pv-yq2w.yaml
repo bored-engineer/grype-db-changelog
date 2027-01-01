@@ -319,6 +319,7 @@ affected:
         - 11.21.2-r2
         - 11.21.3-r0
         - 11.21.3-r1
+        - 11.21.3-r10
         - 11.21.3-r2
         - 11.21.3-r3
         - 11.21.3-r4
@@ -345,6 +346,7 @@ affected:
         - 12.2.2-r2
         - 12.2.3-r0
         - 12.2.3-r1
+        - 12.2.3-r10
         - 12.2.3-r2
         - 12.2.3-r3
         - 12.2.3-r4
@@ -420,10 +422,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: trigger-dev-4
         purl: pkg:apk/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-r0
-          type: ECOSYSTEM
       versions:
         - 4.8.5-r0
         - 4.9.10-r0
@@ -761,6 +759,7 @@ affected:
         - 11.21.2-r2
         - 11.21.3-r0
         - 11.21.3-r1
+        - 11.21.3-r10
         - 11.21.3-r2
         - 11.21.3-r3
         - 11.21.3-r4
@@ -787,6 +786,7 @@ affected:
         - 12.2.2-r2
         - 12.2.3-r0
         - 12.2.3-r1
+        - 12.2.3-r10
         - 12.2.3-r2
         - 12.2.3-r3
         - 12.2.3-r4
@@ -862,10 +862,6 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: trigger-dev-4
         purl: pkg:apk/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-r0
-          type: ECOSYSTEM
       versions:
         - 4.8.5-r0
         - 4.9.10-r0
@@ -1160,7 +1156,25 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: homepage
         purl: pkg:deb/dhi/homepage
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-29"
+                      kind: advisory
+                      version: 1.13.2-27
+                    - date: "2026-12-29"
+                      kind: advisory
+                      version: 2.11.0-2
+          events:
+            - introduced: "0"
+            - fixed: 1.13.2-27
+            - introduced: 2.0.0-0
+            - fixed: 2.11.0-2
+          type: ECOSYSTEM
       versions:
+        - 1.13.2-0
+        - 1.13.2-1
         - 1.13.2-10
         - 1.13.2-11
         - 1.13.2-12
@@ -1171,13 +1185,52 @@ affected:
         - 1.13.2-17
         - 1.13.2-18
         - 1.13.2-19
+        - 1.13.2-2
         - 1.13.2-20
         - 1.13.2-21
         - 1.13.2-22
         - 1.13.2-23
         - 1.13.2-24
         - 1.13.2-25
+        - 1.13.2-3
+        - 1.13.2-4
+        - 1.13.2-5
+        - 1.13.2-6
+        - 1.13.2-7
+        - 1.13.2-8
         - 1.13.2-9
+        - 2.0.0-0
+        - 2.0.0-1
+        - 2.1.0-0
+        - 2.1.2-0
+        - 2.1.2-1
+        - 2.10.0-0
+        - 2.10.0-1
+        - 2.10.0-2
+        - 2.11.0-0
+        - 2.2.0-0
+        - 2.3.0-0
+        - 2.4.0-0
+        - 2.4.0-1
+        - 2.5.0-0
+        - 2.5.0-1
+        - 2.6.0-0
+        - 2.6.0-1
+        - 2.6.0-2
+        - 2.7.0-0
+        - 2.7.0-1
+        - 2.7.0-2
+        - 2.7.0-3
+        - 2.7.0-4
+        - 2.7.0-5
+        - 2.7.0-6
+        - 2.8.0-0
+        - 2.8.0-1
+        - 2.8.0-2
+        - 2.8.0-3
+        - 2.9.1-0
+        - 2.9.1-1
+        - 2.9.1-2
     - database_specific:
         owner_kind: HSP
       package:
@@ -1611,10 +1664,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: opensearch-dashboards
         purl: pkg:deb/dhi/opensearch-dashboards
-      ranges:
-        - events:
-            - introduced: 3.9.0-0
-          type: ECOSYSTEM
       versions:
         - 3.10.0-0
         - 3.10.0-1
@@ -1704,10 +1753,6 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: trigger-dev-4
         purl: pkg:deb/dhi/trigger-dev-4
-      ranges:
-        - events:
-            - introduced: 4.8.5-0
-          type: ECOSYSTEM
       versions:
         - 4.8.5-0
         - 4.9.10-0
@@ -1763,7 +1808,7 @@ database_specific:
         - legacy_package_image_owner
 details: node-tar is a tar archive manipulation library for Node.js. Prior to 8.1.6, decNumber in src/header.ts reads the eight-byte checksum field as twelve bytes, so eight octal digits with no terminator can consume a numeric type byte and fail validation. After the failure, the parser treats the declared entry body as additional headers, exposing entries that bsdtar, GNU tar, and Python tarfile do not show for the same archive. This issue is fixed in version 8.1.6.
 id: DHI-j76n-2wej-73pv-yq2w
-modified: "2026-12-30T19:09:28Z"
+modified: "2026-12-31T11:51:21Z"
 published: "2026-12-29T21:32:31Z"
 references:
     - type: ADVISORY

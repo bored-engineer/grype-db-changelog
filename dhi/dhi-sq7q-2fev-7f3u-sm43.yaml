@@ -1,0 +1,52 @@
+# schema: vulnerability/osv/schema-1.8.0.json
+affected:
+    - database_specific:
+        owner_kind: HSP
+      package:
+        ecosystem: Docker Hardened Images:Debian:13
+        name: perl
+        purl: pkg:deb/dhi/perl
+      ranges:
+        - events:
+            - introduced: 5.40.1-6+deb13u1+dhi2
+          type: ECOSYSTEM
+      versions:
+        - 5.40.1-6+deb13u1+dhi2
+        - 5.40.1-6+deb13u1+dhi3
+        - 5.40.1-6+deb13u1+dhi4
+        - 5.40.1-6+deb13u1+dhi5
+        - 5.40.1-6+deb13u1+dhi6
+        - 5.40.1-6+dhi+deb13u1+dhi1
+        - 5.40.1-6+dhi+deb13u1+dhi2
+        - 5.40.1-6+dhi0
+        - 5.40.1-6+dhi1
+        - 5.40.1-6+dhi2
+        - 5.40.1-6+dhi3
+        - 5.40.1-6+dhi4
+        - 5.40.1-6+dhi5
+        - 5.40.1-6+dhi6
+        - 5.40.1-6+dhi7
+database_specific:
+    coverage: partial
+    coverage_exclusions:
+        - legacy_package_image_owner
+details: |-
+    JSON::PP versions from 3.99_01 before 4.19 for Perl allow JSON injection via unencoded FREEZE return values under allow_tags in encode.
+
+    With allow_tags, encode calls an object's FREEZE method and writes the returned values as the array of a tagged value. They are joined into the output as they are instead of being encoded as JSON, so a string such as `0],"role":["admin"` closes the array and adds a key to the enclosing object.
+
+    An attacker who controls a string returned by FREEZE can add or overwrite keys in the encoded JSON. If the output is decoded with allow_tags, they can also have THAW called with chosen arguments on any loaded class that defines it.
+id: DHI-sq7q-2fev-7f3u-sm43
+modified: "2026-12-31T23:07:49Z"
+published: "2026-12-31T23:07:49Z"
+references:
+    - type: ADVISORY
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-160813
+    - type: ADVISORY
+      url: https://scout.docker.com/v/DHI-sq7q-2fev-7f3u-sm43
+    - type: ADVISORY
+      url: https://security-tracker.debian.org/tracker/CVE-2026-160813
+schema_version: 1.8.0
+summary: JSON::PP versions from 3.99_01 before 4.19 for Perl allow JSON injection via unencoded FREEZE return values under…
+upstream:
+    - CVE-2026-160813
