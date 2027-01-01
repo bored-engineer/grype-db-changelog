@@ -1,0 +1,41 @@
+# schema: vulnerability/osv/schema-1.6.2.json
+affected:
+    - package:
+        ecosystem: Bitnami
+        name: couchdb
+        purl: pkg:bitnami/couchdb
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-31"
+                      kind: advisory
+                      version: 3.5.4
+          events:
+            - introduced: "0"
+            - fixed: 3.5.4
+          type: SEMVER
+      severity:
+        - score: CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:N/AU:N/R:I/V:C/RE:H/U:Red
+          type: CVSS_V4
+aliases:
+    - CVE-2026-147198
+database_specific:
+    cpes:
+        - cpe:2.3:a:apache:couchdb:*:*:*:*:*:*:*:*
+    severity: Medium
+details: |-
+    Improper input validation in HTTP layer in Apache CouchDB 3.5.3 and below on all platforms allows a server admin to issue arbitrary operating system commands as the CouchDB user.
+    Users are recommended to upgrade to version 3.5.4, which fixes this issue.
+id: BIT-couchdb-2026-147198
+modified: "2026-12-31T09:11:46.356Z"
+published: "2026-12-31T08:39:21.547Z"
+references:
+    - type: WEB
+      url: http://www.openwall.com/lists/oss-security/2026/12/22/31
+    - type: WEB
+      url: https://lists.apache.org/thread/lplpx8w9nrjw5hsn4bqk349qt584xxv4
+    - type: WEB
+      url: https://nvd.nist.gov/vuln/detail/CVE-2026-147198
+schema_version: 1.6.2
+summary: 'Apache CouchDB: Authenticated configuration denylist bypass via the log file leads to OS command execution'

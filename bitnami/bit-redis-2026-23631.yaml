@@ -46,7 +46,7 @@ database_specific:
     severity: High
 details: Redis is an in-memory data structure store. In all versions of redis-server with Lua scripting, an authenticated attacker can exploit the master-replica synchronization mechanism to trigger a use-after-free on replicas where replica-read-only is disabled or can be disabled, which may lead to remote code execution. A workaround is to prevent users from executing Lua scripts or avoid using replicas where replica-read-only is disabled. This is patched in version 8.6.3.
 id: BIT-redis-2026-23631
-modified: "2026-12-10T06:18:28.960Z"
+modified: "2026-12-31T09:11:46.356Z"
 published: "2026-05-07T08:53:06.760Z"
 references:
     - type: ADVISORY
@@ -74,6 +74,10 @@ references:
     - type: WEB
       url: https://access.redhat.com/errata/RHSA-2026:14316
     - type: WEB
+      url: https://github.com/redis/redis/commit/0cca172a174642bdae03b871615227896274d9bb
+    - type: WEB
       url: https://nvd.nist.gov/vuln/detail/CVE-2026-23631
+    - type: WEB
+      url: https://security-tracker.debian.org/tracker/CVE-2026-23631
 schema_version: 1.6.2
 summary: redis-server Lua use-after-free may allow remote code execution
