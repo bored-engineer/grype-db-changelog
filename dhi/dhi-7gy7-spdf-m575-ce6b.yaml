@@ -6,6 +6,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: sqlite
         purl: pkg:apk/dhi/sqlite
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-18"
+                      kind: advisory
+                      version: 3.54.1-r4
+          events:
+            - introduced: "0"
+            - fixed: 3.54.1-r4
+          type: ECOSYSTEM
       versions:
         - 3.51.1-r0
         - 3.51.2
@@ -13,6 +24,7 @@ affected:
         - 3.53.4-r0
         - 3.53.4-r1
         - 3.53.4-r2
+        - 3.54.1-r3
     - database_specific:
         owner_kind: HSP
       package:
@@ -20,8 +32,15 @@ affected:
         name: sqlite
         purl: pkg:apk/dhi/sqlite
       ranges:
-        - events:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-12-18"
+                      kind: advisory
+                      version: 3.54.1-r4
+          events:
             - introduced: "0"
+            - fixed: 3.54.1-r4
           type: ECOSYSTEM
       versions:
         - 3.53.2-r0
@@ -31,8 +50,6 @@ affected:
         - 3.54.1-r1
         - 3.54.1-r2
         - 3.54.1-r3
-        - 3.54.1-r4
-        - 3.54.1-r5
     - database_specific:
         owner_kind: HSP
       package:
@@ -70,7 +87,7 @@ database_specific:
         - legacy_package_image_owner
 details: SQLite through 3.55.0 built with FTS5 contains a heap buffer overflow vulnerability that allows attackers able to execute SQL to corrupt heap memory via FTS5 tables with pgsz=65536. Attackers can issue a NEAR query whose truncated position list is rewritten past the buffer end in fts5ExprNearIsMatch(), potentially achieving code execution in the host process.
 id: DHI-7gy7-spdf-m575-ce6b
-modified: "2026-12-31T01:43:43Z"
+modified: "2027-01-01T20:54:24Z"
 published: "2026-12-18T11:54:09Z"
 references:
     - type: ADVISORY

@@ -396,6 +396,7 @@ affected:
         - 0.66.4.1-r0
         - 0.66.4.2-r0
         - 0.66.4.3-r0
+        - 0.66.4.4-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -1063,6 +1064,7 @@ affected:
         - 0.66.4.1-r0
         - 0.66.4.2-r0
         - 0.66.4.3-r0
+        - 0.66.4.4-r0
     - database_specific:
         owner_kind: HSP
       package:
@@ -2785,6 +2787,7 @@ affected:
         - 0.66.4.1-0
         - 0.66.4.2-0
         - 0.66.4.3-0
+        - 0.66.4.4-0
     - database_specific:
         owner_kind: HSP
       package:
@@ -3291,7 +3294,7 @@ database_specific:
         - legacy_package_image_owner
 details: Forward-reference completion for @JsonIdentityInfo object IDs in FasterXML jackson-databind performs a linear scan of the pending-reference accumulator for every resolved ID. The affected paths are CollectionDeserializer.CollectionReferringAccumulator.resolveForwardReference() and the equivalent implementation in MapDeserializer. When a document first creates N unresolved object-ID references in an identity-enabled collection or map and then defines those same IDs in reverse order, completion performs on the order of N * (N + 1) / 2 identity comparisons, so a shallow document whose size grows linearly causes quadratic CPU work during deserialization. The reporter instrumented equals() calls on the ID class and measured exactly 2,003,000 comparisons at N = 2,000, against zero comparisons in the pending-reference lookup path for an equally sized control in which every reference was already resolved. The input requires no deep nesting and no syntactically unusual JSON. Exploitation requires an application that deserializes attacker-influenced JSON into an identity-enabled collection or map. The fix replaces the repeated linear lookup with a keyed pending-reference structure.
 id: DHI-h347-senc-tccn-xrgf
-modified: "2026-12-31T01:37:01Z"
+modified: "2027-01-01T00:38:59Z"
 published: "2026-11-19T20:59:10Z"
 references:
     - type: ADVISORY

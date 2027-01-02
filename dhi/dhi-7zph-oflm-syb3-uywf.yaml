@@ -108,6 +108,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: netbox
         purl: pkg:deb/dhi/netbox
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-20"
+                      kind: advisory
+                      version: 4.7.3-2
+          events:
+            - introduced: "0"
+            - fixed: 4.7.3-2
+          type: ECOSYSTEM
       versions:
         - 4.6.10-0
         - 4.6.10-1
@@ -273,7 +284,7 @@ affected:
         - 6.1.0-9
 details: Pillow is a Python imaging library. Prior to 13.0.0, Pillow's FlashPix JPEG-tile decoder can write decoded scanlines beyond the allocated tile buffer. FlashPix (FPX) JPEG decoding selects raw mode LA with two bytes per pixel, while an unrecognized JPEG mode can be decoded as JCS_UNKNOWN with four components, causing ImagingJpegDecode to write four-component scanlines into the two-byte tile buffer. An attacker can supply a crafted OLE2 FlashPix file to an application with the optional olefile dependency installed that opens or thumbnails untrusted input. This can corrupt heap memory and may allow arbitrary code execution. This issue is fixed in version 13.0.0.
 id: DHI-7zph-oflm-syb3-uywf
-modified: "2026-12-29T15:25:56Z"
+modified: "2027-01-01T21:46:33Z"
 published: "2026-11-20T16:49:19Z"
 references:
     - type: ADVISORY

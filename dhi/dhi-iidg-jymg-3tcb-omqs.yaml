@@ -16,9 +16,11 @@ affected:
         - 2.18.3-2
         - 2.18.3-3
         - 2.18.3-4
+        - 2.18.3-5
+        - 2.18.3-6
 details: DOMPurify versions >=3.0.0 and before 3.4.8, when configured with SAFE_FOR_TEMPLATES together with a DOM output mode (RETURN_DOM, RETURN_DOM_FRAGMENT, or IN_PLACE), fail to strip template expressions (e.g. ${evil}, {{evil}}, <%evil%>) inside <template> element content. The final normalization/scrub pass (_scrubTemplateExpressions) uses a NodeIterator and node.normalize() that do not descend into template.content, so expressions that only form after adjacent text nodes merge survive sanitization. This bypasses SAFE_FOR_TEMPLATES and can allow a downstream template engine to evaluate attacker-supplied expressions. The string output path is not affected.
 id: DHI-iidg-jymg-3tcb-omqs
-modified: "2026-12-31T14:17:54Z"
+modified: "2027-01-01T22:21:04Z"
 published: "2026-12-24T19:36:07Z"
 references:
     - type: ADVISORY

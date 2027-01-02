@@ -6,20 +6,14 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: freeswitch
         purl: pkg:apk/dhi/freeswitch
-      ranges:
-        - events:
-            - introduced: 1.10.12-r4
-          type: ECOSYSTEM
       versions:
         - 1.10.12-r4
         - 1.10.12-r5
         - 1.10.12-r6
         - 1.10.12-r7
-        - 1.10.12-r8
-        - 1.10.12-r9
 details: FreeSWITCH is a Software Defined Telecom Stack enabling the digital transformation from proprietary telecom switches to a software implementation that runs on any commodity hardware. Prior to 1.11.2, switch_core_media_add_crypto() passed the encoded key and salt length from an inbound SDP a=crypto attribute to switch_b64_decode() as the destination capacity. A zero-length key and salt made that capacity underflow, allowing the decoded attribute to overflow a fixed stack buffer with sender-chosen bytes before the call was answered. On the shipped external profile, an unauthenticated caller can reach the SDES-SRTP parser, while profiles that challenge inbound calls remain affected for senders who can authenticate; setting rtp_secure_media_inbound to false removes the path, and WebRTC DTLS-SRTP legs are unaffected. The overflow corrupts memory and can crash the FreeSWITCH process, dropping every active call, although remote code execution has not been demonstrated. This issue is fixed in version 1.11.2.
 id: DHI-ssvs-4faw-zldd-ljjb
-modified: "2026-11-25T19:17:54Z"
+modified: "2027-01-01T07:21:56Z"
 published: "2026-11-25T14:27:57Z"
 references:
     - type: ADVISORY

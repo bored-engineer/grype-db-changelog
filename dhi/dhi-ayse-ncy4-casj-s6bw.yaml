@@ -94306,17 +94306,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: k8s-device-plugin
         purl: pkg:deb/dhi/k8s-device-plugin
-      versions:
-        - 0.19.3-1
-        - 0.19.3-2
-        - 0.19.3-3
-        - 0.19.3-4
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: k8s-device-plugin-dev
-        purl: pkg:deb/dhi/k8s-device-plugin-dev
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-24"
+                      kind: advisory
+                      version: 0.20.0-0
+          events:
+            - introduced: "0"
+            - fixed: 0.20.0-0
+          type: ECOSYSTEM
       versions:
         - 0.19.3-1
         - 0.19.3-2
@@ -94328,17 +94328,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: k8s-device-plugin-fips
         purl: pkg:deb/dhi/k8s-device-plugin-fips
-      versions:
-        - 0.19.3-1
-        - 0.19.3-2
-        - 0.19.3-3
-        - 0.19.3-4
-    - database_specific:
-        owner_kind: HSP
-      package:
-        ecosystem: Docker Hardened Images:Debian:13
-        name: k8s-device-plugin-fips-dev
-        purl: pkg:deb/dhi/k8s-device-plugin-fips-dev
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-24"
+                      kind: advisory
+                      version: 0.20.0-0
+          events:
+            - introduced: "0"
+            - fixed: 0.20.0-0
+          type: ECOSYSTEM
       versions:
         - 0.19.3-1
         - 0.19.3-2
@@ -110928,7 +110928,7 @@ database_specific:
         - legacy_package_image_owner
 details: gRPC-Go is the Go language implementation of gRPC. Prior to 1.83.1, internal/transport/transport.go stores each fragmented HTTP/2 DATA frame as a separate recvMsg in recvBuffer, so millions of one-byte frames can consume disproportionate heap memory even when payload bytes remain within connection and stream flow-control windows. An unauthenticated remote attacker can use concurrent multiplexed streams to exhaust process memory and cause a runtime panic or out-of-memory termination. Receive-buffer compaction is enabled by default and can be controlled temporarily with GRPC_GO_EXPERIMENTAL_ENABLE_RECEIVE_BUFFER_COMPACTION. This issue is fixed in version 1.83.1.
 id: DHI-ayse-ncy4-casj-s6bw
-modified: "2026-12-31T18:39:00Z"
+modified: "2027-01-01T19:50:17Z"
 published: "2026-11-24T19:31:07Z"
 references:
     - type: ADVISORY

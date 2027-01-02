@@ -289,6 +289,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.23
         name: kafka-4.3-fips
         purl: pkg:apk/dhi/kafka-4.3-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 4.3.1-r10
+          events:
+            - introduced: "0"
+            - fixed: 4.3.1-r10
+          type: ECOSYSTEM
       versions:
         - 4.3.1-r2
         - 4.3.1-r3
@@ -684,6 +695,17 @@ affected:
         ecosystem: Docker Hardened Images:Alpine:3.24
         name: kafka-4.3-fips
         purl: pkg:apk/dhi/kafka-4.3-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 4.3.1-r10
+          events:
+            - introduced: "0"
+            - fixed: 4.3.1-r10
+          type: ECOSYSTEM
       versions:
         - 4.3.1-r2
         - 4.3.1-r3
@@ -1894,6 +1916,17 @@ affected:
         ecosystem: Docker Hardened Images:Debian:13
         name: kafka-4.3-fips
         purl: pkg:deb/dhi/kafka-4.3-fips
+      ranges:
+        - database_specific:
+            anchore:
+                fixes:
+                    - date: "2026-11-13"
+                      kind: advisory
+                      version: 4.3.1-10
+          events:
+            - introduced: "0"
+            - fixed: 4.3.1-10
+          type: ECOSYSTEM
       versions:
         - 4.3.1-0
         - 4.3.1-1
@@ -2163,7 +2196,7 @@ affected:
         - 483-9
 details: yawkat LZ4 Java provides LZ4 compression for Java. From 1.7.0 until 1.11.4, net.jpountz.util.Native.load() uses File.createTempFile to create an exclusive temporary .lck file but derives the native-library path by removing the suffix, then FileOutputStream opens that predictable path without exclusive creation, allowing another local user with access to the same shared temporary directory to create or replace the library file before System.load() uses it. Successful exploitation depends on shared-directory permissions, host protections, and winning the race, and can execute native code as the victim; hardened systems may instead cause library loading to fail and fall back to Java implementations. Configurations using a system library, a private java.io.tmpdir, or Java-only implementations are not affected. This issue is fixed in version 1.11.4.
 id: DHI-uy5b-gjay-whwj-5vmm
-modified: "2026-12-29T06:58:36Z"
+modified: "2027-01-01T21:32:31Z"
 published: "2026-11-13T17:03:58Z"
 references:
     - type: ADVISORY
